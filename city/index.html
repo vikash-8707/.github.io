@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
-  <title>proPIUM 3D City · School Catchment Explorer</title>
+  <title>prOPIUM 3D City · School Catchment Explorer</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="shortcut icon" href="favicon.ico" />
 
@@ -266,7 +266,7 @@
   <div id="labels"></div>
   <div id="real3d"><div class="glass" id="real3dMsg" hidden></div></div>
 
-  <div id="boot"><div><div class="t">proPIUM Gurugram</div><div class="s">Loading 3D city…</div><div class="bar"><i id="bootBar"></i></div></div></div>
+  <div id="boot"><div><div class="t">prOPIUM Gurugram</div><div class="s">Loading 3D city…</div><div class="bar"><i id="bootBar"></i></div></div></div>
 
   <!-- Left column: search + catchment -->
   <div id="leftCol">
@@ -279,7 +279,7 @@
 
     <div class="glass catch">
       <div class="catch-head">
-        <div class="brand"><img src="favicon-32x32.png" alt="" /> proPIUM <small>3D CITY</small></div>
+        <div class="brand"><img src="favicon-32x32.png" alt="" /> prOPIUM <small>3D CITY</small></div>
         <button class="min-btn labeled" id="minBtn" title="Minimize card (M)" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>Minimize</button>
       </div>
 
@@ -304,11 +304,6 @@
       <div>
         <div class="label">Budget</div>
         <div class="chips" id="priceChips"></div>
-      </div>
-
-      <div>
-        <div class="label">Segment</div>
-        <div class="chips" id="segChips"></div>
       </div>
 
       <div>
@@ -436,23 +431,19 @@ const PRICES = (typeof REAL_PROJECT_PRICES !== 'undefined') ? REAL_PROJECT_PRICE
 for (const p of PROJECTS) { const pr = PRICES[p.id]; p._pmin = pr ? pr[0] : null; p._pmax = pr ? pr[1] : null; }
 const RADII = [2.5, 5];
 const CR = 1e7;
-const SEGMENTS = [
-  { id: 'all', label: 'All' },
-  { id: 'Premium', label: 'Premium' },
-  { id: 'Luxury', label: 'Luxury' },
-  { id: 'Ultra Luxury', label: 'Ultra Luxury' }
-];
 // A project matches a budget band when its price range overlaps the band.
+// No chip picked ('all') means every budget; tapping a picked chip again clears it.
 const PRICE_BANDS = [
-  { id: 'all', label: 'Any', test: () => true },
-  { id: 'lt7', label: '< ₹7 Cr', test: p => p._pmin != null && p._pmin < 7 * CR },
-  { id: '7to11', label: '₹7–11 Cr', test: p => p._pmin != null && p._pmin <= 11 * CR && p._pmax >= 7 * CR },
-  { id: 'gt11', label: '> ₹11 Cr', test: p => p._pmax != null && p._pmax > 11 * CR }
+  { id: 'lt5', label: '< ₹5 Cr', test: p => p._pmin != null && p._pmin < 5 * CR },
+  { id: '5to10', label: '₹5–10 Cr', test: p => p._pmin != null && p._pmin <= 10 * CR && p._pmax >= 5 * CR },
+  { id: '10to15', label: '₹10–15 Cr', test: p => p._pmin != null && p._pmin <= 15 * CR && p._pmax >= 10 * CR },
+  { id: 'gt15', label: '> ₹15 Cr', test: p => p._pmax != null && p._pmax > 15 * CR }
 ];
 const BHKS = [
-  { id: 'all', label: 'Any' },
   { id: '2 BHK', label: '2 BHK' },
-  { id: '3 BHK', label: '3 BHK' }
+  { id: '3 BHK', label: '3 BHK' },
+  { id: '4 BHK', label: '4 BHK' },
+  { id: '5 BHK', label: '5 BHK' }
 ];
 function fmtCr(v) { return v >= CR ? '₹' + (v / CR).toFixed(v >= 10 * CR ? 1 : 2).replace(/\.?0+$/, '') + ' Cr' : '₹' + Math.round(v / 1e5) + ' L'; }
 function fmtPrice(p) {
@@ -467,7 +458,6 @@ const TILE_Z = 15;
 const state = {
   school: null,
   radiusKm: 2.5,
-  segment: 'all',
   price: 'all',
   bhk: 'all',
   inRadius: [],
@@ -2722,7 +2712,7 @@ function r3dMarkers() {
     R3D.el.append(m); R3D.markers.push(m);
   };
   if (state.school) add(state.school.lat, state.school.lng, state.school.name, 70, () => fitRadius());
-  for (const p of state.inRadius) add(p.lat, p.lng, `${p.name} · ${p._km.toFixed(1)} km`, 90, () => focusProject(p, true));
+  for (const p of shownProjects()) add(p.lat, p.lng, `${p.name} · ${p._km.toFixed(1)} km`, 90, () => focusProject(p, true));
   if (placeMarker) { const ll = placeMarker.getLngLat(); add(ll.lat, ll.lng, placeMarker.getElement().title || 'Place', 50); }
 }
 async function setReal3D(on) {
@@ -2776,7 +2766,7 @@ function rebuildLabels() {
     const [sx, sy] = schoolMeta ? [schoolMeta.x, schoolMeta.y] : llToLocal(state.school.lng, state.school.lat);
     addLabel(`<span class="cap">${CAP_SVG}</span>${esc(state.school.name)}`, 'school', sx, sy, schoolMeta ? schoolMeta.top + 8 : 30, 1000, () => fitRadius());
   }
-  for (const p of state.inRadius) {
+  for (const p of shownProjects()) {
     const m = projectMeta.get(p.id); if (!m) continue;
     addLabel(`<span class="dot"></span>${esc(p.name)} <span class="km">${p._km.toFixed(1)} km</span>`, 'proj' + (state.selectedId === p.id ? ' sel' : ''), m.x, m.y, m.top + 6, 500 - p._km, () => focusProject(p, true), { id: p.id });
   }
@@ -2834,11 +2824,16 @@ function computeInRadius() {
     .sort((a, b) => a._km - b._km);
 }
 function matchesFilters(p) {
-  if (state.segment !== 'all' && p.target_market !== state.segment) return false;
   if (state.bhk !== 'all' && !(p.configurations || []).includes(state.bhk)) return false;
-  return PRICE_BANDS.find(b => b.id === state.price).test(p);
+  const band = PRICE_BANDS.find(b => b.id === state.price);
+  return !band || band.test(p);
 }
-function filtersActive() { return state.segment !== 'all' || state.price !== 'all' || state.bhk !== 'all'; }
+function filtersActive() { return state.price !== 'all' || state.bhk !== 'all'; }
+// With a project open, only that project's name and marker show on the map.
+function shownProjects() {
+  if (!state.selectedId) return state.inRadius;
+  return state.inRadius.filter(p => p.id === state.selectedId);
+}
 function refresh({ fly = false } = {}) {
   state.inRadius = computeInRadius();
   if (state.selectedId && !state.inRadius.some(p => p.id === state.selectedId)) { state.selectedId = null; closePanel('cardPanel'); }
@@ -2874,12 +2869,11 @@ function renderSchoolItems(q = '') {
 function renderChips() {
   document.getElementById('radiusChips').innerHTML = RADII.map(r => `<button class="chip ${r === state.radiusKm ? 'on' : ''}" data-r="${r}" type="button">${r} km</button>`).join('');
   document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { state.radiusKm = +b.dataset.r; refresh({ fly: true }); });
-  document.getElementById('segChips').innerHTML = SEGMENTS.map(s => `<button class="chip seg ${s.id === state.segment ? 'on' : ''}" data-seg="${esc(s.id)}" type="button">${esc(s.label)}</button>`).join('');
-  document.querySelectorAll('[data-seg]').forEach(b => b.onclick = () => { state.segment = b.dataset.seg; refresh(); });
+  // Tap a chip to pick it, tap it again to clear (no "Any" chip).
   document.getElementById('priceChips').innerHTML = PRICE_BANDS.map(b => `<button class="chip seg ${b.id === state.price ? 'on' : ''}" data-price="${b.id}" type="button">${esc(b.label)}</button>`).join('');
-  document.querySelectorAll('[data-price]').forEach(b => b.onclick = () => { state.price = b.dataset.price; refresh(); });
+  document.querySelectorAll('[data-price]').forEach(b => b.onclick = () => { state.price = state.price === b.dataset.price ? 'all' : b.dataset.price; refresh(); });
   document.getElementById('bhkChips').innerHTML = BHKS.map(b => `<button class="chip seg ${b.id === state.bhk ? 'on' : ''}" data-bhk="${esc(b.id)}" type="button">${esc(b.label)}</button>`).join('');
-  document.querySelectorAll('[data-bhk]').forEach(b => b.onclick = () => { state.bhk = b.dataset.bhk; refresh(); });
+  document.querySelectorAll('[data-bhk]').forEach(b => b.onclick = () => { state.bhk = state.bhk === b.dataset.bhk ? 'all' : b.dataset.bhk; refresh(); });
 }
 function setLeftMin(on) {
   document.getElementById('leftCol').classList.toggle('min', on);
@@ -2889,8 +2883,8 @@ function setLeftMin(on) {
 function renderResult() {
   const n = state.inRadius.length;
   document.getElementById('miniName').textContent = state.school ? state.school.name : 'Select a school';
-  const f = [PRICE_BANDS.find(b => b.id === state.price), SEGMENTS.find(x => x.id === state.segment), BHKS.find(x => x.id === state.bhk)]
-    .filter(x => x && x.id !== 'all').map(x => x.label);
+  const f = [PRICE_BANDS.find(b => b.id === state.price), BHKS.find(x => x.id === state.bhk)]
+    .filter(Boolean).map(x => x.label);
   document.getElementById('miniSub').innerHTML = state.school
     ? `${state.radiusKm} km · <b>${n} project${n === 1 ? '' : 's'}</b>${f.length ? ' · ' + esc(f.join(', ')) : ''}`
     : '';
@@ -2934,7 +2928,7 @@ function renderCard(p) {
     <div class="stat" style="margin-top:8px"><div class="k">Price</div><div class="v">${esc(fmtPrice(p))}</div></div>
     <div class="stat" style="margin-top:8px"><div class="k">Corridor</div><div class="v">${esc(p.corridor || '—')}</div></div>
     <div class="card-actions">
-      <a class="btn primary" href="${url}" target="_blank" rel="noopener">Open on proPIUM ↗</a>
+      <a class="btn primary" href="${url}" target="_blank" rel="noopener">Open on prOPIUM ↗</a>
       <a class="btn" href="${dir}" target="_blank" rel="noopener">Directions</a>
     </div>
     <div class="note">3D site is representative, not a surveyed model: tower count from land area, height by segment, construction stage estimated from launch → possession years.</div>`;
@@ -2946,12 +2940,13 @@ function focusProject(p, fly) {
     if (state.school) {
       const km = haversineKm(state.school.lat, state.school.lng, p.lat, p.lng);
       if (km > state.radiusKm) state.radiusKm = RADII.find(r => r >= km) || 5;
-      state.segment = 'all'; state.price = 'all'; state.bhk = 'all';
+      state.price = 'all'; state.bhk = 'all';
       if (km > 5) { const near = SCHOOLS.slice().sort((a, b) => haversineKm(a.lat, a.lng, p.lat, p.lng) - haversineKm(b.lat, b.lng, p.lat, p.lng))[0]; state.school = near; state.radiusKm = RADII.find(r => r >= haversineKm(near.lat, near.lng, p.lat, p.lng)) || 5; }
     }
     refresh();
   }
   state.selectedId = p.id;
+  rebuildLabels(); // only this project stays on the map
   labels.forEach(l => l.el.classList.toggle('sel', l.id === p.id));
   renderCard(p);
   closePanel('listPanel'); closePanel('layersPanel'); openPanel('cardPanel');
@@ -2972,7 +2967,16 @@ function fitRadius() {
 
 // Panels
 function openPanel(id) { document.getElementById(id).classList.add('open'); syncToolbar(); }
-function closePanel(id) { document.getElementById(id).classList.remove('open'); if (id === 'cardPanel') { state.selectedId = null; labels.forEach(l => l.el.classList.remove('sel')); } syncToolbar(); }
+function closePanel(id) {
+  document.getElementById(id).classList.remove('open');
+  if (id === 'cardPanel') {
+    const had = state.selectedId != null;
+    state.selectedId = null;
+    if (had) rebuildLabels(); // every project in the radius shows again
+    labels.forEach(l => l.el.classList.remove('sel'));
+  }
+  syncToolbar();
+}
 function togglePanel(id) { const el = document.getElementById(id); const open = !el.classList.contains('open'); ['listPanel', 'cardPanel', 'layersPanel'].forEach(p => p !== id && document.getElementById(p).classList.remove('open')); if (open) openPanel(id); else closePanel(id); }
 function syncToolbar() {
   document.getElementById('tbList').classList.toggle('on', document.getElementById('listPanel').classList.contains('open'));
@@ -3172,18 +3176,18 @@ function writeUrl() {
   const u = new URL(location.href);
   if (state.school) u.searchParams.set('school', state.school.id);
   u.searchParams.set('r', state.radiusKm);
-  for (const [k, v] of [['seg', state.segment], ['price', state.price], ['bhk', state.bhk]]) { if (v !== 'all') u.searchParams.set(k, v); else u.searchParams.delete(k); }
+  u.searchParams.delete('seg');
+  for (const [k, v] of [['price', state.price], ['bhk', state.bhk]]) { if (v !== 'all') u.searchParams.set(k, v); else u.searchParams.delete(k); }
   history.replaceState(null, '', u);
 }
 function readUrl() {
   const u = new URL(location.href);
   const s = SCHOOLS.find(x => x.id === u.searchParams.get('school'));
   const r = +u.searchParams.get('r');
-  const seg = u.searchParams.get('seg'), price = u.searchParams.get('price'), bhk = u.searchParams.get('bhk');
+  const price = u.searchParams.get('price'), bhk = u.searchParams.get('bhk');
   return {
     school: s || SCHOOLS.find(x => x.name.toLowerCase().includes('heritage')) || SCHOOLS[0],
     radius: RADII.includes(r) ? r : 2.5,
-    seg: SEGMENTS.some(x => x.id === seg) ? seg : 'all',
     price: PRICE_BANDS.some(x => x.id === price) ? price : 'all',
     bhk: BHKS.some(x => x.id === bhk) ? bhk : 'all'
   };
@@ -3245,7 +3249,7 @@ map.on('style.load', () => {
   if (firstLoad) {
     firstLoad = false;
     const u = readUrl();
-    state.school = u.school; state.radiusKm = u.radius; state.segment = u.seg; state.price = u.price; state.bhk = u.bhk;
+    state.school = u.school; state.radiusKm = u.radius; state.price = u.price; state.bhk = u.bhk;
     const h = now.getHours() + now.getMinutes() / 60;
     // Cinematic base opens at golden hour (long warm shadows); the time pill's "Now" restores the clock
     applyTime(state.base === 'cinematic' && !new URL(location.href).searchParams.has('now') ? 16.5 : clamp(h, 5, 21));
