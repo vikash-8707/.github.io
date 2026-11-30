@@ -121,7 +121,7 @@ function inExclusion(e, lx, ly, ring) {
   return false;
 }
 // Building geometry for one vector tile. lite = far-away tile: skip small details.
-const BLD_KINDS = ['res', 'tower', 'office', 'ind', 'gShop', 'gStilt', 'parapet', 'roof', 'metalRoof'];
+const BLD_KINDS = ['res', 'tower', 'office', 'officeB', 'ind', 'gShop', 'gStilt', 'parapet', 'roof', 'metalRoof'];
 function buildTileGeometry(L, t, excl, lite) {
   const n = 2 ** t.z, ext = L.extent;
   const bufs = {}; for (const k of BLD_KINDS) bufs[k] = new Buf();
@@ -162,7 +162,9 @@ function buildTileGeometry(L, t, excl, lite) {
       if (h >= 40) { kind = hash % 3 === 0 ? 'tower' : 'office'; }
       else if (area >= 2500 && h < 20) { kind = 'ind'; }
       else if (h >= 16.6) { kind = hash % 4 === 0 ? 'office' : 'tower'; }
-      if (kind === 'tower') tints = TOWER_TINTS; else if (kind === 'office') tints = OFFICE_TINTS; else if (kind === 'ind') tints = IND_TINTS;
+      // about half the glass offices get the darker blue reflective curtain wall (Cyber City look)
+      if (kind === 'office' && (hash >>> 6) % 2 === 0) kind = 'officeB';
+      if (kind === 'tower') tints = TOWER_TINTS; else if (kind === 'office' || kind === 'officeB') tints = OFFICE_TINTS; else if (kind === 'ind') tints = IND_TINTS;
       const rgb = tints[hash % tints.length];
       const rings = [[outer, false], ...holes.map(r => [r, true])];
       let outerTop = null;
@@ -170,9 +172,9 @@ function buildTileGeometry(L, t, excl, lite) {
       if (!lite && kind === 'res' && hmin < 0.5 && h >= 6.5) {
         const gb = (hash >>> 11) % 10 < 3 ? bufs.gShop : bufs.gStilt;
         for (const [r, hole] of rings) { addWalls(gb, r, hole, 0, GROUND_H, rgb, 0, GROUND_H); addWalls(bufs.res, r, hole, GROUND_H, h, rgb, GROUND_H, FLOOR); }
-      } else if (!lite && (kind === 'office' || kind === 'tower') && h >= 28 && hmin < 0.5 && !holes.length && area > 450) {
+      } else if (!lite && (kind === 'office' || kind === 'officeB' || kind === 'tower') && h >= 28 && hmin < 0.5 && !holes.length && area > 450) {
         // high-rise: wider podium (lobby / retail floors), tower set back above it
-        const podH = (kind === 'office' ? 3 : 2) * 4.2, inset = clamp(Math.sqrt(area) * 0.09, 1.6, 4.5);
+        const podH = (kind === 'tower' ? 2 : 3) * 4.2, inset = clamp(Math.sqrt(area) * 0.09, 1.6, 4.5);
         const top = insetRing(outer, inset);
         addWalls(bufs[kind], outer, false, 0, podH, darker(rgb, 0.86), 0, 4.2);
         addWalls(bufs.parapet, outer, false, podH, podH + 1.1, [232, 232, 228], podH, 1.1);
@@ -185,7 +187,7 @@ function buildTileGeometry(L, t, excl, lite) {
       }
       const roofRing = outerTop || outer;
       // parapet around the roof edge
-      const pH = kind === 'res' ? 1.0 : kind === 'ind' ? 0.8 : kind === 'office' ? 1.4 : 1.2;
+      const pH = kind === 'res' ? 1.0 : kind === 'ind' ? 0.8 : kind === 'office' || kind === 'officeB' ? 1.4 : 1.2;
       const pc = kind === 'res' ? rgb : [236, 236, 233];
       if (!lite) for (const [r] of (outerTop ? [[outerTop]] : rings)) addWalls(bufs.parapet, r, false, h, h + pH, pc, h, pH);
       // roof

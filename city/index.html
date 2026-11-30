@@ -77,6 +77,8 @@
     .sr-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; cursor: pointer; }
     .sr-item:hover, .sr-item.active { background: rgba(255,255,255,.07); }
     .sr-item .sub { color: var(--muted); font-size: 12px; }
+    .sr-head { padding: 8px 10px 4px; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+    .place-pin { width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--gold); border: 3px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
     .sr-kind { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-left: auto; }
 
     .catch { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
@@ -212,6 +214,17 @@
 
     /* ---------- 3D labels ---------- */
     #labels { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
+    #real3d { position: fixed; inset: 0; z-index: 12; display: none; background: #0b0b0e; }
+    #real3d.on { display: block; }
+    #real3d gmp-map-3d { width: 100%; height: 100%; display: block; }
+    #real3dMsg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 420px; padding: 16px 18px; text-align: center; font-size: 13.5px; color: #e4e4e7; }
+    body.real3d-on #labels, body.real3d-on #toolsZoom, body.real3d-on #timeWrap, body.real3d-on #coords, body.real3d-on #status, body.real3d-on #viewsWrap { display: none; }
+    .key-row { display: none; gap: 6px; padding: 4px 6px 10px; }
+    .key-row.show { display: flex; }
+    .key-row input { flex: 1; min-width: 0; padding: 7px 9px; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: 12.5px; outline: 0; }
+    .key-row button { padding: 0 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: rgba(255,255,255,.08); color: var(--text); font-weight: 600; font-size: 12.5px; cursor: pointer; }
+    .key-note { display: none; padding: 0 6px 10px; font-size: 11.5px; color: var(--faint); line-height: 1.45; }
+    .key-note.show { display: block; }
     .lbl { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 7px; padding: 5px 11px 5px 6px; border-radius: 9px; background: rgba(24, 24, 28, 0.84); border: 1px solid rgba(255,255,255,.12); color: #fff; font-weight: 600; font-size: 13px; white-space: nowrap; pointer-events: auto; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); will-change: transform; transition: opacity .18s; }
     .lbl::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 1.5px; height: 7px; background: rgba(255,255,255,.55); transform: translateX(-50%); }
     .lbl.hidden { opacity: 0; pointer-events: none; }
@@ -247,6 +260,7 @@
 <body>
   <div id="map"></div>
   <div id="labels"></div>
+  <div id="real3d"><div class="glass" id="real3dMsg" hidden></div></div>
 
   <div id="boot"><div><div class="t">proPIUM Gurugram</div><div class="s">Loading 3D city…</div><div class="bar"><i id="bootBar"></i></div></div></div>
 
@@ -254,7 +268,7 @@
   <div id="leftCol">
     <div class="glass search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="searchInput" placeholder="Search projects, schools, sectors" autocomplete="off" />
+      <input id="searchInput" placeholder="Search projects, schools, your society or address" autocomplete="off" />
       <div class="kbd"><span>⌘</span><span>K</span></div>
       <div id="searchResults" class="glass"></div>
     </div>
@@ -349,6 +363,9 @@
       <div class="opt-row"><span>Radius fence</span><button class="switch on" data-opt="fence" type="button"></button></div>
       <div class="opt-row"><span>Other schools</span><button class="switch" data-opt="schools" type="button"></button></div>
       <div class="opt-row"><span>Sector names</span><button class="switch on" data-opt="places" type="button"></button></div>
+      <div class="opt-row"><span>Real 3D <small style="color:var(--faint)">(Google, photo-realistic)</small></span><button class="switch" id="real3dSwitch" type="button"></button></div>
+      <div class="key-row" id="real3dKeyRow"><input id="real3dKey" placeholder="Paste Google Maps API key" autocomplete="off" spellcheck="false" /><button id="real3dKeySave" type="button">Save</button></div>
+      <div class="key-note" id="real3dKeyNote">Needs a Google Maps Platform key with the Maps JavaScript API and Map Tiles API enabled. It is stored only in this browser. <a href="#" id="real3dKeyClear" style="color:var(--gold)">Remove key</a></div>
     </div>
   </div>
 
@@ -702,6 +719,18 @@ function facadeTextures(kind) {
         g.fillStyle = '#2f3a42'; g.fillRect(wx, wy, ww, wh);
         if (rnd() < 0.25) lit.push([wx, wy, ww, wh]);
       }
+    } else if (kind === 'officeB') { // deep blue reflective curtain wall, light band every 2 floors, slim fins
+      const sky = g.createLinearGradient(0, 0, 0, S); sky.addColorStop(0, '#5f7fa6'); sky.addColorStop(0.55, '#2f4a70'); sky.addColorStop(1, '#1d3150');
+      g.fillStyle = sky; g.fillRect(0, 0, S, S);
+      for (let f = 0; f < 4; f++) for (let b = 0; b < 8; b++) {
+        const x = b * bw / 2, y = f * fh, v = (rnd() - 0.5) * 0.14;
+        g.fillStyle = v > 0 ? `rgba(200,220,255,${v})` : `rgba(0,8,25,${-v})`; g.fillRect(x, y, bw / 2, fh);
+        if (rnd() < 0.32) lit.push([x + 2, y + 2, bw / 2 - 4, fh * 0.8]);
+      }
+      for (let f = 0; f < 4; f++) { g.fillStyle = 'rgba(10,20,35,0.55)'; g.fillRect(0, f * fh + fh * 0.9, S, 3); }  // thin floor joints
+      for (const f of [1, 3]) { g.fillStyle = '#c9d0d6'; g.fillRect(0, f * fh + fh * 0.86, S, fh * 0.14); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(0, f * fh + fh * 0.86, S, 2); }
+      g.fillStyle = 'rgba(30,45,70,0.7)'; for (let b = 0; b <= 8; b++) g.fillRect(b * bw / 2 - 1, 0, 2, S);   // mullions
+      g.fillStyle = 'rgba(225,230,235,0.9)'; for (let b = 0; b < 4; b++) g.fillRect(b * bw + bw * 0.5 - 3, 0, 6, S); // fins
     } else if (kind === 'schoolLight') { // tintable plastered school block: ribbon windows, sill bands, pilasters
       g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, S, S);
       noise(g, S, rnd, 2200, 0.05, false);
@@ -1066,7 +1095,7 @@ function addHaze(mat) {
   mat.needsUpdate = true;
 }
 function makeMaterials() {
-  const res = facadeTextures('res'), tower = facadeTextures('tower'), office = facadeTextures('office'), school = facadeTextures('school'), ind = facadeTextures('ind'), frame = facadeTextures('frame'), schoolLight = facadeTextures('schoolLight');
+  const res = facadeTextures('res'), tower = facadeTextures('tower'), office = facadeTextures('office'), school = facadeTextures('school'), ind = facadeTextures('ind'), frame = facadeTextures('frame'), schoolLight = facadeTextures('schoolLight'), officeB = facadeTextures('officeB');
   const gShop = groundTextures('shop'), gStilt = groundTextures('stilt');
   const roofTex = roofTexture();
   const mk = (t, rough, metal) => new THREE.MeshStandardMaterial({ map: t.color, emissiveMap: t.emissive, emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, roughness: rough, metalness: metal, shadowSide: THREE.DoubleSide });
@@ -1074,6 +1103,7 @@ function makeMaterials() {
     res: mk(res, 0.92, 0.0),
     tower: mk(tower, 0.6, 0.05),
     office: mk(office, 0.18, 0.0),
+    officeB: mk(officeB, 0.1, 0.0),
     school: mk(school, 0.85, 0.0),
     schoolLight: mk(schoolLight, 0.88, 0.0),
     ind: mk(ind, 0.7, 0.1),
@@ -1114,7 +1144,7 @@ function makeMaterials() {
     lightPool: new THREE.MeshBasicMaterial({ map: lightPoolTexture(), color: 0xffe2b8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })
   });
   // distance haze on everything that stands up (golden-hour atmosphere)
-  for (const k of ['res', 'tower', 'office', 'school', 'schoolLight', 'ind', 'gShop', 'gStilt', 'parapet', 'metalRoof', 'tank', 'roof', 'crown', 'frame', 'plain', 'tree', 'metro', 'medianSide', 'lampPole', 'lampHead']) addHaze(MATS[k]);
+  for (const k of ['res', 'tower', 'office', 'officeB', 'school', 'schoolLight', 'ind', 'gShop', 'gStilt', 'parapet', 'metalRoof', 'tank', 'roof', 'crown', 'frame', 'plain', 'tree', 'metro', 'medianSide', 'lampPole', 'lampHead']) addHaze(MATS[k]);
   MATS.roof.map.repeat.set(1, 1); // roof uvs are already scaled
   MATS.metalRoof.map.repeat.set(1, 1);
 }
@@ -1130,12 +1160,12 @@ function makeSkyEnv() {
   SKY_ENV = env;
   // three's env lookups are y-up; rotate our z-up frame into it
   const rotX = +(new URL(location.href).searchParams.get('envrot') ?? -1) * Math.PI / 2;
-  for (const k of ['office', 'tower']) { MATS[k].envMap = env; MATS[k].envMapRotation = new THREE.Euler(rotX, 0, 0); MATS[k].envMapIntensity = k === 'office' ? 0.9 : 0.25; }
+  for (const k of ['office', 'officeB', 'tower']) { MATS[k].envMap = env; MATS[k].envMapRotation = new THREE.Euler(rotX, 0, 0); MATS[k].envMapIntensity = k === 'tower' ? 0.25 : k === 'officeB' ? 1.2 : 0.9; }
   if (new URL(location.href).searchParams.has('debugEnv')) {
     const sp = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 32), new THREE.MeshStandardMaterial({ metalness: 1, roughness: 0, envMap: env, envMapRotation: new THREE.Euler(rotX, 0, 0) }));
     const [x, y] = llToLocal(77.0835, 28.4215); sp.position.set(x, y, 120); scene.add(sp);
   }
-  MATS.office.metalness = 0.55; MATS.office.needsUpdate = true; MATS.tower.needsUpdate = true;
+  MATS.office.metalness = 0.55; MATS.office.needsUpdate = true; MATS.officeB.metalness = 0.75; MATS.officeB.needsUpdate = true; MATS.tower.needsUpdate = true;
 }
 
 const customLayer = {
@@ -1275,7 +1305,7 @@ function applyTime(hour) {
     hemi.color.set(mixHex('#6f82b8', mixHex('#dbe8ff', '#ffe2c2', warm), day));
     hemi.groundColor.set(mixHex('#5a4636', mixHex('#8a7a62', '#b89a72', warm), day));
     shadowGround.material.opacity = 0.36 * smooth(1.5, 10, el);
-    for (const k of ['res', 'tower', 'office', 'school', 'schoolLight', 'ind', 'gShop', 'gStilt']) MATS[k].emissiveIntensity = (k === 'gShop' ? 1.9 : 1.5) * night + 0.15 * warm * day;
+    for (const k of ['res', 'tower', 'office', 'officeB', 'school', 'schoolLight', 'ind', 'gShop', 'gStilt']) MATS[k].emissiveIntensity = (k === 'gShop' ? 1.9 : 1.5) * night + 0.15 * warm * day;
     renderer.toneMappingExposure = lerp(0.9, 1.05, day);
     if (lightMesh) lightMesh.visible = night > 0.2 || warm > 0.75;
     const lampOn = 1 - smooth(-1, 5, el); // street lights switch on around sunset
@@ -1285,7 +1315,7 @@ function applyTime(hour) {
     LAMP_GLOW.uOn.value = lampOn;
     if (beamMesh) { beamMesh.visible = lampOn > 0.05; beamMesh.material.opacity = 0.9 * lampOn; }
     if (vehPaint) vehPaint.envMapIntensity = 0.05 + 0.65 * day;
-    if (MATS.office.envMap) { MATS.office.envMapIntensity = 0.1 + 0.8 * day; MATS.tower.envMapIntensity = 0.03 + 0.22 * day; }
+    if (MATS.office.envMap) { MATS.office.envMapIntensity = 0.1 + 0.8 * day; MATS.officeB.envMapIntensity = 0.15 + 1.05 * day; MATS.tower.envMapIntensity = 0.03 + 0.22 * day; }
   }
   // Map ground + sky
   if (map.getLayer('Satellite')) {
@@ -2640,6 +2670,92 @@ function addLabel(html, cls, x, y, z, prio, onClick, meta = {}) {
   labels.push(L);
   return L;
 }
+// =====================================================================
+// REAL 3D: Google Photorealistic 3D Maps (every real building, from aerial imagery)
+// =====================================================================
+const R3D = { active: false, el: null, lib: null, loading: null, markers: [] };
+const R3D_KEY_STORE = 'city.googleMapsKey';
+function r3dKey() { try { return localStorage.getItem(R3D_KEY_STORE) || ''; } catch (e) { return ''; } }
+function r3dMsg(text) { const m = document.getElementById('real3dMsg'); m.hidden = !text; m.textContent = text || ''; }
+function loadGoogle3D(key) {
+  if (R3D.loading) return R3D.loading;
+  R3D.loading = new Promise((resolve, reject) => {
+    window.__r3dReady = () => resolve();
+    window.gm_authFailure = () => { r3dMsg('Google rejected this API key. Check that Maps JavaScript API and Map Tiles API are enabled, billing is on, and this site is allowed in the key restrictions.'); };
+    const sc = document.createElement('script');
+    sc.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=beta&libraries=maps3d&callback=__r3dReady`;
+    sc.async = true; sc.onerror = () => reject(new Error('Could not load Google Maps'));
+    document.head.appendChild(sc);
+  }).then(() => google.maps.importLibrary('maps3d')).then(lib => (R3D.lib = lib));
+  R3D.loading.catch(() => { R3D.loading = null; });
+  return R3D.loading;
+}
+// MapLibre camera -> Google 3D camera (range = metres from the camera to the point it looks at)
+function r3dCameraFromMap() {
+  const c = map.getCenter(), z = map.getZoom();
+  const mpp = 40075016.7 * Math.cos(c.lat * Math.PI / 180) / (512 * 2 ** z);
+  const range = ((map.transform && map.transform.cameraToCenterDistance) || 800) * mpp;
+  return { center: { lat: c.lat, lng: c.lng, altitude: 0 }, range: clamp(range, 150, 60000), tilt: clamp(map.getPitch(), 0, 80), heading: (map.getBearing() + 360) % 360 };
+}
+function r3dSync(fly) {
+  if (!R3D.active || !R3D.el) return;
+  const cam = r3dCameraFromMap();
+  if (fly && R3D.el.flyCameraTo) R3D.el.flyCameraTo({ endCamera: cam, durationMillis: 1400 });
+  else Object.assign(R3D.el, cam);
+}
+function r3dMarkers() {
+  if (!R3D.active || !R3D.el || !R3D.lib) return;
+  R3D.markers.forEach(m => m.remove()); R3D.markers = [];
+  const { Marker3DInteractiveElement } = R3D.lib;
+  const add = (lat, lng, label, alt, onClick) => {
+    const m = new Marker3DInteractiveElement({ position: { lat, lng, altitude: alt }, label, altitudeMode: 'RELATIVE_TO_GROUND', extruded: true });
+    if (onClick) m.addEventListener('gmp-click', onClick);
+    R3D.el.append(m); R3D.markers.push(m);
+  };
+  if (state.school) add(state.school.lat, state.school.lng, state.school.name, 70, () => fitRadius());
+  for (const p of state.inRadius) add(p.lat, p.lng, `${p.name} · ${p._km.toFixed(1)} km`, 90, () => focusProject(p, true));
+  if (placeMarker) { const ll = placeMarker.getLngLat(); add(ll.lat, ll.lng, placeMarker.getElement().title || 'Place', 50); }
+}
+async function setReal3D(on) {
+  const sw = document.getElementById('real3dSwitch');
+  const key = r3dKey();
+  document.getElementById('real3dKeyRow').classList.toggle('show', on && !key);
+  document.getElementById('real3dKeyNote').classList.toggle('show', on || !!key);
+  if (on && !key) { sw.classList.add('on'); document.getElementById('real3dKey').focus(); return; }
+  R3D.active = on; sw.classList.toggle('on', on);
+  document.getElementById('real3d').classList.toggle('on', on);
+  document.body.classList.toggle('real3d-on', on);
+  if (!on) { // back to our city: follow where the user looked in Google 3D
+    if (R3D.el && R3D.el.center) { const c = R3D.el.center; map.jumpTo({ center: [c.lng, c.lat], bearing: R3D.el.heading || 0, pitch: Math.min(R3D.el.tilt || 60, 80) }); }
+    return;
+  }
+  r3dMsg('Loading Google 3D…');
+  try {
+    const lib = await loadGoogle3D(key);
+    if (!R3D.el) {
+      R3D.el = new lib.Map3DElement({ ...r3dCameraFromMap(), mode: 'HYBRID', defaultUIDisabled: false });
+      document.getElementById('real3d').appendChild(R3D.el);
+    } else r3dSync(false);
+    r3dMsg(''); r3dMarkers();
+  } catch (e) { r3dMsg(e.message || 'Could not start Google 3D.'); }
+}
+function initReal3DUi() {
+  document.getElementById('real3dSwitch').onclick = () => setReal3D(!document.getElementById('real3dSwitch').classList.contains('on'));
+  document.getElementById('real3dKeySave').onclick = () => {
+    const v = document.getElementById('real3dKey').value.trim(); if (!v) return;
+    try { localStorage.setItem(R3D_KEY_STORE, v); } catch (e) {}
+    document.getElementById('real3dKey').value = ''; setReal3D(true);
+  };
+  document.getElementById('real3dKey').onkeydown = e => { if (e.key === 'Enter') document.getElementById('real3dKeySave').click(); };
+  document.getElementById('real3dKeyClear').onclick = e => {
+    e.preventDefault(); try { localStorage.removeItem(R3D_KEY_STORE); } catch (err) {}
+    setReal3D(false); document.getElementById('real3dKeyNote').classList.remove('show');
+    toast('Google key removed from this browser');
+  };
+  document.getElementById('real3dKeyNote').classList.toggle('show', !!r3dKey());
+  map.on('moveend', () => r3dSync(true)); // our fly-tos (search, project, fit radius) steer the Google camera too
+  if (new URL(location.href).searchParams.get('real3d') === '1') setReal3D(true);
+}
 function rebuildLabels() {
   clearLabels();
   if (state.school) {
@@ -2659,6 +2775,7 @@ function rebuildLabels() {
       addLabel(`<span class="cap">${CAP_SVG}</span>${esc(s.name)}`, 'minor', x, y, 22, 100 - km, () => selectSchool(s, true));
     }
   }
+  r3dMarkers();
   map.triggerRepaint();
 }
 function updateLabels() {
@@ -2877,31 +2994,76 @@ document.getElementById('schoolFilterInput').oninput = e => renderSchoolItems(e.
 
 // Search
 const searchInput = document.getElementById('searchInput'), searchResults = document.getElementById('searchResults');
-let srItems = [], srIndex = 0;
-function runSearch() {
-  const q = searchInput.value.trim().toLowerCase();
-  if (!q) { searchResults.classList.remove('open'); return; }
-  const ps = PROJECTS.filter(p => (p.name + ' ' + (p.developer || '') + ' ' + (p.sector || '')).toLowerCase().includes(q)).slice(0, 6).map(p => ({ kind: 'Project', p }));
-  const ss = SCHOOLS.filter(s => (s.name + ' ' + (s.corridor || '')).toLowerCase().includes(q)).slice(0, 4).map(s => ({ kind: 'School', s }));
-  srItems = ss.concat(ps); srIndex = 0;
-  searchResults.innerHTML = srItems.map((it, i) => it.kind === 'School'
-    ? `<div class="sr-item ${i === 0 ? 'active' : ''}" data-i="${i}"><div><div style="font-weight:600">${esc(it.s.name)}</div><div class="sub">${esc(it.s.corridor || '')}</div></div><span class="sr-kind">School</span></div>`
-    : `<div class="sr-item ${i === 0 ? 'active' : ''}" data-i="${i}"><div><div style="font-weight:600">${esc(it.p.name)}</div><div class="sub">${esc(it.p.sector || '')} · ${esc(it.p.developer || '')}</div></div><span class="sr-kind">Project</span></div>`
-  ).join('') || '<div class="empty">No matches</div>';
+let srItems = [], srIndex = 0, srPlaces = [], srSeq = 0, srTimer = null;
+const GURUGRAM_BBOX = '76.85,28.32,77.20,28.56';
+function renderSearch() {
+  const row = (it, i) => {
+    const act = i === srIndex ? 'active' : '';
+    if (it.kind === 'School') return `<div class="sr-item ${act}" data-i="${i}"><div><div style="font-weight:600">${esc(it.s.name)}</div><div class="sub">${esc(it.s.corridor || '')}</div></div><span class="sr-kind">School</span></div>`;
+    if (it.kind === 'Project') return `<div class="sr-item ${act}" data-i="${i}"><div><div style="font-weight:600">${esc(it.p.name)}</div><div class="sub">${esc(it.p.sector || '')} · ${esc(it.p.developer || '')}</div></div><span class="sr-kind">Project</span></div>`;
+    return `<div class="sr-item ${act}" data-i="${i}"><div style="min-width:0"><div style="font-weight:600">${esc(it.name)}</div><div class="sub">${esc(it.sub)}</div></div><span class="sr-kind">Place</span></div>`;
+  };
+  const local = srItems.filter(it => it.kind !== 'Place');
+  srItems = local.concat(srPlaces);
+  let html = srItems.map((it, i) => (it.kind === 'Place' && (i === 0 || srItems[i - 1].kind !== 'Place') ? '<div class="sr-head">Places in Gurugram</div>' : '') + row(it, i)).join('');
+  if (!html) html = srTimer || srSeq ? '<div class="empty">Searching places…</div>' : '<div class="empty">No matches</div>';
+  searchResults.innerHTML = html;
   searchResults.classList.add('open');
   searchResults.querySelectorAll('[data-i]').forEach(el => el.onclick = () => pickSearch(+el.dataset.i));
+}
+// Addresses, societies, sectors and roads from MapTiler geocoding, kept to Gurugram
+async function searchPlaces(q, seq) {
+  const ll = q.match(/^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/);
+  if (ll) { srPlaces = [{ kind: 'Place', name: `${(+ll[1]).toFixed(5)}, ${(+ll[2]).toFixed(5)}`, sub: 'Coordinates', lng: +ll[2], lat: +ll[1] }]; return; }
+  try {
+    const c = map.getCenter();
+    const url = `https://api.maptiler.com/geocoding/${encodeURIComponent(q)}.json?key=${MAPTILER_KEY}&bbox=${GURUGRAM_BBOX}&proximity=${c.lng.toFixed(4)},${c.lat.toFixed(4)}&limit=6&language=en&autocomplete=true`;
+    const d = await (await fetch(url)).json();
+    if (seq !== srSeq) return; // a newer query is running
+    srPlaces = (d.features || []).map(f => {
+      const parts = (f.place_name || f.text || '').split(',').map(x => x.trim()).filter(Boolean);
+      return { kind: 'Place', name: f.text || parts[0] || q, sub: parts.slice(1).join(', ').replace(/,?\s*India$/, ''), lng: f.center[0], lat: f.center[1] };
+    });
+  } catch (e) { if (seq === srSeq) srPlaces = []; }
+}
+function runSearch() {
+  const raw = searchInput.value.trim(), q = raw.toLowerCase();
+  clearTimeout(srTimer); srTimer = null;
+  if (!q) { srPlaces = []; searchResults.classList.remove('open'); return; }
+  const ps = PROJECTS.filter(p => (p.name + ' ' + (p.developer || '') + ' ' + (p.sector || '')).toLowerCase().includes(q)).slice(0, 6).map(p => ({ kind: 'Project', p }));
+  const ss = SCHOOLS.filter(s => (s.name + ' ' + (s.corridor || '')).toLowerCase().includes(q)).slice(0, 4).map(s => ({ kind: 'School', s }));
+  srItems = ss.concat(ps); srIndex = 0; srPlaces = [];
+  renderSearch();
+  if (raw.length < 3) return;
+  const seq = ++srSeq;
+  srTimer = setTimeout(async () => { srTimer = null; await searchPlaces(raw, seq); if (seq === srSeq && searchInput.value.trim() === raw) renderSearch(); }, 280);
+}
+let placeMarker = null;
+function goToPlace(it) {
+  if (placeMarker) placeMarker.remove();
+  const el = document.createElement('div'); el.className = 'place-pin'; el.title = it.name;
+  placeMarker = new maptilersdk.Marker({ element: el, anchor: 'bottom' }).setLngLat([it.lng, it.lat]).addTo(map);
+  r3dMarkers();
+  prefetchView(it.lng, it.lat, 16.5);
+  map.flyTo({ center: [it.lng, it.lat], zoom: 17.4, pitch: 62, bearing: map.getBearing(), speed: 1.2, curve: 1.3, essential: true });
+  // nearest school with projects around the place, so the catchment filters still make sense
+  const near = SCHOOLS.slice().sort((a, b) => haversineKm(a.lat, a.lng, it.lat, it.lng) - haversineKm(b.lat, b.lng, it.lat, it.lng))[0];
+  const km = near ? haversineKm(near.lat, near.lng, it.lat, it.lng) : 99;
+  toast(near && km <= 3 ? `${it.name} · nearest school: ${near.name} (${km.toFixed(1)} km)` : it.name);
 }
 function pickSearch(i) {
   const it = srItems[i]; if (!it) return;
   searchResults.classList.remove('open'); searchInput.blur();
-  if (it.kind === 'School') selectSchool(it.s, true); else focusProject(it.p, true);
+  if (it.kind === 'School') selectSchool(it.s, true);
+  else if (it.kind === 'Place') goToPlace(it);
+  else focusProject(it.p, true);
 }
 searchInput.addEventListener('input', runSearch);
 searchInput.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault(); srIndex = clamp(srIndex + (e.key === 'ArrowDown' ? 1 : -1), 0, srItems.length - 1);
     searchResults.querySelectorAll('[data-i]').forEach(el => el.classList.toggle('active', +el.dataset.i === srIndex));
-  } else if (e.key === 'Enter') pickSearch(srIndex);
+  } else if (e.key === 'Enter') { if (srItems.length) pickSearch(srIndex); }
   else if (e.key === 'Escape') { searchResults.classList.remove('open'); searchInput.blur(); }
 });
 document.addEventListener('keydown', e => {
@@ -3048,6 +3210,7 @@ function applyBaseLook() {
   if (map.getLayer('Place labels')) { map.setPaintProperty('Place labels', 'text-color', 'rgba(255,255,255,0.78)'); map.setPaintProperty('Place labels', 'text-halo-color', 'rgba(0,0,0,0.55)'); }
 }
 let firstLoad = true;
+initReal3DUi();
 map.on('style.load', () => {
   window.__perf.styleLoad ??= performance.now();
   applyBaseLook();
