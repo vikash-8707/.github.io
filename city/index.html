@@ -31,6 +31,7 @@
   <script defer src="https://cdn.maptiler.com/maptiler-sdk-js/v2.5.1/maptiler-sdk.umd.min.js"></script>
   <script defer src="data.js"></script>
   <script defer src="prices.js"></script>
+  <script defer src="landmarks.js"></script>
 
   <style>
     :root {
@@ -234,6 +235,9 @@
     .lbl:hover, .lbl.sel { background: rgba(36, 30, 14, 0.95); border-color: rgba(245,196,81,.7); z-index: 5; }
     .lbl.school { background: rgba(127, 29, 29, 0.92); border-color: rgba(252,165,165,.45); font-size: 13.5px; }
     .lbl.school .cap { width: 18px; height: 18px; display: grid; place-items: center; }
+    .lbl.lm { background: rgba(18,22,30,.78); border-color: rgba(255,255,255,.14); font-weight: 600; font-size: 12px; color: #f4f4f5; padding: 4px 10px 4px 6px; }
+    .lbl.lm .ic { width: 16px; height: 16px; border-radius: 5px; display: grid; place-items: center; font-size: 9.5px; font-weight: 800; color: #111; flex: none; }
+    .lbl.lm::after { background: rgba(255,255,255,.35); }
     .lbl.minor { background: rgba(24,24,28,.72); font-weight: 500; font-size: 12px; color: #e4e4e7; padding: 4px 9px 4px 6px; }
     .lbl.minor .cap { opacity: .8; }
 
@@ -362,6 +366,7 @@
       <div class="opt-row"><span>Sun shadows</span><button class="switch on" data-opt="shadows" type="button"></button></div>
       <div class="opt-row"><span>Radius fence</span><button class="switch on" data-opt="fence" type="button"></button></div>
       <div class="opt-row"><span>Other schools</span><button class="switch" data-opt="schools" type="button"></button></div>
+      <div class="opt-row"><span>Famous places</span><button class="switch on" data-opt="landmarks" type="button"></button></div>
       <div class="opt-row"><span>Sector names</span><button class="switch on" data-opt="places" type="button"></button></div>
       <div class="opt-row"><span>Real 3D <small style="color:var(--faint)">(Google, photo-realistic)</small></span><button class="switch" id="real3dSwitch" type="button"></button></div>
       <div class="key-row" id="real3dKeyRow"><input id="real3dKey" placeholder="Paste Google Maps API key" autocomplete="off" spellcheck="false" /><button id="real3dKeySave" type="button">Save</button></div>
@@ -422,6 +427,10 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // DATA
 // =====================================================================
 const SCHOOLS = (typeof REAL_SCHOOLS_DATA !== 'undefined') ? REAL_SCHOOLS_DATA : [];
+const LANDMARKS = (typeof REAL_LANDMARKS !== 'undefined') ? REAL_LANDMARKS : [];
+// badge letter + colour per kind of famous place
+const LM_STYLE = { mall: ['S', '#f472b6'], business: ['B', '#60a5fa'], metro: ['M', '#facc15'], rail: ['R', '#facc15'], hospital: ['+', '#f87171'], tower: ['T', '#a5b4fc'], attraction: ['★', '#4ade80'], university: ['U', '#c084fc'], hotel: ['H', '#fb923c'], stadium: ['S', '#34d399'] };
+const LM_KIND_NAME = { mall: 'Mall', business: 'Business park', metro: 'Metro', rail: 'Railway', hospital: 'Hospital', tower: 'Tower', attraction: 'Landmark', university: 'University', hotel: 'Hotel', stadium: 'Stadium' };
 const PROJECTS = (typeof REAL_PROJECTS_DATA !== 'undefined') ? REAL_PROJECTS_DATA : [];
 const PRICES = (typeof REAL_PROJECT_PRICES !== 'undefined') ? REAL_PROJECT_PRICES : {};
 for (const p of PROJECTS) { const pr = PRICES[p.id]; p._pmin = pr ? pr[0] : null; p._pmax = pr ? pr[1] : null; }
@@ -465,7 +474,7 @@ const state = {
   selectedId: null,
   base: 'cinematic',
   hour: 12,
-  opts: { buildings: true, roads: true, lights: true, traffic: true, shadows: true, fence: true, schools: false, places: true },
+  opts: { buildings: true, roads: true, lights: true, landmarks: true, traffic: true, shadows: true, fence: true, schools: false, places: true },
   orbit: false
 };
 
@@ -2756,6 +2765,11 @@ function initReal3DUi() {
   map.on('moveend', () => r3dSync(true)); // our fly-tos (search, project, fit radius) steer the Google camera too
   if (new URL(location.href).searchParams.get('real3d') === '1') setReal3D(true);
 }
+function goToLandmark(lm) {
+  prefetchView(lm.lng, lm.lat, 16.5);
+  map.flyTo({ center: [lm.lng, lm.lat], zoom: lm.h && lm.h > 60 ? 16.6 : 17.2, pitch: 62, bearing: map.getBearing(), speed: 1.2, curve: 1.3, essential: true });
+  toast(`${lm.n} · ${LM_KIND_NAME[lm.k] || 'Place'}`);
+}
 function rebuildLabels() {
   clearLabels();
   if (state.school) {
@@ -2765,6 +2779,11 @@ function rebuildLabels() {
   for (const p of state.inRadius) {
     const m = projectMeta.get(p.id); if (!m) continue;
     addLabel(`<span class="dot"></span>${esc(p.name)} <span class="km">${p._km.toFixed(1)} km</span>`, 'proj' + (state.selectedId === p.id ? ' sel' : ''), m.x, m.y, m.top + 6, 500 - p._km, () => focusProject(p, true), { id: p.id });
+  }
+  if (state.opts.landmarks) for (const lm of LANDMARKS) {
+    const [x, y] = llToLocal(lm.lng, lm.lat), [ch, col] = LM_STYLE[lm.k] || ['•', '#e4e4e7'];
+    const L = addLabel(`<span class="ic" style="background:${col}">${ch}</span>${esc(lm.n)}`, 'lm', x, y, (lm.h || 24) + 4, 200 - (lm.h ? 0 : 20), () => goToLandmark(lm));
+    L.el.title = LM_KIND_NAME[lm.k] || 'Place';
   }
   if (state.opts.schools && state.school) {
     for (const s of SCHOOLS) {
@@ -3000,6 +3019,7 @@ function renderSearch() {
   const row = (it, i) => {
     const act = i === srIndex ? 'active' : '';
     if (it.kind === 'School') return `<div class="sr-item ${act}" data-i="${i}"><div><div style="font-weight:600">${esc(it.s.name)}</div><div class="sub">${esc(it.s.corridor || '')}</div></div><span class="sr-kind">School</span></div>`;
+    if (it.kind === 'Landmark') return `<div class="sr-item ${act}" data-i="${i}"><div><div style="font-weight:600">${esc(it.lm.n)}</div><div class="sub">${esc(LM_KIND_NAME[it.lm.k] || 'Place')}</div></div><span class="sr-kind">Famous</span></div>`;
     if (it.kind === 'Project') return `<div class="sr-item ${act}" data-i="${i}"><div><div style="font-weight:600">${esc(it.p.name)}</div><div class="sub">${esc(it.p.sector || '')} · ${esc(it.p.developer || '')}</div></div><span class="sr-kind">Project</span></div>`;
     return `<div class="sr-item ${act}" data-i="${i}"><div style="min-width:0"><div style="font-weight:600">${esc(it.name)}</div><div class="sub">${esc(it.sub)}</div></div><span class="sr-kind">Place</span></div>`;
   };
@@ -3032,7 +3052,8 @@ function runSearch() {
   if (!q) { srPlaces = []; searchResults.classList.remove('open'); return; }
   const ps = PROJECTS.filter(p => (p.name + ' ' + (p.developer || '') + ' ' + (p.sector || '')).toLowerCase().includes(q)).slice(0, 6).map(p => ({ kind: 'Project', p }));
   const ss = SCHOOLS.filter(s => (s.name + ' ' + (s.corridor || '')).toLowerCase().includes(q)).slice(0, 4).map(s => ({ kind: 'School', s }));
-  srItems = ss.concat(ps); srIndex = 0; srPlaces = [];
+  const ls = LANDMARKS.filter(l => l.n.toLowerCase().includes(q)).slice(0, 5).map(lm => ({ kind: 'Landmark', lm }));
+  srItems = ss.concat(ps, ls); srIndex = 0; srPlaces = [];
   renderSearch();
   if (raw.length < 3) return;
   const seq = ++srSeq;
@@ -3056,6 +3077,7 @@ function pickSearch(i) {
   searchResults.classList.remove('open'); searchInput.blur();
   if (it.kind === 'School') selectSchool(it.s, true);
   else if (it.kind === 'Place') goToPlace(it);
+  else if (it.kind === 'Landmark') goToLandmark(it.lm);
   else focusProject(it.p, true);
 }
 searchInput.addEventListener('input', runSearch);
@@ -3091,7 +3113,7 @@ document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
   if (k === 'buildings') { cityGroup.visible = state.opts.buildings; shadowGeomVersion++; updateStatus(); }
   if (k === 'shadows') applyTime(state.hour);
   if (k === 'fence') buildFence();
-  if (k === 'schools') rebuildLabels();
+  if (k === 'schools' || k === 'landmarks') rebuildLabels();
   if (k === 'roads') { roadGroup.visible = state.opts.roads; map.triggerRepaint(); }
   if (k === 'lights') { for (const t of tiles.values()) { const g = t.roadMesh && t.roadMesh.getObjectByName('lights'); if (g) g.visible = state.opts.lights; } }
   if (k === 'traffic') { vehGroup.visible = state.opts.traffic; refreshTrafficArea(); }
