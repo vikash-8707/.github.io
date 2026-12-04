@@ -136,6 +136,10 @@
     .p-row .dists { color: var(--muted); font-size: 11.5px; }
     .p-row .mid { font-size: 10.5px; font-weight: 700; color: #111; background: var(--gold); padding: 2px 6px; border-radius: 6px; flex: none; }
 
+    .pick-select { width: 100%; padding: 9px 10px; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; outline: 0; }
+    .pick-select:hover, .pick-select:focus { border-color: var(--line-strong); }
+    .pick-select option { background: #17181c; color: #fff; }
+    [data-place-panel][hidden], .anchor[hidden] { display: none; }
     .chips { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); cursor: pointer; font-size: 13px; font-weight: 600; color: #d4d4d8; transition: background .15s, border-color .15s; }
     .chip:hover { border-color: var(--line-strong); }
@@ -285,6 +289,42 @@
       #viewsWrap { bottom: 108px; right: 16px; }
       #status { bottom: 108px; }
     }
+    /* ---- Phones and tablets only: desktop layout is untouched ---- */
+    @media (max-width: 1024px) {
+      #timeWrap { bottom: 62px; }
+      #timeBtn, #timeWrap * { white-space: nowrap; }
+      .side { z-index: 25; }
+    }
+    @media (max-width: 760px) {
+      .search .kbd { display: none; }
+      .catch { max-height: calc(100vh - 250px); max-height: calc(100dvh - 250px); overflow-y: auto; overscroll-behavior: contain; padding: 12px; gap: 9px; }
+      .catch > * { flex: none; }
+      .chip { padding: 5px 9px; font-size: 12.5px; }
+      #coords { right: 76px; overflow: hidden; white-space: nowrap; font-size: 11.5px; gap: 8px; }
+      #timeWrap { left: 16px; transform: none; }
+      #viewsWrap { right: 76px; bottom: 108px; }
+      #status { bottom: 154px; }
+      .side { bottom: 62px; right: 72px; max-height: 55vh; max-height: 55dvh; }
+      #toast { width: max-content; max-width: calc(100vw - 32px); }
+    }
+    /* Phone held sideways: panel on the left and scrollable, controls beside it */
+    @media (max-width: 1024px) and (max-height: 520px) {
+      #leftCol { top: 8px; left: 8px; right: auto; width: 300px; gap: 6px; }
+      .search { height: 42px; }
+      .search .kbd { display: none; }
+      .catch { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; padding: 10px; gap: 8px; }
+      .catch > * { flex: none; }
+      .toolbar { right: 8px; padding: 3px; gap: 0; }
+      #toolsTop { top: 8px; }
+      #toolsZoom { bottom: 8px; }
+      .toolbar .tb, .toolbar button { width: 34px; height: 32px; }
+      #coords { display: none; }
+      #timeWrap { left: 316px; right: auto; transform: none; bottom: 16px; }
+      #dateText { display: none; }
+      #viewsWrap { right: 62px; bottom: 16px; }
+      #status { left: 316px; bottom: 56px; }
+      .side { left: auto; right: 62px; top: 8px; bottom: 64px; width: 300px; max-height: none; }
+    }
   </style>
 </head>
 <body>
@@ -310,7 +350,24 @@
       </div>
 
       <div>
-        <div class="label">Home &amp; office</div>
+        <div class="label">Property type</div>
+        <select class="pick-select" id="typeSelect" aria-label="Property type">
+          <option value="all">All properties</option>
+          <option value="residential">Residential</option>
+          <option value="commercial">Commercial</option>
+        </select>
+      </div>
+
+      <div>
+        <div class="label">Search near</div>
+        <select class="pick-select" id="placeSelect" aria-label="Search near">
+          <option value="home">Home</option>
+          <option value="office">Office</option>
+          <option value="school">School</option>
+        </select>
+      </div>
+
+      <div data-place-panel="anchor">
         <div class="anchors">
           <div class="anchor" data-anchor="home">
             <div class="anchor-btn" role="button" tabindex="0">
@@ -321,7 +378,8 @@
             <div class="anchor-pop">
               <input placeholder="Search your society, sector or address" autocomplete="off" />
               <div class="anchor-res"></div>
-              <button class="anchor-pick" type="button">📍 Pick on map</button>
+              <button class="anchor-pick anchor-live" type="button">🎯 Use my live location</button>
+              <button class="anchor-pick anchor-map" type="button">📍 Pick on map</button>
             </div>
           </div>
           <div class="anchor" data-anchor="office">
@@ -333,14 +391,14 @@
             <div class="anchor-pop">
               <input placeholder="Search your office, business park or address" autocomplete="off" />
               <div class="anchor-res"></div>
-              <button class="anchor-pick" type="button">📍 Pick on map</button>
+              <button class="anchor-pick anchor-live" type="button">🎯 Use my live location</button>
+              <button class="anchor-pick anchor-map" type="button">📍 Pick on map</button>
             </div>
           </div>
         </div>
       </div>
 
-      <div>
-        <div class="label">School</div>
+      <div data-place-panel="school">
         <button class="school-btn" id="schoolBtn" type="button">
           <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.2V16c0 1.7 3 3.5 6.8 3.5s6.8-1.8 6.8-3.5v-3.8L12 16l-6.8-3.8z"/></svg></span>
           <span style="min-width:0"><div class="nm" id="schoolName">—</div><div class="sub" id="schoolSub">—</div></span>
@@ -355,11 +413,6 @@
       <div>
         <div class="label">Radius</div>
         <div class="chips" id="radiusChips"></div>
-      </div>
-
-      <div>
-        <div class="label">Type</div>
-        <div class="chips" id="typeChips"></div>
       </div>
 
       <div>
@@ -422,7 +475,7 @@
       <div class="opt-row"><span>Sun shadows</span><button class="switch on" data-opt="shadows" type="button"></button></div>
       <div class="opt-row"><span>Radius fence</span><button class="switch on" data-opt="fence" type="button"></button></div>
       <div class="opt-row"><span>Other schools</span><button class="switch" data-opt="schools" type="button"></button></div>
-      <div class="opt-row"><span>Famous places</span><button class="switch on" data-opt="landmarks" type="button"></button></div>
+      <div class="opt-row"><span>Famous places</span><button class="switch" data-opt="landmarks" type="button"></button></div>
       <div class="opt-row"><span>Sector names</span><button class="switch on" data-opt="places" type="button"></button></div>
       <div class="opt-row"><span>Real 3D <small style="color:var(--faint)">(Google, photo-realistic)</small></span><button class="switch" id="real3dSwitch" type="button"></button></div>
       <div class="key-row" id="real3dKeyRow"><input id="real3dKey" placeholder="Paste Google Maps API key" autocomplete="off" spellcheck="false" /><button id="real3dKeySave" type="button">Save</button></div>
@@ -524,6 +577,8 @@ const TILE_URL = (z, x, y) => `https://api.maptiler.com/tiles/v4/${z}/${x}/${y}?
 const TILE_Z = 15;
 
 const state = {
+  place: 'school', // 'home' | 'office' | 'school': only this one is searched around
+  saved: { home: null, office: null, school: null }, // last pick of each, restored on switching back
   school: null,
   // The buyer's own places ({ name, lat, lng } or null). With the school they form the area the
   // projects must sit in: the triangle (or line) joining them, widened by the radius.
@@ -538,7 +593,7 @@ const state = {
   selectedId: null,
   base: 'cinematic',
   hour: 12,
-  opts: { buildings: true, roads: true, lights: true, landmarks: true, traffic: true, shadows: true, fence: true, schools: false, places: true },
+  opts: { buildings: true, roads: true, lights: true, landmarks: false, traffic: true, shadows: true, fence: true, schools: false, places: true },
   orbit: false
 };
 
@@ -3054,7 +3109,22 @@ function refresh({ fly = false } = {}) {
   writeUrl();
   if (fly) fitRadius();
 }
+// Only one of home / office / school is active; the others are remembered.
+function usePlace(kind) {
+  for (const k of ['home', 'office', 'school']) if (state[k]) state.saved[k] = state[k];
+  state.place = kind;
+  for (const k of ['home', 'office', 'school']) state[k] = k === kind ? state.saved[k] : null;
+  renderPlace();
+}
+function renderPlace() {
+  document.getElementById('placeSelect').value = state.place;
+  document.querySelector('[data-place-panel="school"]').hidden = state.place !== 'school';
+  document.querySelector('[data-place-panel="anchor"]').hidden = state.place === 'school';
+  document.querySelectorAll('.anchor').forEach(el => { el.hidden = el.dataset.anchor !== state.place; });
+}
+function placePrompt() { return state.place === 'school' ? 'Select a school' : `Tap the map or add your ${state.place}`; }
 function selectSchool(s, fly = true) {
+  usePlace('school');
   state.school = s; state.selectedId = null; closePanel('cardPanel');
   document.getElementById('schoolList').classList.remove('open');
   refresh({ fly });
@@ -3076,8 +3146,7 @@ function renderChips() {
   document.getElementById('radiusChips').innerHTML = RADII.map(r => `<button class="chip ${r === state.radiusKm ? 'on' : ''}" data-r="${r}" type="button">${r} km</button>`).join('');
   document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { state.radiusKm = +b.dataset.r; refresh({ fly: true }); });
   // Tap a chip to pick it, tap it again to clear (no "Any" chip).
-  document.getElementById('typeChips').innerHTML = TYPES.map(t => `<button class="chip seg ${t.id === state.type ? 'on' : ''}" data-type="${t.id}" type="button">${esc(t.label)}</button>`).join('');
-  document.querySelectorAll('[data-type]').forEach(b => b.onclick = () => { state.type = state.type === b.dataset.type ? 'all' : b.dataset.type; refresh(); });
+  document.getElementById('typeSelect').value = state.type;
   document.getElementById('priceChips').innerHTML = PRICE_BANDS.map(b => `<button class="chip seg ${b.id === state.price ? 'on' : ''}" data-price="${b.id}" type="button">${esc(b.label)}</button>`).join('');
   document.querySelectorAll('[data-price]').forEach(b => b.onclick = () => { state.price = state.price === b.dataset.price ? 'all' : b.dataset.price; refresh(); });
   document.getElementById('bhkChips').innerHTML = BHKS.map(b => `<button class="chip seg ${b.id === state.bhk ? 'on' : ''}" data-bhk="${esc(b.id)}" type="button">${esc(b.label)}</button>`).join('');
@@ -3090,13 +3159,13 @@ function setLeftMin(on) {
 }
 function renderResult() {
   const n = state.inRadius.length, A = anchors(), multi = A.length > 1;
-  document.getElementById('miniName').textContent = multi ? A.map(a => ANCHOR_META[a.key].icon + ' ' + a.name).join('  ') : (A[0] ? A[0].name : 'Select a school');
+  document.getElementById('miniName').textContent = multi ? A.map(a => ANCHOR_META[a.key].icon + ' ' + a.name).join('  ') : (A[0] ? A[0].name : placePrompt());
   const f = [TYPES.find(t => t.id === state.type), PRICE_BANDS.find(b => b.id === state.price), BHKS.find(x => x.id === state.bhk)]
     .filter(Boolean).map(x => x.label);
   document.getElementById('miniSub').innerHTML = A.length
     ? `${state.radiusKm} km · <b>${n} project${n === 1 ? '' : 's'}</b>${f.length ? ' · ' + esc(f.join(', ')) : ''}`
     : '';
-  document.getElementById('resultText').innerHTML = !A.length ? 'Select a school'
+  document.getElementById('resultText').innerHTML = !A.length ? placePrompt()
     : multi ? `<b>${n}</b> project${n === 1 ? '' : 's'} between <b>${esc(zoneNames())}</b> · ${state.radiusKm} km`
     : `<b>${n}</b> project${n === 1 ? '' : 's'} within <b>${state.radiusKm} km</b>`;
 }
@@ -3158,12 +3227,16 @@ function focusProject(p, fly) {
     if (multiZone()) {
       // Keep the buyer's places; widen to 5 km and drop filters so the project can show.
       state.type = 'all'; state.price = 'all'; state.bhk = 'all'; state.radiusKm = 5;
-    } else if (state.school) {
-      // project outside current filters → switch to nearest school that includes it
-      const km = haversineKm(state.school.lat, state.school.lng, p.lat, p.lng);
+    } else {
+      // project outside the current search → widen the radius, else move to its nearest school
+      let from = anchors()[0];
+      if (!from || haversineKm(from.lat, from.lng, p.lat, p.lng) > 5) {
+        from = SCHOOLS.slice().sort((a, b) => haversineKm(a.lat, a.lng, p.lat, p.lng) - haversineKm(b.lat, b.lng, p.lat, p.lng))[0];
+        usePlace('school'); state.school = from;
+      }
+      const km = haversineKm(from.lat, from.lng, p.lat, p.lng);
       if (km > state.radiusKm) state.radiusKm = RADII.find(r => r >= km) || 5;
       state.type = 'all'; state.price = 'all'; state.bhk = 'all';
-      if (km > 5) { const near = SCHOOLS.slice().sort((a, b) => haversineKm(a.lat, a.lng, p.lat, p.lng) - haversineKm(b.lat, b.lng, p.lat, p.lng))[0]; state.school = near; state.radiusKm = RADII.find(r => r >= haversineKm(near.lat, near.lng, p.lat, p.lng)) || 5; }
     }
     refresh();
     if (multiZone() && !state.inRadius.some(x => x.id === p.id)) toast(`${p.name} is outside the area between your ${zoneNames().toLowerCase()}`);
@@ -3241,6 +3314,17 @@ document.getElementById('zoomIn').onclick = () => map.zoomIn();
 document.getElementById('zoomOut').onclick = () => map.zoomOut();
 document.getElementById('compass').onclick = () => map.easeTo({ bearing: 0, pitch: 0, duration: 700 });
 
+// Top dropdowns
+document.getElementById('typeSelect').onchange = e => { state.type = e.target.value; refresh(); };
+document.getElementById('placeSelect').onchange = e => {
+  usePlace(e.target.value);
+  if (state.place === 'school' && !state.school) state.school = readUrl().school;
+  state.selectedId = null; closePanel('cardPanel'); stopPicking();
+  document.getElementById('schoolList').classList.remove('open');
+  document.querySelectorAll('.anchor').forEach(a => a.classList.remove('open'));
+  refresh({ fly: true });
+};
+
 // School picker
 document.getElementById('schoolBtn').onclick = () => {
   const l = document.getElementById('schoolList'); l.classList.toggle('open');
@@ -3261,7 +3345,8 @@ function renderAnchors() {
   });
 }
 function setAnchor(key, place, fly = true) {
-  state[key] = place ? { name: place.name, lat: +place.lat, lng: +place.lng } : null;
+  usePlace(key);
+  state[key] = state.saved[key] = place ? { name: place.name, lat: +place.lat, lng: +place.lng } : null;
   state.selectedId = null; closePanel('cardPanel');
   renderAnchors();
   refresh({ fly });
@@ -3305,10 +3390,45 @@ function startPicking(k) {
   document.querySelectorAll('.anchor').forEach(e => e.classList.remove('open'));
   toast(`Tap the map where your ${k} is`);
 }
-async function pickAt(ll) {
-  const k = state.picking; stopPicking();
+// Live (GPS) location of this device. If it cannot be used, open the address field instead.
+function useLiveLocation(k) {
+  const el = document.querySelector(`.anchor[data-anchor="${k}"]`);
+  const askField = why => {
+    if (state.place !== k) return;
+    setLeftMin(false); el.classList.add('open');
+    const input = el.querySelector('input'); input.value = ''; anchorSearch(el); input.focus();
+    toast(`${why}. Type your ${k} address or tap the map`);
+  };
+  if (!navigator.geolocation) return askField('Live location is not available');
+  toast('Getting your location…');
+  navigator.geolocation.getCurrentPosition(pos => {
+    if (state.place !== k) return; // switched to something else while waiting
+    const { latitude: lat, longitude: lng } = pos.coords;
+    if (lat < 28.2 || lat > 28.7 || lng < 76.7 || lng > 77.4) return askField('You are outside Gurugram');
+    el.classList.remove('open'); stopPicking();
+    const off = Math.round(pos.coords.accuracy || 0);
+    pickAt({ lat, lng }, k, off > 100 ? `Location is only accurate to about ${off >= 1000 ? (off / 1000).toFixed(1) + ' km' : off + ' m'}. Search your building name if it is wrong` : '');
+  }, err => askField(err.code === 1 ? 'Location permission is off' : 'Could not get your location'),
+  { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+}
+// A building we know (famous place or project) right at this point; the geocoder only
+// returns the road or colony there. null when none is within 150 m.
+function knownPlaceAt(lat, lng) {
+  let best = null, bestKm = 0.15;
+  for (const c of LANDMARKS.map(l => ({ name: l.n, lat: l.lat, lng: l.lng })).concat(PROJECTS.filter(p => p.lat && p.lng))) {
+    const km = haversineKm(lat, lng, c.lat, c.lng);
+    if (km < bestKm) { best = c.name; bestKm = km; }
+  }
+  return best;
+}
+// note: shown after the place is set (how exact a live location is)
+async function pickAt(ll, k = state.picking, note = '') {
+  stopPicking();
   const lat = +ll.lat.toFixed(6), lng = +ll.lng.toFixed(6);
-  setAnchor(k, { name: `${lat.toFixed(4)}, ${lng.toFixed(4)}`, lat, lng });
+  const known = knownPlaceAt(lat, lng);
+  setAnchor(k, { name: known || `${lat.toFixed(4)}, ${lng.toFixed(4)}`, lat, lng });
+  if (note) toast(note);
+  if (known) return;
   try { // a readable name for the pin
     const d = await (await fetch(`https://api.maptiler.com/geocoding/${lng},${lat}.json?key=${MAPTILER_KEY}&limit=1&language=en`)).json();
     const f = (d.features || [])[0], a = state[k];
@@ -3327,7 +3447,8 @@ document.querySelectorAll('.anchor').forEach(el => {
   btn.onclick = toggle;
   btn.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   el.querySelector('.anchor-x').onclick = e => { e.stopPropagation(); el.classList.remove('open'); setAnchor(k, null); };
-  el.querySelector('.anchor-pick').onclick = () => startPicking(k);
+  el.querySelector('.anchor-map').onclick = () => startPicking(k);
+  el.querySelector('.anchor-live').onclick = () => useLiveLocation(k);
   input.oninput = () => anchorSearch(el);
   input.onkeydown = e => {
     const items = el.querySelector('.anchor-res')._items || [];
@@ -3415,7 +3536,7 @@ searchInput.addEventListener('keydown', e => {
 });
 document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setLeftMin(false); searchInput.focus(); searchInput.select(); return; }
-  if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
   if (e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey && !e.altKey) setLeftMin(!document.getElementById('leftCol').classList.contains('min'));
   if (e.key === 'Escape') { if (state.picking) stopPicking(); ['cardPanel', 'listPanel', 'layersPanel'].forEach(closePanel); }
   if (e.key === '1') setView('bird'); if (e.key === '2') setView('street'); if (e.key === '3') setView('top');
@@ -3496,7 +3617,8 @@ function toast(msg) { const t = document.getElementById('toast'); t.textContent 
 // URL state
 function writeUrl() {
   const u = new URL(location.href);
-  if (state.school) u.searchParams.set('school', state.school.id);
+  u.searchParams.set('near', state.place);
+  if (state.school) u.searchParams.set('school', state.school.id); else u.searchParams.delete('school');
   u.searchParams.set('r', state.radiusKm);
   u.searchParams.delete('seg');
   for (const [k, v] of [['type', state.type], ['price', state.price], ['bhk', state.bhk]]) { if (v !== 'all') u.searchParams.set(k, v); else u.searchParams.delete(k); }
@@ -3520,7 +3642,9 @@ function readUrl() {
   const s = SCHOOLS.find(x => x.id === u.searchParams.get('school'));
   const r = +u.searchParams.get('r');
   const price = u.searchParams.get('price'), bhk = u.searchParams.get('bhk'), type = u.searchParams.get('type');
+  const near = u.searchParams.get('near');
   return {
+    place: ['home', 'office', 'school'].includes(near) ? near : 'school',
     school: s || SCHOOLS.find(x => x.name.toLowerCase().includes('heritage')) || SCHOOLS[0],
     radius: RADII.includes(r) ? r : 2.5,
     type: TYPES.some(x => x.id === type) ? type : 'all',
@@ -3559,6 +3683,7 @@ map.on('moveend', () => {
 });
 map.on('click', e => {
   if (state.picking) { pickAt(e.lngLat); return; }
+  if (state.place !== 'school' && !state[state.place]) { document.querySelectorAll('.anchor.open').forEach(a => a.classList.remove('open')); pickAt(e.lngLat, state.place); return; }
   if (document.getElementById('cardPanel').classList.contains('open')) closePanel('cardPanel');
 });
 
@@ -3594,13 +3719,15 @@ map.on('style.load', () => {
     const u = readUrl();
     state.school = u.school; state.radiusKm = u.radius; state.type = u.type; state.price = u.price; state.bhk = u.bhk;
     state.home = u.home; state.office = u.office;
+    usePlace(u.place);
     renderAnchors();
     const h = now.getHours() + now.getMinutes() / 60;
     // Cinematic base opens at golden hour (long warm shadows); the time pill's "Now" restores the clock
     applyTime(state.base === 'cinematic' && !new URL(location.href).searchParams.has('now') ? 16.5 : clamp(h, 5, 21));
     refresh();
     fitRadius();
-    startBoot(state.school.lng, state.school.lat, Math.min(state.radiusKm, 1.3) + 0.3); // core under the first shot; the outer ring streams in after
+    const at = anchors()[0] || u.school; // no home / office yet: load around the default school
+    startBoot(at.lng, at.lat, Math.min(state.radiusKm, 1.3) + 0.3); // core under the first shot; the outer ring streams in after
   } else {
     applyTime(state.hour);
     refresh();
