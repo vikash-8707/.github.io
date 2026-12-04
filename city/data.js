@@ -278,6 +278,7 @@ const REAL_SCHOOLS_DATA = [
 const REAL_PROJECTS_DATA = [
   {
     "id": 598,
+    "project_type": "Residential",
     "name": "4S The Aurrum",
     "developer": "4S Developers Private Limited",
     "target_market": "Luxury",
@@ -298,6 +299,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1202,
+    "project_type": "Residential",
     "name": "Aanandam Ora",
     "developer": "Ora Land And Housingprivate Limited",
     "target_market": "Premium",
@@ -318,6 +320,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 104,
+    "project_type": "Residential",
     "name": "Adani M2K Oyster Grande",
     "developer": "Adani Realty",
     "target_market": "Premium",
@@ -339,6 +342,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 855,
+    "project_type": "Residential",
     "name": "Adani Oyster Greens",
     "developer": "Adani Realty",
     "target_market": "Mid Segment",
@@ -359,6 +363,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 435,
+    "project_type": "Residential",
     "name": "Adani Samsara",
     "developer": "Adani Realty",
     "target_market": "Premium",
@@ -379,6 +384,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 613,
+    "project_type": "Residential",
     "name": "Adani Samsara Avasa",
     "developer": "Adani Realty",
     "target_market": "Premium",
@@ -398,6 +404,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 5,
+    "project_type": "Residential",
     "name": "Adani Samsara Ivana",
     "developer": "Adani Realty",
     "target_market": "Premium",
@@ -417,6 +424,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 436,
+    "project_type": "Residential",
     "name": "Adani Samsara Vilasa",
     "developer": "Adani Realty",
     "target_market": "Premium",
@@ -437,6 +445,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 890,
+    "project_type": "Residential",
     "name": "Adani Tatva Estates",
     "developer": "Adani Realty",
     "target_market": "Premium",
@@ -457,6 +466,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 901,
+    "project_type": "Residential",
     "name": "Adani The Marq",
     "developer": "Adani Realty",
     "target_market": "Luxury",
@@ -477,6 +487,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 725,
+    "project_type": "Residential",
     "name": "Aipl The Peaceful Homes",
     "developer": "Aipl Bharat Infrastructure Private Limited",
     "target_market": "Luxury",
@@ -498,6 +509,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 741,
+    "project_type": "Residential",
     "name": "Aipl Zen Residences",
     "developer": "Aipl Bharat Infrastructure Private Limited",
     "target_market": "Luxury",
@@ -520,6 +532,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 296,
+    "project_type": "Residential",
     "name": "Air Force Naval Officers Enclave (AFNOE)",
     "developer": "Air Force Naval Housing Board",
     "target_market": "Premium",
@@ -539,6 +552,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 274,
+    "project_type": "Residential",
     "name": "Alankar Apartments",
     "developer": "Alankar Co-operative Group Housing Society",
     "target_market": "Premium",
@@ -558,6 +572,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 261,
+    "project_type": "Residential",
     "name": "Alokik Apartments",
     "developer": "Alokik Co-operative Group Housing Society Limited",
     "target_market": "Premium",
@@ -577,6 +592,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 359,
+    "project_type": "Residential",
     "name": "Alpha Corp GurgaonOne 84",
     "developer": "Alpha Corporation Development Private Limited",
     "target_market": "Premium",
@@ -598,6 +614,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1195,
+    "project_type": "Residential",
     "name": "Alpha Corp Sky1",
     "developer": "Alpha Corporation Development Private Limited",
     "target_market": "Premium",
@@ -617,6 +634,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 561,
+    "project_type": "Residential",
     "name": "Alucon Apartments",
     "developer": "Alucon Cooperative Group Housing Society",
     "target_market": "Premium",
@@ -636,6 +654,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 594,
+    "project_type": "Residential",
     "name": "Anant Raj Maceo",
     "developer": "Anant Raj Limited",
     "target_market": "Premium",
@@ -658,6 +677,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 441,
+    "project_type": "Residential",
     "name": "Anant Raj The Estate Residences",
     "developer": "Anant Raj Limited",
     "target_market": "Luxury",
@@ -677,6 +697,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 927,
+    "project_type": "Residential",
     "name": "Ananta Vilasa",
     "developer": "Mnb Build Fab Private Limited",
     "target_market": "Luxury",
@@ -696,6 +717,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 381,
+    "project_type": "Residential",
     "name": "Ansal Heights 86",
     "developer": "Ansal Housing",
     "target_market": "Mid Segment",
@@ -715,6 +737,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 397,
+    "project_type": "Residential",
     "name": "Ansal Heights 91",
     "developer": "Ansal Housing",
     "target_market": "Mid Segment",
@@ -734,6 +757,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 405,
+    "project_type": "Residential",
     "name": "Ansal Heights 92",
     "developer": "Ansal Housing",
     "target_market": "Mid Segment",
@@ -754,6 +778,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 433,
+    "project_type": "Residential",
     "name": "Ansal Heights 95",
     "developer": "Ansal Housing",
     "target_market": "Mid Segment",
@@ -774,6 +799,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 134,
+    "project_type": "Residential",
     "name": "Ansal Highland Park",
     "developer": "Ansal Housing",
     "target_market": "Mid Segment",
@@ -795,6 +821,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1758,
+    "project_type": "Residential",
     "name": "Ansal Palam Vihar",
     "developer": "Ansal Properties & Infrastructure Limited",
     "target_market": "Premium",
@@ -815,6 +842,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 357,
+    "project_type": "Residential",
     "name": "Antriksh Heights",
     "developer": "Antriksh Group",
     "target_market": "Mid Segment",
@@ -836,6 +864,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 576,
+    "project_type": "Residential",
     "name": "Aravalli View Apartment",
     "developer": "Aravalli View CGHS Limited",
     "target_market": "Premium",
@@ -855,6 +884,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 656,
+    "project_type": "Residential",
     "name": "Ashiana Aaroham",
     "developer": "Ashiana Housing Limited",
     "target_market": "Luxury",
@@ -875,6 +905,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1208,
+    "project_type": "Residential",
     "name": "Ashiana Amarah",
     "developer": "Ashiana Housing Limited",
     "target_market": "Premium",
@@ -895,6 +926,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 93,
+    "project_type": "Residential",
     "name": "Assotech Blith",
     "developer": "Assotech Limited",
     "target_market": "Mid Segment",
@@ -915,6 +947,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 90,
+    "project_type": "Residential",
     "name": "ATS Grandstand",
     "developer": "ATS Homecraft",
     "target_market": "Premium",
@@ -935,6 +968,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 156,
+    "project_type": "Residential",
     "name": "ATS Kocoon",
     "developer": "ATS Homecraft",
     "target_market": "Premium",
@@ -956,6 +990,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 760,
+    "project_type": "Residential",
     "name": "ATS Marigold",
     "developer": "ATS Homecraft",
     "target_market": "Premium",
@@ -976,6 +1011,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 872,
+    "project_type": "Residential",
     "name": "ATS Sanctuary 105",
     "developer": "ATS Homecraft",
     "target_market": "Luxury",
@@ -996,6 +1032,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 155,
+    "project_type": "Residential",
     "name": "ATS Tourmaline",
     "developer": "ATS Homecraft",
     "target_market": "Premium",
@@ -1016,6 +1053,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 101,
+    "project_type": "Residential",
     "name": "ATS Triumph",
     "developer": "ATS Homecraft",
     "target_market": "Luxury",
@@ -1036,6 +1074,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 742,
+    "project_type": "Residential",
     "name": "Bestech Altura",
     "developer": "Bestech India Private Limited",
     "target_market": "Luxury",
@@ -1056,6 +1095,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 763,
+    "project_type": "Residential",
     "name": "Bestech City",
     "developer": "Bestech India Private Limited",
     "target_market": "Premium",
@@ -1076,6 +1116,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 45,
+    "project_type": "Residential",
     "name": "Bestech Park View Ananda",
     "developer": "Bestech India Private Limited",
     "target_market": "Mid Segment",
@@ -1097,6 +1138,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 222,
+    "project_type": "Residential",
     "name": "Bestech Park View City 1",
     "developer": "Bestech India Private Limited",
     "target_market": "Premium",
@@ -1117,6 +1159,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 46,
+    "project_type": "Residential",
     "name": "Bestech Park View Grand Spa",
     "developer": "Bestech India Private Limited",
     "target_market": "Luxury",
@@ -1138,6 +1181,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 383,
+    "project_type": "Residential",
     "name": "Bestech Park View Sanskruti",
     "developer": "Bestech India Private Limited",
     "target_market": "Premium",
@@ -1158,6 +1202,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 86,
+    "project_type": "Residential",
     "name": "Bestech Park View Spa",
     "developer": "Bestech India Private Limited",
     "target_market": "Premium",
@@ -1179,6 +1224,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 511,
+    "project_type": "Residential",
     "name": "Bestech Park View Spa Next",
     "developer": "Bestech India Private Limited",
     "target_market": "Mid Segment",
@@ -1199,6 +1245,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 990,
+    "project_type": "Residential",
     "name": "Birla Arika",
     "developer": "Birla Estates Private Limited",
     "target_market": "Ultra Luxury",
@@ -1218,6 +1265,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 634,
+    "project_type": "Residential",
     "name": "Birla Navya Amoda",
     "developer": "Birla Estates Private Limited",
     "target_market": "Premium",
@@ -1239,6 +1287,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 654,
+    "project_type": "Residential",
     "name": "Birla Navya Anaika",
     "developer": "Birla Estates Private Limited",
     "target_market": "Premium",
@@ -1259,6 +1308,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 479,
+    "project_type": "Residential",
     "name": "Birla Navya Avik",
     "developer": "Birla Estates Private Limited",
     "target_market": "Luxury",
@@ -1279,6 +1329,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 635,
+    "project_type": "Residential",
     "name": "Birla Navya Drisha",
     "developer": "Birla Estates Private Limited",
     "target_market": "Premium",
@@ -1298,6 +1349,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 674,
+    "project_type": "Residential",
     "name": "Birla Pravaah",
     "developer": "Birla Estates Private Limited",
     "target_market": "Luxury",
@@ -1318,6 +1370,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 111,
+    "project_type": "Residential",
     "name": "BPTP Amstoria",
     "developer": "BPTP Limited",
     "target_market": "Luxury",
@@ -1338,6 +1391,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 765,
+    "project_type": "Residential",
     "name": "Bptp Amstoria Verti-Greens",
     "developer": "BPTP Limited",
     "target_market": "Luxury",
@@ -1358,6 +1412,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 620,
+    "project_type": "Residential",
     "name": "BPTP Downtown",
     "developer": "BPTP Limited",
     "target_market": "Luxury",
@@ -1380,6 +1435,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 523,
+    "project_type": "Residential",
     "name": "BPTP Fortune Towers",
     "developer": "BPTP Limited",
     "target_market": "Mid Segment",
@@ -1399,6 +1455,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 795,
+    "project_type": "Residential",
     "name": "BPTP Gaia Residences At Amstoria 102",
     "developer": "BPTP Limited",
     "target_market": "Luxury",
@@ -1418,6 +1475,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 504,
+    "project_type": "Residential",
     "name": "BPTP Park Prime Mansions",
     "developer": "BPTP Limited",
     "target_market": "Mid Segment",
@@ -1438,6 +1496,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 973,
+    "project_type": "Residential",
     "name": "BPTP Park Serene",
     "developer": "BPTP Limited",
     "target_market": "Mid Segment",
@@ -1459,6 +1518,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 161,
+    "project_type": "Residential",
     "name": "Brisk Lumbini Terrace Homes",
     "developer": "Brisk Infrastructure and Developers Private Limited",
     "target_market": "Mid Segment",
@@ -1480,6 +1540,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 69,
+    "project_type": "Residential",
     "name": "Central Park I",
     "developer": "Central Park",
     "target_market": "Luxury",
@@ -1499,6 +1560,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 157,
+    "project_type": "Residential",
     "name": "Chintels Paradiso",
     "developer": "Chintels India",
     "target_market": "Mid Segment",
@@ -1518,6 +1580,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 158,
+    "project_type": "Residential",
     "name": "Chintels Serenity",
     "developer": "Chintels India",
     "target_market": "Mid Segment",
@@ -1538,6 +1601,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 574,
+    "project_type": "Residential",
     "name": "Citizen Apartment",
     "developer": "Citizen Co-operative Group Housing Society Limited",
     "target_market": "Premium",
@@ -1557,6 +1621,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 605,
+    "project_type": "Mixed Land",
     "name": "Conscient Elevate Reserve",
     "developer": "Conscient Infrastructure",
     "target_market": "Luxury",
@@ -1577,6 +1642,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 107,
+    "project_type": "Residential",
     "name": "Conscient Heritage Max",
     "developer": "Conscient Infrastructure",
     "target_market": "Premium",
@@ -1597,6 +1663,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 630,
+    "project_type": "Residential",
     "name": "Conscient Heritage One",
     "developer": "Conscient Infrastructure",
     "target_market": "Premium",
@@ -1617,6 +1684,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 452,
+    "project_type": "Residential",
     "name": "Conscient Hines Elevate",
     "developer": "Conscient Infrastructure",
     "target_market": "Luxury",
@@ -1637,6 +1705,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 661,
+    "project_type": "Residential",
     "name": "Conscient ParQ",
     "developer": "Conscient Infrastructure",
     "target_market": "Luxury",
@@ -1658,6 +1727,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 951,
+    "project_type": "Residential",
     "name": "Corona Graciux",
     "developer": "Corona Housing Private Limited",
     "target_market": "Mid Segment",
@@ -1679,6 +1749,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 181,
+    "project_type": "Residential",
     "name": "Corona Optus",
     "developer": "Corona Housing Private Limited",
     "target_market": "Mid Segment",
@@ -1698,6 +1769,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 89,
+    "project_type": "Residential",
     "name": "Cosmos Express 99",
     "developer": "Cosmos Infrastructure Engineering India Private Limited",
     "target_market": "Mid Segment",
@@ -1719,6 +1791,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 930,
+    "project_type": "Residential",
     "name": "Dalcore The Falcon",
     "developer": "Dalcore (Dalcore Projects Private Limited)",
     "target_market": "Luxury",
@@ -1741,6 +1814,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 778,
+    "project_type": "Residential",
     "name": "Delphine Central Park Estates",
     "developer": "Central Park",
     "target_market": "Luxury",
@@ -1762,6 +1836,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 559,
+    "project_type": "Residential",
     "name": "Devender Vihar",
     "developer": "Devender Vihar CGHS Limited",
     "target_market": "Premium",
@@ -1781,6 +1856,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 270,
+    "project_type": "Residential",
     "name": "Devinder Vihar",
     "developer": "Air Force Naval Housing Board",
     "target_market": "Premium",
@@ -1800,6 +1876,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 439,
+    "project_type": "Residential",
     "name": "Dhoot Time Residency",
     "developer": "Dhoot Group",
     "target_market": "Mid Segment",
@@ -1821,6 +1898,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1719,
+    "project_type": "Residential",
     "name": "DLF Alameda",
     "developer": "DLF Limited",
     "target_market": "Luxury",
@@ -1841,6 +1919,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1868,
+    "project_type": "Residential",
     "name": "DLF Belvedere Park",
     "developer": "DLF Limited",
     "target_market": "Mid Segment",
@@ -1861,6 +1940,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 41,
+    "project_type": "Residential",
     "name": "DLF Carlton Estate",
     "developer": "DLF Limited",
     "target_market": "Mid Segment",
@@ -1882,6 +1962,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 409,
+    "project_type": "Residential",
     "name": "DLF Gardencity Enclave",
     "developer": "DLF Limited",
     "target_market": "Premium",
@@ -1902,6 +1983,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 399,
+    "project_type": "Residential",
     "name": "DLF Gardencity Floors",
     "developer": "DLF Limited",
     "target_market": "Luxury",
@@ -1922,6 +2004,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 382,
+    "project_type": "Residential",
     "name": "DLF Gardencity Plots",
     "developer": "DLF Limited",
     "target_market": "Luxury",
@@ -1942,6 +2025,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 375,
+    "project_type": "Residential",
     "name": "DLF New Town Heights 90",
     "developer": "DLF Limited",
     "target_market": "Premium",
@@ -1962,6 +2046,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1935,
+    "project_type": "Residential",
     "name": "Dlf New Town Heights 91",
     "developer": "DLF Limited",
     "target_market": "Premium",
@@ -1982,6 +2067,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 42,
+    "project_type": "Residential",
     "name": "DLF Princeton Estate",
     "developer": "DLF Limited",
     "target_market": "Mid Segment",
@@ -2003,6 +2089,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 447,
+    "project_type": "Residential",
     "name": "DLF Privana North",
     "developer": "DLF Limited",
     "target_market": "Ultra Luxury",
@@ -2023,6 +2110,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 3,
+    "project_type": "Residential",
     "name": "DLF Privana South",
     "developer": "DLF Limited",
     "target_market": "Ultra Luxury",
@@ -2043,6 +2131,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 446,
+    "project_type": "Residential",
     "name": "DLF Privana West",
     "developer": "DLF Limited",
     "target_market": "Ultra Luxury",
@@ -2063,6 +2152,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 392,
+    "project_type": "Residential",
     "name": "DLF Regal Gardens",
     "developer": "DLF Limited",
     "target_market": "Premium",
@@ -2084,6 +2174,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 72,
+    "project_type": "Residential",
     "name": "DLF Richmond Park",
     "developer": "DLF Limited",
     "target_market": "Premium",
@@ -2106,6 +2197,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 59,
+    "project_type": "Residential",
     "name": "DLF Ridgewood Estate",
     "developer": "DLF Limited",
     "target_market": "Mid Segment",
@@ -2125,6 +2217,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1481,
+    "project_type": "Residential",
     "name": "DLF Royalton Tower",
     "developer": "DLF Limited",
     "target_market": "Mid Segment",
@@ -2144,6 +2237,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 51,
+    "project_type": "Residential",
     "name": "DLF Silver Oaks",
     "developer": "DLF Limited",
     "target_market": "Mid Segment",
@@ -2163,6 +2257,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 374,
+    "project_type": "Residential",
     "name": "DLF Skycourt",
     "developer": "DLF Limited",
     "target_market": "Premium",
@@ -2182,6 +2277,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 2,
+    "project_type": "Residential",
     "name": "DLF The Arbour",
     "developer": "DLF Limited",
     "target_market": "Ultra Luxury",
@@ -2201,6 +2297,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 34,
+    "project_type": "Residential",
     "name": "DLF The Belaire",
     "developer": "DLF Limited",
     "target_market": "Luxury",
@@ -2220,6 +2317,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 32,
+    "project_type": "Residential",
     "name": "DLF The Crest",
     "developer": "DLF Limited",
     "target_market": "Ultra Luxury",
@@ -2242,6 +2340,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 943,
+    "project_type": "Residential",
     "name": "DLF The Grove",
     "developer": "DLF Limited",
     "target_market": "Luxury",
@@ -2262,6 +2361,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 33,
+    "project_type": "Residential",
     "name": "DLF The Park Place",
     "developer": "DLF Limited",
     "target_market": "Luxury",
@@ -2282,6 +2382,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 82,
+    "project_type": "Residential",
     "name": "DLF The Pinnacle",
     "developer": "DLF Limited",
     "target_market": "Premium",
@@ -2302,6 +2403,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1893,
+    "project_type": "Residential",
     "name": "DLF The Primus",
     "developer": "DLF Limited",
     "target_market": "Luxury",
@@ -2322,6 +2424,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1483,
+    "project_type": "Residential",
     "name": "DLF The Summit",
     "developer": "DLF Limited",
     "target_market": "Luxury",
@@ -2341,6 +2444,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 44,
+    "project_type": "Residential",
     "name": "DLF The Ultima",
     "developer": "DLF Limited",
     "target_market": "Luxury",
@@ -2361,6 +2465,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1482,
+    "project_type": "Residential",
     "name": "DLF Trinity Tower",
     "developer": "DLF Limited",
     "target_market": "Premium",
@@ -2381,6 +2486,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 13,
+    "project_type": "Residential",
     "name": "DLF Westend Heights",
     "developer": "DLF Limited",
     "target_market": "Premium",
@@ -2400,6 +2506,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 657,
+    "project_type": "Residential",
     "name": "Elaira Residences",
     "developer": "Conscient Infrastructure",
     "target_market": "Luxury",
@@ -2419,6 +2526,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 783,
+    "project_type": "Residential",
     "name": "Elan The  Presidential",
     "developer": "Elan Avenue Limited",
     "target_market": "Luxury",
@@ -2440,6 +2548,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 781,
+    "project_type": "Residential",
     "name": "Elan The Emperor",
     "developer": "Elan Avenue Limited",
     "target_market": "Luxury",
@@ -2460,6 +2569,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 980,
+    "project_type": "Residential",
     "name": "Elan The Statement",
     "developer": "Elan Avenue Limited",
     "target_market": "Ultra Luxury",
@@ -2480,6 +2590,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 658,
+    "project_type": "Residential",
     "name": "Eldeco Fairway Reserve",
     "developer": "Eldeco Group",
     "target_market": "Luxury",
@@ -2501,6 +2612,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 225,
+    "project_type": "Residential",
     "name": "Eldeco Mansionz",
     "developer": "Eldeco Group",
     "target_market": "Premium",
@@ -2521,6 +2633,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 659,
+    "project_type": "Residential",
     "name": "Eldeco Terra & Sol",
     "developer": "Eldeco Group",
     "target_market": "Luxury",
@@ -2542,6 +2655,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 604,
+    "project_type": "Residential",
     "name": "Emaar Amaris",
     "developer": "Emaar India",
     "target_market": "Luxury",
@@ -2563,6 +2677,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 588,
+    "project_type": "Residential",
     "name": "Emaar Digi Homes",
     "developer": "Emaar India",
     "target_market": "Luxury",
@@ -2583,6 +2698,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 615,
+    "project_type": "Residential",
     "name": "Emaar Emerald Classic",
     "developer": "Emaar India",
     "target_market": "Mid Segment",
@@ -2603,6 +2719,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 460,
+    "project_type": "Residential",
     "name": "Emaar Emerald Estate",
     "developer": "Emaar India",
     "target_market": "Premium",
@@ -2623,6 +2740,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 461,
+    "project_type": "Residential",
     "name": "Emaar Emerald Floors Premier",
     "developer": "Emaar India",
     "target_market": "Premium",
@@ -2643,6 +2761,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 459,
+    "project_type": "Residential",
     "name": "Emaar Emerald Hills",
     "developer": "Emaar India",
     "target_market": "Premium",
@@ -2664,6 +2783,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 106,
+    "project_type": "Residential",
     "name": "Emaar Gurgaon Greens",
     "developer": "Emaar India",
     "target_market": "Premium",
@@ -2685,6 +2805,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 823,
+    "project_type": "Residential",
     "name": "Emaar Imperial Garden",
     "developer": "Emaar India",
     "target_market": "Premium",
@@ -2704,6 +2825,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 502,
+    "project_type": "Residential",
     "name": "Emaar Marbella",
     "developer": "Emaar India",
     "target_market": "Ultra Luxury",
@@ -2724,6 +2846,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 243,
+    "project_type": "Residential",
     "name": "Emaar Palm Drive",
     "developer": "Emaar India",
     "target_market": "Luxury",
@@ -2745,6 +2868,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 349,
+    "project_type": "Residential",
     "name": "Emaar Palm Gardens",
     "developer": "Emaar India",
     "target_market": "Premium",
@@ -2765,6 +2889,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 483,
+    "project_type": "Residential",
     "name": "Emaar Palm Heights",
     "developer": "Emaar India",
     "target_market": "Premium",
@@ -2784,6 +2909,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 484,
+    "project_type": "Residential",
     "name": "Emaar Palm Hills",
     "developer": "Emaar India",
     "target_market": "Premium",
@@ -2803,6 +2929,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 508,
+    "project_type": "Residential",
     "name": "Emaar Palm Studios",
     "developer": "Emaar India",
     "target_market": "Premium",
@@ -2822,6 +2949,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 505,
+    "project_type": "Residential",
     "name": "Emaar Palm Terraces",
     "developer": "Emaar India",
     "target_market": "Premium",
@@ -2841,6 +2969,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 506,
+    "project_type": "Residential",
     "name": "Emaar Palm Terraces Select",
     "developer": "Emaar India",
     "target_market": "Premium",
@@ -2861,6 +2990,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1286,
+    "project_type": "Residential",
     "name": "Emaar Serenity Hills Phase 1 & 2",
     "developer": "Emaar India",
     "target_market": "Luxury",
@@ -2881,6 +3011,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 891,
+    "project_type": "Residential",
     "name": "Emaar The 88",
     "developer": "Emaar India",
     "target_market": "Mid Segment",
@@ -2901,6 +3032,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 651,
+    "project_type": "Residential",
     "name": "Emaar The Enclave",
     "developer": "Emaar India",
     "target_market": "Mid Segment",
@@ -2921,6 +3053,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 81,
+    "project_type": "Residential",
     "name": "Emaar The Palm Springs",
     "developer": "Emaar India",
     "target_market": "Luxury",
@@ -2942,6 +3075,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 910,
+    "project_type": "Residential",
     "name": "Emaar Urban Ascent",
     "developer": "Emaar India",
     "target_market": "Luxury",
@@ -2963,6 +3097,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 612,
+    "project_type": "Residential",
     "name": "Emaar Urban Oasis",
     "developer": "Emaar India",
     "target_market": "Luxury",
@@ -2984,6 +3119,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 788,
+    "project_type": "Residential",
     "name": "Emperium Titan",
     "developer": "Emperium Infrastructure Private Limited",
     "target_market": "Premium",
@@ -3004,6 +3140,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 240,
+    "project_type": "Residential",
     "name": "Eros Wembley Estate",
     "developer": "Eros Group",
     "target_market": "Mid Segment",
@@ -3023,6 +3160,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 24,
+    "project_type": "Residential",
     "name": "Espace (Nirvana Country)",
     "developer": "Unitech Limited",
     "target_market": "Premium",
@@ -3043,6 +3181,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 921,
+    "project_type": "Residential",
     "name": "Experion Westerlies",
     "developer": "Experion Developers Private Limited",
     "target_market": "Luxury",
@@ -3063,6 +3202,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 923,
+    "project_type": "Residential",
     "name": "Experion Windchants",
     "developer": "Experion Developers Private Limited",
     "target_market": "Luxury",
@@ -3085,6 +3225,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1254,
+    "project_type": "Residential",
     "name": "Ganga Kashi Residences",
     "developer": "Ganga Realty",
     "target_market": "Premium",
@@ -3104,6 +3245,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1270,
+    "project_type": "Residential",
     "name": "Ganga Nandaka",
     "developer": "Ganga Realty",
     "target_market": "Luxury",
@@ -3125,6 +3267,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 10,
+    "project_type": "Residential",
     "name": "Ganga Realty Anantam",
     "developer": "Ganga Realty",
     "target_market": "Luxury",
@@ -3145,6 +3288,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1933,
+    "project_type": "Residential",
     "name": "Ganga Valley Plots",
     "developer": "Ganga Realty",
     "target_market": "Premium",
@@ -3165,6 +3309,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 579,
+    "project_type": "Residential",
     "name": "Gauri Shankar Apartments",
     "developer": "Gauri Shankar Co-operative Group Housing Society Limited",
     "target_market": "Premium",
@@ -3184,6 +3329,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 368,
+    "project_type": "Residential",
     "name": "Godrej Air",
     "developer": "Godrej Properties Limited",
     "target_market": "Luxury",
@@ -3205,6 +3351,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 995,
+    "project_type": "Residential",
     "name": "Godrej Alira",
     "developer": "Godrej Properties Limited",
     "target_market": "Luxury",
@@ -3225,6 +3372,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 982,
+    "project_type": "Residential",
     "name": "Godrej Aristocrat",
     "developer": "Godrej Properties Limited",
     "target_market": "Luxury",
@@ -3246,6 +3394,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 931,
+    "project_type": "Residential",
     "name": "Godrej Astra",
     "developer": "Godrej Properties Limited",
     "target_market": "Luxury",
@@ -3266,6 +3415,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1648,
+    "project_type": "Residential",
     "name": "Godrej Frontier",
     "developer": "Godrej Properties Limited",
     "target_market": "Mid Segment",
@@ -3287,6 +3437,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 137,
+    "project_type": "Residential",
     "name": "Godrej Meridien",
     "developer": "Godrej Properties Limited",
     "target_market": "Luxury",
@@ -3308,6 +3459,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 932,
+    "project_type": "Residential",
     "name": "Godrej Miraya",
     "developer": "Godrej Properties Limited",
     "target_market": "Luxury",
@@ -3328,6 +3480,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 206,
+    "project_type": "Residential",
     "name": "Godrej Oasis",
     "developer": "Godrej Properties Limited",
     "target_market": "Premium",
@@ -3348,6 +3501,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1937,
+    "project_type": "Residential",
     "name": "Godrej Samaris",
     "developer": "Godrej Properties Limited",
     "target_market": "Luxury",
@@ -3370,6 +3524,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 933,
+    "project_type": "Residential",
     "name": "Godrej Sora",
     "developer": "Godrej Properties Limited",
     "target_market": "Luxury",
@@ -3390,6 +3545,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 120,
+    "project_type": "Residential",
     "name": "Godrej Zenith",
     "developer": "Godrej Properties Limited",
     "target_market": "Luxury",
@@ -3412,6 +3568,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 683,
+    "project_type": "Residential",
     "name": "Good Earth 71",
     "developer": "Good Earth Plotted Development Private Limited (Formerly Known As M/S Raj Buildwell Pvt. Ltd.)",
     "target_market": "Premium",
@@ -3432,6 +3589,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 547,
+    "project_type": "Residential",
     "name": "GPL Eden Heights",
     "developer": "Gupta Promoters Private Limited",
     "target_market": "Premium",
@@ -3451,6 +3609,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 806,
+    "project_type": "Residential",
     "name": "Green Bhoomi",
     "developer": "Bst Developers India Private Limited",
     "target_market": "Mid Segment",
@@ -3471,6 +3630,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 686,
+    "project_type": "Residential",
     "name": "Green Oaks",
     "developer": "BPTP Limited",
     "target_market": "Premium",
@@ -3491,6 +3651,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 909,
+    "project_type": "Residential",
     "name": "HCBS Twin Horizon",
     "developer": "Hcbs Promoters & Developers Private Limited",
     "target_market": "Luxury",
@@ -3513,6 +3674,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 273,
+    "project_type": "Residential",
     "name": "Heera Apartments",
     "developer": "Heera Cooperative Group Housing Society",
     "target_market": "Premium",
@@ -3533,6 +3695,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1316,
+    "project_type": "Residential",
     "name": "Hero Earth The Ark",
     "developer": "Hero Realty",
     "target_market": "Premium",
@@ -3553,6 +3716,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 127,
+    "project_type": "Residential",
     "name": "Hero Homes",
     "developer": "Hero Realty",
     "target_market": "Premium",
@@ -3574,6 +3738,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 566,
+    "project_type": "Residential",
     "name": "HEWO Apartments",
     "developer": "Haryana Employees Welfare Organization",
     "target_market": "Premium",
@@ -3593,6 +3758,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 934,
+    "project_type": "Residential",
     "name": "Hightown",
     "developer": "Silverglades Group",
     "target_market": "Luxury",
@@ -3614,6 +3780,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 564,
+    "project_type": "Residential",
     "name": "Himalayan Apartments",
     "developer": "Himalayan Cooperative Group Housing Society Limited",
     "target_market": "Premium",
@@ -3633,6 +3800,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 287,
+    "project_type": "Residential",
     "name": "HSVP Sector 14",
     "developer": "Haryana Shahari Vikas Pradhikaran",
     "target_market": "Premium",
@@ -3653,6 +3821,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 295,
+    "project_type": "Residential",
     "name": "HUDA Residential Plots Sector 17 (HSVP)",
     "developer": "Haryana Shahari Vikas Pradhikaran",
     "target_market": "Premium",
@@ -3673,6 +3842,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 310,
+    "project_type": "Residential",
     "name": "HUDA Residential Plots Sector 21 (HSVP)",
     "developer": "Haryana Shahari Vikas Pradhikaran",
     "target_market": "Premium",
@@ -3693,6 +3863,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 790,
+    "project_type": "Residential",
     "name": "Indiabulls Enigma",
     "developer": "Indiabulls Real Estate Limited",
     "target_market": "Premium",
@@ -3713,6 +3884,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 824,
+    "project_type": "Residential",
     "name": "Indiabulls Estate & Club - I",
     "developer": "Indiabulls Real Estate Limited",
     "target_market": "Luxury",
@@ -3734,6 +3906,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1687,
+    "project_type": "Residential",
     "name": "Ireo City Plots",
     "developer": "Ireo Management Private Limited",
     "target_market": "Premium",
@@ -3754,6 +3927,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 491,
+    "project_type": "Residential",
     "name": "Ireo Skyon",
     "developer": "Ireo Management Private Limited",
     "target_market": "Premium",
@@ -3776,6 +3950,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 526,
+    "project_type": "Residential",
     "name": "Ireo The Corridors",
     "developer": "Ireo Management Private Limited",
     "target_market": "Premium",
@@ -3796,6 +3971,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 486,
+    "project_type": "Residential",
     "name": "Ireo The Grand Arch",
     "developer": "Ireo Management Private Limited",
     "target_market": "Luxury",
@@ -3818,6 +3994,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 503,
+    "project_type": "Residential",
     "name": "Ireo Uptown",
     "developer": "Ireo Management Private Limited",
     "target_market": "Premium",
@@ -3838,6 +4015,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 510,
+    "project_type": "Residential",
     "name": "Ireo Victory Valley",
     "developer": "Ireo Management Private Limited",
     "target_market": "Luxury",
@@ -3860,6 +4038,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 221,
+    "project_type": "Residential",
     "name": "JMD Gardens",
     "developer": "JMD Group",
     "target_market": "Mid Segment",
@@ -3879,6 +4058,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 419,
+    "project_type": "Residential",
     "name": "JMS The Nation",
     "developer": "JMS Buildtech Private Limited",
     "target_market": "Premium",
@@ -3899,6 +4079,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1321,
+    "project_type": "Residential",
     "name": "JMS The Pearl",
     "developer": "JMS Buildtech Private Limited",
     "target_market": "Mid Segment",
@@ -3919,6 +4100,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 169,
+    "project_type": "Residential",
     "name": "Kashish Manor One",
     "developer": "Kashish Developers",
     "target_market": "Premium",
@@ -3938,6 +4120,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 570,
+    "project_type": "Residential",
     "name": "Kendriya Vihar",
     "developer": "Central Government Employees Welfare Housing Organisation",
     "target_market": "Premium",
@@ -3957,6 +4140,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 833,
+    "project_type": "Residential",
     "name": "Krisumi Waterside Residences",
     "developer": "Krisumi Corporation Private Limited",
     "target_market": "Luxury",
@@ -3976,6 +4160,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1236,
+    "project_type": "Residential",
     "name": "Lamose Gratitude 84",
     "developer": "Lamose Infrastructure Llp",
     "target_market": "Premium",
@@ -3996,6 +4181,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 302,
+    "project_type": "Residential",
     "name": "Lord Krishna Apartments",
     "developer": "Cooperative Group Housing Society",
     "target_market": "Premium",
@@ -4016,6 +4202,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 21,
+    "project_type": "Residential",
     "name": "M2K The White House",
     "developer": "M2K Group",
     "target_market": "Premium",
@@ -4035,6 +4222,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 278,
+    "project_type": "Residential",
     "name": "M2K White House",
     "developer": "M2K Group",
     "target_market": "Mid Segment",
@@ -4054,6 +4242,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 616,
+    "project_type": "Residential",
     "name": "M3M Altitude",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Ultra Luxury",
@@ -4075,6 +4264,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1934,
+    "project_type": "Mixed Land",
     "name": "M3M Capital",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Luxury",
@@ -4096,6 +4286,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 165,
+    "project_type": "Residential",
     "name": "M3M Crown",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Luxury",
@@ -4116,6 +4307,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 845,
+    "project_type": "Residential",
     "name": "M3M Elie Saab At Scda",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Ultra Luxury",
@@ -4135,6 +4327,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 691,
+    "project_type": "Residential",
     "name": "M3M Escala",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Mid Segment",
@@ -4156,6 +4349,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 692,
+    "project_type": "Residential",
     "name": "M3M Flora 68",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Premium",
@@ -4177,6 +4371,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 693,
+    "project_type": "Residential",
     "name": "M3M Golf Hills",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Luxury",
@@ -4199,6 +4394,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 653,
+    "project_type": "Residential",
     "name": "M3M Golfestate - Fairway East",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Ultra Luxury",
@@ -4220,6 +4416,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 652,
+    "project_type": "Residential",
     "name": "M3M Golfestate - Fairway West",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Ultra Luxury",
@@ -4242,6 +4439,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 458,
+    "project_type": "Mixed Land",
     "name": "M3M Heights",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Premium",
@@ -4261,6 +4459,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 457,
+    "project_type": "Residential",
     "name": "M3M Latitude",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Luxury",
@@ -4281,6 +4480,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 168,
+    "project_type": "Residential",
     "name": "M3M Mansion",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Luxury",
@@ -4302,6 +4502,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 517,
+    "project_type": "Residential",
     "name": "M3M Marina",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Premium",
@@ -4322,6 +4523,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 456,
+    "project_type": "Residential",
     "name": "M3M Merlin",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Luxury",
@@ -4343,6 +4545,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 623,
+    "project_type": "Residential",
     "name": "M3M Opus At M3M Merlin",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Luxury",
@@ -4362,6 +4565,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1936,
+    "project_type": "Residential",
     "name": "M3M Panorama Suites",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Ultra Luxury",
@@ -4381,6 +4585,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 463,
+    "project_type": "Residential",
     "name": "M3M Polo Suites",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Ultra Luxury",
@@ -4402,6 +4607,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 637,
+    "project_type": "Mixed Land",
     "name": "M3M Skycity",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Premium",
@@ -4422,6 +4628,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 745,
+    "project_type": "Residential",
     "name": "M3M Skywalk",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Premium",
@@ -4442,6 +4649,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 465,
+    "project_type": "Residential",
     "name": "M3M Soulitude",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Premium",
@@ -4462,6 +4670,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 639,
+    "project_type": "Residential",
     "name": "M3M St. Andrews",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Ultra Luxury",
@@ -4482,6 +4691,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 956,
+    "project_type": "Residential",
     "name": "M3M St. Andrews",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Luxury",
@@ -4503,6 +4713,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 140,
+    "project_type": "Residential",
     "name": "M3M Woodshire",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Premium",
@@ -4524,6 +4735,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 163,
+    "project_type": "Residential",
     "name": "Mahindra Aura",
     "developer": "Mahindra Lifespace Developers Limited",
     "target_market": "Mid Segment",
@@ -4543,6 +4755,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 4,
+    "project_type": "Residential",
     "name": "Mahindra Luminare",
     "developer": "Mahindra Lifespace Developers Limited",
     "target_market": "Luxury",
@@ -4564,6 +4777,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 217,
+    "project_type": "Residential",
     "name": "Malibu Towne",
     "developer": "Malibu Estate Private Limited",
     "target_market": "Mid Segment",
@@ -4584,6 +4798,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 697,
+    "project_type": "Residential",
     "name": "Mapsko Aspr Hills",
     "developer": "Mapsko Group",
     "target_market": "Premium",
@@ -4604,6 +4819,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 336,
+    "project_type": "Residential",
     "name": "Mapsko Casa Bella",
     "developer": "Mapsko Group",
     "target_market": "Mid Segment",
@@ -4625,6 +4841,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 698,
+    "project_type": "Residential",
     "name": "Mapsko Mount Ville",
     "developer": "Mapsko Group",
     "target_market": "Premium",
@@ -4645,6 +4862,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1892,
+    "project_type": "Residential",
     "name": "Mapsko Paradise",
     "developer": "Mapsko Group",
     "target_market": "Mid Segment",
@@ -4665,6 +4883,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 299,
+    "project_type": "Residential",
     "name": "Maruti Suzuki Housing Colony",
     "developer": "Maruti Suzuki India Limited",
     "target_market": "Premium",
@@ -4684,6 +4903,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 792,
+    "project_type": "Residential",
     "name": "Max Estate 360 (Incl Antara)",
     "developer": "Max Estates Gurgaon Limited",
     "target_market": "Luxury",
@@ -4706,6 +4926,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 961,
+    "project_type": "Residential",
     "name": "Max Estate 361 (Incl Antara ,The Terraces)",
     "developer": "Max Estates Gurgaon Limited",
     "target_market": "Luxury",
@@ -4729,6 +4950,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1560,
+    "project_type": "Residential",
     "name": "Mayfield Gardens",
     "developer": "SS Group",
     "target_market": "Premium",
@@ -4749,6 +4971,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 49,
+    "project_type": "Residential",
     "name": "Microtek Greenburg",
     "developer": "Microtek Infrastructure Private Limited",
     "target_market": "Premium",
@@ -4770,6 +4993,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 138,
+    "project_type": "Residential",
     "name": "MRG The Crown",
     "developer": "Mrg Group India Private Limited",
     "target_market": "Premium",
@@ -4789,6 +5013,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 30,
+    "project_type": "Residential",
     "name": "National Media Centre",
     "developer": "National Media Centre Co-operative House Building Society Limited",
     "target_market": "Mid Segment",
@@ -4809,6 +5034,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 699,
+    "project_type": "Residential",
     "name": "Nature Valley",
     "developer": "Bnb Colonizer Pvt Ltd",
     "target_market": "Mid Segment",
@@ -4829,6 +5055,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 314,
+    "project_type": "Residential",
     "name": "Nav Shakti Apartments",
     "developer": "Nav Shakti Cooperative Group Housing Society",
     "target_market": "Premium",
@@ -4848,6 +5075,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 900,
+    "project_type": "Residential",
     "name": "Navraj The Kingstown Heights",
     "developer": "Navraj Infratech Private Limited",
     "target_market": "Luxury",
@@ -4867,6 +5095,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 307,
+    "project_type": "Residential",
     "name": "New Millennium Apartments",
     "developer": "New Millennium Co-operative Group Housing Society Limited",
     "target_market": "Premium",
@@ -4886,6 +5115,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 450,
+    "project_type": "Residential",
     "name": "Ninex City",
     "developer": "Ninex Developers",
     "target_market": "Mid Segment",
@@ -4907,6 +5137,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 26,
+    "project_type": "Residential",
     "name": "Nirala Cedar Crest",
     "developer": "Nirala World",
     "target_market": "Mid Segment",
@@ -4926,6 +5157,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1672,
+    "project_type": "Residential",
     "name": "Oberoi Three Sixty North",
     "developer": "Oberoi Realty Limited",
     "target_market": "Ultra Luxury",
@@ -4947,6 +5179,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 17,
+    "project_type": "Residential",
     "name": "Omaxe The Nile",
     "developer": "Omaxe Limited",
     "target_market": "Mid Segment",
@@ -4966,6 +5199,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 249,
+    "project_type": "Residential",
     "name": "Orchid Island",
     "developer": "Mayfield Projects",
     "target_market": "Mid Segment",
@@ -4985,6 +5219,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 231,
+    "project_type": "Residential",
     "name": "Orchid Petals",
     "developer": "Orchid Infrastructure",
     "target_market": "Premium",
@@ -5004,6 +5239,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 370,
+    "project_type": "Residential",
     "name": "Orris Aster Court",
     "developer": "Orris Infrastructure",
     "target_market": "Premium",
@@ -5024,6 +5260,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 369,
+    "project_type": "Residential",
     "name": "Orris Aster Court (incl Carnation Residency)",
     "developer": "Orris Infrastructure",
     "target_market": "Luxury",
@@ -5045,6 +5282,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 118,
+    "project_type": "Residential",
     "name": "Oxirich Chintamanis",
     "developer": "Oxirich  Chintamani Group",
     "target_market": "Luxury",
@@ -5065,6 +5303,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 705,
+    "project_type": "Residential",
     "name": "Palm Meadows",
     "developer": "Gurugram Land And Finance Private Limited",
     "target_market": "Premium",
@@ -5085,6 +5324,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 856,
+    "project_type": "Residential",
     "name": "Paras Dews",
     "developer": "Paras Buildtech",
     "target_market": "Premium",
@@ -5107,6 +5347,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 600,
+    "project_type": "Residential",
     "name": "Paras Floret",
     "developer": "Paras Buildtech",
     "target_market": "Luxury",
@@ -5127,6 +5368,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 748,
+    "project_type": "Residential",
     "name": "Paras Irene",
     "developer": "Paras Buildtech",
     "target_market": "Luxury",
@@ -5149,6 +5391,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 772,
+    "project_type": "Residential",
     "name": "Pareena Coban Residences",
     "developer": "Pareena Infrastructure Private Limited",
     "target_market": "Mid Segment",
@@ -5170,6 +5413,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 521,
+    "project_type": "Residential",
     "name": "Pareena Mi Casa",
     "developer": "Pareena Infrastructure Private Limited",
     "target_market": "Mid Segment",
@@ -5190,6 +5434,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 858,
+    "project_type": "Residential",
     "name": "Park Spacio",
     "developer": "BPTP Limited",
     "target_market": "Mid Segment",
@@ -5210,6 +5455,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 11,
+    "project_type": "Residential",
     "name": "Parsvnath Exotica",
     "developer": "Parsvnath Developers",
     "target_market": "Luxury",
@@ -5231,6 +5477,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 219,
+    "project_type": "Residential",
     "name": "Parsvnath Green Ville",
     "developer": "Parsvnath Developers",
     "target_market": "Premium",
@@ -5251,6 +5498,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 974,
+    "project_type": "Residential",
     "name": "Pioneer Advait",
     "developer": "Pioneer Urban Land and Infrastructure Limited",
     "target_market": "Luxury",
@@ -5270,6 +5518,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 603,
+    "project_type": "Residential",
     "name": "Pioneer Alura",
     "developer": "Pioneer Urban Land and Infrastructure Limited",
     "target_market": "Luxury",
@@ -5290,6 +5539,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 496,
+    "project_type": "Residential",
     "name": "Pioneer Araya",
     "developer": "Pioneer Urban Land and Infrastructure Limited",
     "target_market": "Ultra Luxury",
@@ -5311,6 +5561,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 495,
+    "project_type": "Residential",
     "name": "Pioneer Park",
     "developer": "Pioneer Urban Land and Infrastructure Limited",
     "target_market": "Mid Segment",
@@ -5332,6 +5583,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 497,
+    "project_type": "Residential",
     "name": "Pioneer Presidia",
     "developer": "Pioneer Urban Land and Infrastructure Limited",
     "target_market": "Luxury",
@@ -5353,6 +5605,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 562,
+    "project_type": "Residential",
     "name": "Pragati Apartments",
     "developer": "Pragati Cooperative Group Housing Society",
     "target_market": "Premium",
@@ -5372,6 +5625,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 578,
+    "project_type": "Residential",
     "name": "Pragati Apartments",
     "developer": "Pragati Cooperative Group Housing Society",
     "target_market": "Premium",
@@ -5391,6 +5645,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 618,
+    "project_type": "Residential",
     "name": "Prime Residences",
     "developer": "Country Side Properties Private Limited",
     "target_market": "Premium",
@@ -5411,6 +5666,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 964,
+    "project_type": "Residential",
     "name": "Puri Diplomatic Greens",
     "developer": "Puri Construction Private Limited",
     "target_market": "Luxury",
@@ -5432,6 +5688,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 167,
+    "project_type": "Residential",
     "name": "Puri Diplomatic Residences",
     "developer": "Puri Construction Private Limited",
     "target_market": "Luxury",
@@ -5453,6 +5710,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 123,
+    "project_type": "Residential",
     "name": "Puri Emerald Bay",
     "developer": "Puri Construction Private Limited",
     "target_market": "Premium",
@@ -5474,6 +5732,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 494,
+    "project_type": "Residential",
     "name": "Puri The Aravallis",
     "developer": "Puri Construction Private Limited",
     "target_market": "Luxury",
@@ -5494,6 +5753,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 668,
+    "project_type": "Residential",
     "name": "Pyramid Alban",
     "developer": "Pyramid Infratech Private Limited",
     "target_market": "Luxury",
@@ -5513,6 +5773,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 702,
+    "project_type": "Residential",
     "name": "Pyramid Palm County",
     "developer": "Pyramid Infratech Private Limited",
     "target_market": "Premium",
@@ -5533,6 +5794,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1827,
+    "project_type": "Residential",
     "name": "Raheja Atlantis",
     "developer": "Raheja Developers Limited",
     "target_market": "Mid Segment",
@@ -5554,6 +5816,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 826,
+    "project_type": "Residential",
     "name": "Raheja India Rashtra",
     "developer": "Raheja Developers Limited",
     "target_market": "Premium",
@@ -5574,6 +5837,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 402,
+    "project_type": "Residential",
     "name": "Raheja Navodaya(incl Sampada)",
     "developer": "Raheja Developers Limited",
     "target_market": "Mid Segment",
@@ -5594,6 +5858,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 403,
+    "project_type": "Residential",
     "name": "Raheja Sampada",
     "developer": "Raheja Developers Limited",
     "target_market": "Premium",
@@ -5615,6 +5880,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 160,
+    "project_type": "Residential",
     "name": "Raheja Shilas",
     "developer": "Raheja Developers Limited",
     "target_market": "Mid Segment",
@@ -5635,6 +5901,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1510,
+    "project_type": "Residential",
     "name": "Raheja Vedaanta Floors",
     "developer": "Raheja Developers Limited",
     "target_market": "Mid Segment",
@@ -5654,6 +5921,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 560,
+    "project_type": "Residential",
     "name": "Rail Vihar",
     "developer": "Indian Railway Welfare Organization",
     "target_market": "Premium",
@@ -5673,6 +5941,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 260,
+    "project_type": "Residential",
     "name": "Rail Vihar (IRWO)",
     "developer": "Indian Railway Welfare Organization",
     "target_market": "Premium",
@@ -5692,6 +5961,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 193,
+    "project_type": "Residential",
     "name": "Ramprastha The Edge Towers",
     "developer": "Ramprastha Group",
     "target_market": "Mid Segment",
@@ -5713,6 +5983,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 431,
+    "project_type": "Residential",
     "name": "Ramprastha The Rise",
     "developer": "Ramprastha Group",
     "target_market": "Mid Segment",
@@ -5732,6 +6003,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 196,
+    "project_type": "Residential",
     "name": "Ramprastha The View",
     "developer": "Ramprastha Group",
     "target_market": "Mid Segment",
@@ -5751,6 +6023,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 867,
+    "project_type": "Residential",
     "name": "Riviera At Aipl Lake City",
     "developer": "Aipl Bharat Infrastructure Private Limited",
     "target_market": "Luxury",
@@ -5772,6 +6045,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 871,
+    "project_type": "Residential",
     "name": "Rof Pravasa",
     "developer": "Nani Resorts And Floriculture Private Limited",
     "target_market": "Premium",
@@ -5791,6 +6065,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 29,
+    "project_type": "Residential",
     "name": "Rosewood City Plots",
     "developer": "Eros Group",
     "target_market": "Premium",
@@ -5811,6 +6086,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 80,
+    "project_type": "Residential",
     "name": "Salcon The Verandas",
     "developer": "Saluja Constructions",
     "target_market": "Luxury",
@@ -5831,6 +6107,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 411,
+    "project_type": "Residential",
     "name": "Sare Royal Pavilion",
     "developer": "SARE Homes",
     "target_market": "Mid Segment",
@@ -5850,6 +6127,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 412,
+    "project_type": "Residential",
     "name": "Sare The Grand",
     "developer": "SARE Homes",
     "target_market": "Mid Segment",
@@ -5869,6 +6147,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 837,
+    "project_type": "Residential",
     "name": "Satya Levante Residences",
     "developer": "Satya Group",
     "target_market": "Luxury",
@@ -5890,6 +6169,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1230,
+    "project_type": "Residential",
     "name": "SBTL Gateway95",
     "developer": "SBTL (Solutrean Building Technologies Private Limited)",
     "target_market": "Premium",
@@ -5910,6 +6190,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1515,
+    "project_type": "Residential",
     "name": "SBTL The Caladium",
     "developer": "SBTL (Solutrean Building Technologies Private Limited)",
     "target_market": "Mid Segment",
@@ -5930,6 +6211,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 312,
+    "project_type": "Residential",
     "name": "Shakti Apartments",
     "developer": "Shakti Cooperative Group Housing Society",
     "target_market": "Premium",
@@ -5949,6 +6231,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 105,
+    "project_type": "Residential",
     "name": "Shapoorji Pallonji Joyville Gurugram",
     "developer": "Shapoorji Pallonji Group",
     "target_market": "Premium",
@@ -5970,6 +6253,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 393,
+    "project_type": "Residential",
     "name": "Shree Vardhman Flora",
     "developer": "Shree Vardhman Group",
     "target_market": "Mid Segment",
@@ -5991,6 +6275,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 372,
+    "project_type": "Residential",
     "name": "Sidhartha NCR Lotus",
     "developer": "Sidhartha Group",
     "target_market": "Mid Segment",
@@ -6010,6 +6295,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 186,
+    "project_type": "Residential",
     "name": "Signature Global City 37D",
     "developer": "Signature Global",
     "target_market": "Mid Segment",
@@ -6030,6 +6316,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 333,
+    "project_type": "Residential",
     "name": "Signature Global City 81",
     "developer": "Signature Global",
     "target_market": "Premium",
@@ -6049,6 +6336,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 407,
+    "project_type": "Residential",
     "name": "Signature Global City 92",
     "developer": "Signature Global",
     "target_market": "Mid Segment",
@@ -6068,6 +6356,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 413,
+    "project_type": "Residential",
     "name": "Signature Global City 93",
     "developer": "Signature Global",
     "target_market": "Mid Segment",
@@ -6087,6 +6376,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 717,
+    "project_type": "Residential",
     "name": "Signature Global Cloverdale",
     "developer": "Signature Global",
     "target_market": "Luxury",
@@ -6107,6 +6397,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 187,
+    "project_type": "Residential",
     "name": "Signature Global Deluxe DXP",
     "developer": "Signature Global",
     "target_market": "Luxury",
@@ -6128,6 +6419,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 878,
+    "project_type": "Residential",
     "name": "Signature Global Sarvam At Dxp Estate",
     "developer": "Signature Global",
     "target_market": "Luxury",
@@ -6148,6 +6440,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 718,
+    "project_type": "Residential",
     "name": "Signature Global Titanium",
     "developer": "Signature Global",
     "target_market": "Luxury",
@@ -6169,6 +6462,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1301,
+    "project_type": "Residential",
     "name": "Signature Global Twin Tower Dxp",
     "developer": "Signature Global",
     "target_market": "Luxury",
@@ -6189,6 +6483,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1192,
+    "project_type": "Residential",
     "name": "Siris Estate",
     "developer": "DLF Limited",
     "target_market": "Luxury",
@@ -6208,6 +6503,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 228,
+    "project_type": "Residential",
     "name": "Sispal Vihar (AWHO Sector 49)",
     "developer": "Army Welfare Housing Organisation",
     "target_market": "Premium",
@@ -6227,6 +6523,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 466,
+    "project_type": "Residential",
     "name": "Smart World Gems",
     "developer": "Smart World Developers Private Limited",
     "target_market": "Premium",
@@ -6247,6 +6544,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 646,
+    "project_type": "Residential",
     "name": "Smart World The Edition",
     "developer": "Smart World Developers Private Limited",
     "target_market": "Luxury",
@@ -6267,6 +6565,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1073,
+    "project_type": "Residential",
     "name": "Smartworld One Dxp",
     "developer": "Smart World Developers Private Limited",
     "target_market": "Luxury",
@@ -6289,6 +6588,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 493,
+    "project_type": "Residential",
     "name": "Smartworld Orchard",
     "developer": "Smart World Developers Private Limited",
     "target_market": "Premium",
@@ -6309,6 +6609,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 719,
+    "project_type": "Mixed Land",
     "name": "Smartworld Sky Arc",
     "developer": "Smart World Developers Private Limited",
     "target_market": "Luxury",
@@ -6331,6 +6632,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 662,
+    "project_type": "Residential",
     "name": "Sobha Aranya",
     "developer": "Sobha Limited",
     "target_market": "Ultra Luxury",
@@ -6351,6 +6653,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 153,
+    "project_type": "Residential",
     "name": "Sobha City",
     "developer": "Sobha Limited",
     "target_market": "Luxury",
@@ -6371,6 +6674,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 655,
+    "project_type": "Residential",
     "name": "Sobha Crescent Phase 1",
     "developer": "Sobha Limited",
     "target_market": "Luxury",
@@ -6392,6 +6696,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 154,
+    "project_type": "Residential",
     "name": "Sobha International City",
     "developer": "Sobha Limited",
     "target_market": "Luxury",
@@ -6412,6 +6717,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 972,
+    "project_type": "Residential",
     "name": "Sobha Vista Residences",
     "developer": "Sobha Limited",
     "target_market": "Luxury",
@@ -6433,6 +6739,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 23,
+    "project_type": "Residential",
     "name": "South City II",
     "developer": "Unitech Limited",
     "target_market": "Premium",
@@ -6453,6 +6760,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1644,
+    "project_type": "Residential",
     "name": "Spaze Privvy The Address",
     "developer": "Spaze Group",
     "target_market": "Mid Segment",
@@ -6474,6 +6782,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 418,
+    "project_type": "Residential",
     "name": "Spaze Privy AT4",
     "developer": "Spaze Group",
     "target_market": "Premium",
@@ -6495,6 +6804,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 888,
+    "project_type": "Residential",
     "name": "Spiti Greenwood Estate",
     "developer": "Spiti Township Llp",
     "target_market": "Premium",
@@ -6515,6 +6825,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1306,
+    "project_type": "Residential",
     "name": "SS Camasa",
     "developer": "SS Group",
     "target_market": "Premium",
@@ -6534,6 +6845,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1307,
+    "project_type": "Residential",
     "name": "Ss Cendana And Ss Kiavasa",
     "developer": "SS Group",
     "target_market": "Premium",
@@ -6553,6 +6865,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1643,
+    "project_type": "Residential",
     "name": "SS The Coralwood (incl Almeria)",
     "developer": "SS Group",
     "target_market": "Premium",
@@ -6573,6 +6886,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1319,
+    "project_type": "Residential",
     "name": "SS The Leaf",
     "developer": "SS Group",
     "target_market": "Luxury",
@@ -6595,6 +6909,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 568,
+    "project_type": "Residential",
     "name": "Suncity",
     "developer": "Suncity Projects Private Limited",
     "target_market": "Premium",
@@ -6614,6 +6929,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 40,
+    "project_type": "Residential",
     "name": "Suncity Heights",
     "developer": "Suncity Projects Private Limited",
     "target_market": "Premium",
@@ -6635,6 +6951,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 37,
+    "project_type": "Residential",
     "name": "Suncity La Lagune",
     "developer": "Suncity Projects Private Limited",
     "target_market": "Luxury",
@@ -6655,6 +6972,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 722,
+    "project_type": "Residential",
     "name": "Suncity Monarch Residences",
     "developer": "Suncity Projects Private Limited",
     "target_market": "Luxury",
@@ -6676,6 +6994,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1191,
+    "project_type": "Residential",
     "name": "Suncity Platinum Tower",
     "developer": "Suncity Projects Private Limited",
     "target_market": "Ultra Luxury",
@@ -6697,6 +7016,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1922,
+    "project_type": "Residential",
     "name": "Suncity Plots",
     "developer": "Suncity Projects Private Limited",
     "target_market": "Premium",
@@ -6717,6 +7037,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 85,
+    "project_type": "Residential",
     "name": "Suncity Township",
     "developer": "Suncity Projects Private Limited",
     "target_market": "Premium",
@@ -6736,6 +7057,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 519,
+    "project_type": "Residential",
     "name": "Supertech Hues",
     "developer": "Supertech Limited",
     "target_market": "Mid Segment",
@@ -6756,6 +7078,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 520,
+    "project_type": "Residential",
     "name": "Supertech Scarlet",
     "developer": "Supertech Limited",
     "target_market": "Mid Segment",
@@ -6775,6 +7098,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 263,
+    "project_type": "Residential",
     "name": "Suryadeep Apartments (CGHS)",
     "developer": "Suryadeep Cooperative Group Housing Society Limited",
     "target_market": "Premium",
@@ -6794,6 +7118,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 253,
+    "project_type": "Residential",
     "name": "Sushant Estate",
     "developer": "Ansal API",
     "target_market": "Mid Segment",
@@ -6813,6 +7138,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 61,
+    "project_type": "Residential",
     "name": "Sushant Lok 1",
     "developer": "Ansal Housing",
     "target_market": "Premium",
@@ -6833,6 +7159,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 282,
+    "project_type": "Residential",
     "name": "Sushant Lok III",
     "developer": "Ansal Buildwell",
     "target_market": "Premium",
@@ -6853,6 +7180,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 557,
+    "project_type": "Residential",
     "name": "Sushant Tower",
     "developer": "Ansal Housing",
     "target_market": "Premium",
@@ -6872,6 +7200,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 440,
+    "project_type": "Residential",
     "name": "Tarc Ishva",
     "developer": "TARC Limited",
     "target_market": "Luxury",
@@ -6893,6 +7222,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 968,
+    "project_type": "Residential",
     "name": "Tata Gurgaon Gateway",
     "developer": "Tata Housing Development Company Limited",
     "target_market": "Premium",
@@ -6913,6 +7243,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 176,
+    "project_type": "Residential",
     "name": "Tata La Vida",
     "developer": "Tata Housing Development Company Limited",
     "target_market": "Premium",
@@ -6933,6 +7264,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 708,
+    "project_type": "Residential",
     "name": "Tata Primanti",
     "developer": "Tata Housing Development Company Limited",
     "target_market": "Luxury",
@@ -6954,6 +7286,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 453,
+    "project_type": "Residential",
     "name": "Tata Raisina Residency",
     "developer": "Tata Housing Development Company Limited",
     "target_market": "Premium",
@@ -6975,6 +7308,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 256,
+    "project_type": "Residential",
     "name": "Tau Devi Lal Smriti Apartment",
     "developer": "Tau Devi Lal Smriti CGHS Limited",
     "target_market": "Premium",
@@ -6994,6 +7328,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 77,
+    "project_type": "Residential",
     "name": "TDI Ourania",
     "developer": "TDI Infratech Limited",
     "target_market": "Luxury",
@@ -7014,6 +7349,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 892,
+    "project_type": "Residential",
     "name": "The Antalyas",
     "developer": "Navraj Infratech Private Limited",
     "target_market": "Luxury",
@@ -7034,6 +7370,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 893,
+    "project_type": "Residential",
     "name": "The Center Court",
     "developer": "Ashaina Landcraft Realty Private Limited",
     "target_market": "Luxury",
@@ -7053,6 +7390,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1000,
+    "project_type": "Residential",
     "name": "The Dualis",
     "developer": "Shapoorji Pallonji Group",
     "target_market": "Luxury",
@@ -7073,6 +7411,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 894,
+    "project_type": "Residential",
     "name": "The Elite Residences /Express Heights",
     "developer": "Pareena Infrastructure Private Limited",
     "target_market": "Premium",
@@ -7093,6 +7432,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 897,
+    "project_type": "Residential",
     "name": "The Heartsong",
     "developer": "Experion Developers Private Limited",
     "target_market": "Premium",
@@ -7115,6 +7455,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 650,
+    "project_type": "Residential",
     "name": "The Legacy by Silverglades",
     "developer": "Silverglades Group",
     "target_market": "Luxury",
@@ -7136,6 +7477,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 279,
+    "project_type": "Residential",
     "name": "The Legend",
     "developer": "Satya Group",
     "target_market": "Mid Segment",
@@ -7157,6 +7499,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 904,
+    "project_type": "Mixed Land",
     "name": "The Palatial",
     "developer": "Hero Realty",
     "target_market": "Luxury",
@@ -7178,6 +7521,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 987,
+    "project_type": "Residential",
     "name": "The Trillion",
     "developer": "Experion Developers Private Limited",
     "target_market": "Luxury",
@@ -7198,6 +7542,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 500,
+    "project_type": "Residential",
     "name": "The Urban Terraces",
     "developer": "The Urban Terraces",
     "target_market": "Luxury",
@@ -7218,6 +7563,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 215,
+    "project_type": "Residential",
     "name": "Today Blossoms I",
     "developer": "Today Homes and Infrastructure Private Limited",
     "target_market": "Mid Segment",
@@ -7237,6 +7583,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 245,
+    "project_type": "Residential",
     "name": "Today Blossoms II",
     "developer": "Today Homes and Infrastructure Private Limited",
     "target_market": "Mid Segment",
@@ -7256,6 +7603,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 728,
+    "project_type": "Residential",
     "name": "Tonino Lamborghini Residences Gurugram",
     "developer": "Signature Global",
     "target_market": "Luxury",
@@ -7277,6 +7625,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 660,
+    "project_type": "Residential",
     "name": "Trehan IRIS Omara",
     "developer": "Trehan Promoters & Builders Pvt. Ltd.",
     "target_market": "Ultra Luxury",
@@ -7297,6 +7646,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1194,
+    "project_type": "Residential",
     "name": "Trevoc Royal Residences",
     "developer": "Trevoc Group",
     "target_market": "Luxury",
@@ -7318,6 +7668,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 580,
+    "project_type": "Residential",
     "name": "Triveni Apartments",
     "developer": "Triveni Co-operative Group Housing Society",
     "target_market": "Premium",
@@ -7337,6 +7688,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 839,
+    "project_type": "Residential",
     "name": "True Habitat Luxe Residency - 112",
     "developer": "Rishali Developers Llp",
     "target_market": "Mid Segment",
@@ -7357,6 +7709,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 730,
+    "project_type": "Residential",
     "name": "Trump Residences Gurgaon",
     "developer": "Smart World Developers Private Limited",
     "target_market": "Ultra Luxury",
@@ -7379,6 +7732,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 6,
+    "project_type": "Residential",
     "name": "Trump Tower (Gurgaon)",
     "developer": "M3M India Pvt Ltd",
     "target_market": "Ultra Luxury",
@@ -7400,6 +7754,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 468,
+    "project_type": "Residential",
     "name": "Tulip Ace (incl Petals)",
     "developer": "Tulip Infratech Private Limited",
     "target_market": "Mid Segment",
@@ -7421,6 +7776,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 731,
+    "project_type": "Residential",
     "name": "Tulip Crimson",
     "developer": "Tulip Infratech Private Limited",
     "target_market": "Luxury",
@@ -7441,6 +7797,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 542,
+    "project_type": "Residential",
     "name": "Tulip Ivory",
     "developer": "Tulip Infratech Private Limited",
     "target_market": "Premium",
@@ -7460,6 +7817,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 948,
+    "project_type": "Residential",
     "name": "Tulip Leaf",
     "developer": "Tulip Infratech Private Limited",
     "target_market": "Premium",
@@ -7479,6 +7837,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 733,
+    "project_type": "Residential",
     "name": "Tulip Melrose",
     "developer": "Tulip Infratech Private Limited",
     "target_market": "Luxury",
@@ -7498,6 +7857,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 14,
+    "project_type": "Residential",
     "name": "Tulip Monsella",
     "developer": "Tulip Infratech Private Limited",
     "target_market": "Luxury",
@@ -7520,6 +7880,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 543,
+    "project_type": "Residential",
     "name": "Tulip Orange",
     "developer": "Tulip Infratech Private Limited",
     "target_market": "Mid Segment",
@@ -7539,6 +7900,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 534,
+    "project_type": "Residential",
     "name": "Tulip Purple",
     "developer": "Tulip Infratech Private Limited",
     "target_market": "Mid Segment",
@@ -7558,6 +7920,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 535,
+    "project_type": "Residential",
     "name": "Tulip White",
     "developer": "Tulip Infratech Private Limited",
     "target_market": "Mid Segment",
@@ -7577,6 +7940,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 735,
+    "project_type": "Residential",
     "name": "Tulip Yellow",
     "developer": "Tulip Infratech Private Limited",
     "target_market": "Luxury",
@@ -7596,6 +7960,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 485,
+    "project_type": "Residential",
     "name": "Umang Monsoon Breeze",
     "developer": "Umang Realtech Private Limited",
     "target_market": "Mid Segment",
@@ -7615,6 +7980,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1682,
+    "project_type": "Residential",
     "name": "Umang Winter Hills",
     "developer": "Umang Realtech Private Limited",
     "target_market": "Mid Segment",
@@ -7635,6 +8001,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 244,
+    "project_type": "Residential",
     "name": "Unitech Escape",
     "developer": "Unitech Limited",
     "target_market": "Mid Segment",
@@ -7657,6 +8024,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 237,
+    "project_type": "Residential",
     "name": "Unitech Fresco",
     "developer": "Unitech Limited",
     "target_market": "Mid Segment",
@@ -7677,6 +8045,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1833,
+    "project_type": "Residential",
     "name": "Unitech Greenwood City",
     "developer": "Unitech Limited",
     "target_market": "Premium",
@@ -7697,6 +8066,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 236,
+    "project_type": "Residential",
     "name": "Unitech Harmony",
     "developer": "Unitech Limited",
     "target_market": "Mid Segment",
@@ -7718,6 +8088,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 540,
+    "project_type": "Residential",
     "name": "Unitech Sunbreeze",
     "developer": "Unitech Limited",
     "target_market": "Premium",
@@ -7737,6 +8108,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1550,
+    "project_type": "Residential",
     "name": "Unitech The Close North",
     "developer": "Unitech Limited",
     "target_market": "Premium",
@@ -7757,6 +8129,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1551,
+    "project_type": "Residential",
     "name": "Unitech The Close South",
     "developer": "Unitech Limited",
     "target_market": "Premium",
@@ -7778,6 +8151,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 211,
+    "project_type": "Residential",
     "name": "Unitech Uniworld Gardens II",
     "developer": "Unitech Limited",
     "target_market": "Mid Segment",
@@ -7799,6 +8173,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1716,
+    "project_type": "Residential",
     "name": "Unitech Uniworld Resorts - The Residences",
     "developer": "Unitech Limited",
     "target_market": "Mid Segment",
@@ -7821,6 +8196,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 246,
+    "project_type": "Residential",
     "name": "Unitech Woodstock Floors",
     "developer": "Unitech Limited",
     "target_market": "Mid Segment",
@@ -7842,6 +8218,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1904,
+    "project_type": "Residential",
     "name": "Uniworld Resorts - The Villas",
     "developer": "Unitech Limited",
     "target_market": "Premium",
@@ -7861,6 +8238,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1487,
+    "project_type": "Residential",
     "name": "Uppal G99",
     "developer": "Uppal Group",
     "target_market": "Premium",
@@ -7881,6 +8259,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 235,
+    "project_type": "Residential",
     "name": "Uppal Southend",
     "developer": "Uppal Group",
     "target_market": "Premium",
@@ -7901,6 +8280,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1199,
+    "project_type": "Residential",
     "name": "Valencia",
     "developer": "Ab Realty Private Limited",
     "target_market": "Premium",
@@ -7921,6 +8301,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 577,
+    "project_type": "Residential",
     "name": "Vardhaman Apartments",
     "developer": "Vardhaman Group",
     "target_market": "Premium",
@@ -7940,6 +8321,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 16,
+    "project_type": "Residential",
     "name": "Vatika City",
     "developer": "Vatika Group",
     "target_market": "Mid Segment",
@@ -7959,6 +8341,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 347,
+    "project_type": "Residential",
     "name": "Vatika City Homes",
     "developer": "Vatika Group",
     "target_market": "Premium",
@@ -7980,6 +8363,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 352,
+    "project_type": "Residential",
     "name": "Vatika Gurgaon 21",
     "developer": "Vatika Group",
     "target_market": "Mid Segment",
@@ -7999,6 +8383,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 345,
+    "project_type": "Residential",
     "name": "Vatika Independent Floors",
     "developer": "Vatika Group",
     "target_market": "Mid Segment",
@@ -8018,6 +8403,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 341,
+    "project_type": "Residential",
     "name": "Vatika Iris Floors",
     "developer": "Vatika Group",
     "target_market": "Premium",
@@ -8037,6 +8423,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 348,
+    "project_type": "Residential",
     "name": "Vatika Lifestyle Homes",
     "developer": "Vatika Group",
     "target_market": "Mid Segment",
@@ -8056,6 +8443,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 338,
+    "project_type": "Residential",
     "name": "Vatika Premiere (The Premiere)",
     "developer": "Vatika Group",
     "target_market": "Mid Segment",
@@ -8075,6 +8463,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 340,
+    "project_type": "Residential",
     "name": "Vatika Primrose Floors",
     "developer": "Vatika Group",
     "target_market": "Premium",
@@ -8094,6 +8483,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 874,
+    "project_type": "Residential",
     "name": "Vatika Seven Elements",
     "developer": "Vatika Group",
     "target_market": "Mid Segment",
@@ -8114,6 +8504,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 87,
+    "project_type": "Residential",
     "name": "Vatika Sovereign Park",
     "developer": "Vatika Group",
     "target_market": "Mid Segment",
@@ -8133,6 +8524,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 337,
+    "project_type": "Residential",
     "name": "Vatika The Seven Lamps",
     "developer": "Vatika Group",
     "target_market": "Premium",
@@ -8152,6 +8544,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 12,
+    "project_type": "Residential",
     "name": "Vipul Belmonte",
     "developer": "Vipul Limited",
     "target_market": "Luxury",
@@ -8173,6 +8566,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 230,
+    "project_type": "Residential",
     "name": "Vipul Greens",
     "developer": "Vipul Limited",
     "target_market": "Premium",
@@ -8194,6 +8588,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 47,
+    "project_type": "Residential",
     "name": "Vipul Lavanya",
     "developer": "Vipul Limited",
     "target_market": "Premium",
@@ -8215,6 +8610,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 223,
+    "project_type": "Residential",
     "name": "Vipul Tatvam Villas",
     "developer": "Vipul Limited",
     "target_market": "Luxury",
@@ -8236,6 +8632,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1540,
+    "project_type": "Residential",
     "name": "Vipul World Plots",
     "developer": "Vipul Limited",
     "target_market": "Premium",
@@ -8256,6 +8653,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 916,
+    "project_type": "Residential",
     "name": "Waterfall Residence",
     "developer": "Krisumi Corporation Private Limited",
     "target_market": "Luxury",
@@ -8275,6 +8673,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 917,
+    "project_type": "Residential",
     "name": "Waterfall Suites",
     "developer": "Krisumi Corporation Private Limited",
     "target_market": "Luxury",
@@ -8295,6 +8694,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 919,
+    "project_type": "Residential",
     "name": "Waterside Residences The Forest Reserve",
     "developer": "Krisumi Corporation Private Limited",
     "target_market": "Luxury",
@@ -8314,6 +8714,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 672,
+    "project_type": "Residential",
     "name": "Whiteland Aspen One",
     "developer": "Whiteland Corporation Private Limited",
     "target_market": "Luxury",
@@ -8333,6 +8734,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 740,
+    "project_type": "Residential",
     "name": "Whiteland Blissville",
     "developer": "Whiteland Corporation Private Limited",
     "target_market": "Premium",
@@ -8352,6 +8754,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 723,
+    "project_type": "Residential",
     "name": "Whiteland The Aspen",
     "developer": "Whiteland Corporation Private Limited",
     "target_market": "Luxury",
@@ -8373,6 +8776,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 445,
+    "project_type": "Residential",
     "name": "Whiteland The Aspen Iconic",
     "developer": "Whiteland Corporation Private Limited",
     "target_market": "Luxury",
@@ -8392,6 +8796,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 911,
+    "project_type": "Residential",
     "name": "Whiteland Westin Residences",
     "developer": "Whiteland Corporation Private Limited",
     "target_market": "Ultra Luxury",

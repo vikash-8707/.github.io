@@ -46,6 +46,8 @@
       --gold-soft: rgba(245, 196, 81, 0.16);
       --accent: #f5c451;
       --school: #f87171;
+      --home: #4ade80;
+      --office: #60a5fa;
       --radius: 14px;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
@@ -109,6 +111,30 @@
     #schoolList { display: none; max-height: 260px; overflow: auto; margin-top: 6px; padding: 4px; background: var(--glass-strong); border: 1px solid var(--line); border-radius: 10px; }
     #schoolList.open { display: block; }
     #schoolFilterInput { width: 100%; margin-bottom: 4px; padding: 8px 10px; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 8px; color: var(--text); outline: 0; font-size: 13px; }
+    /* Home / Office: the places the projects must sit between (with the school) */
+    .anchors { display: flex; flex-direction: column; gap: 6px; }
+    .anchor-btn { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: rgba(255,255,255,.04); border: 1px dashed var(--line-strong); border-radius: 10px; cursor: pointer; text-align: left; color: var(--text); }
+    .anchor.set .anchor-btn { border-style: solid; background: rgba(255,255,255,.05); }
+    .anchor-btn:hover { border-color: rgba(255,255,255,.35); }
+    .anchor-btn .ico { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+    .anchor[data-anchor="home"] .ico { background: rgba(74,222,128,.15); color: var(--home); }
+    .anchor[data-anchor="office"] .ico { background: rgba(96,165,250,.15); color: var(--office); }
+    .anchor-btn .nm { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .anchor-btn .sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .anchor-x { margin-left: auto; width: 24px; height: 24px; border: 0; border-radius: 6px; background: rgba(255,255,255,.06); color: var(--muted); cursor: pointer; display: none; place-items: center; flex: none; font-size: 15px; line-height: 1; }
+    .anchor.set .anchor-x { display: grid; }
+    .anchor-pop { display: none; margin-top: 6px; padding: 4px; background: var(--glass-strong); border: 1px solid var(--line); border-radius: 10px; }
+    .anchor.open .anchor-pop { display: block; }
+    .anchor-pop input { width: 100%; margin-bottom: 4px; padding: 8px 10px; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 8px; color: var(--text); outline: 0; font-size: 13px; }
+    .anchor-res { max-height: 220px; overflow: auto; }
+    .anchor-pick { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: var(--gold); font-weight: 600; font-size: 13px; cursor: pointer; text-align: left; }
+    .anchor-pick:hover { background: rgba(255,255,255,.06); }
+    body.picking #map canvas { cursor: crosshair !important; }
+    .lbl.home { background: rgba(20, 83, 45, 0.92); border-color: rgba(134,239,172,.5); }
+    .lbl.office { background: rgba(30, 58, 138, 0.92); border-color: rgba(147,197,253,.5); }
+    .lbl.home .cap, .lbl.office .cap { width: 18px; height: 18px; display: grid; place-items: center; }
+    .p-row .dists { color: var(--muted); font-size: 11.5px; }
+    .p-row .mid { font-size: 10.5px; font-weight: 700; color: #111; background: var(--gold); padding: 2px 6px; border-radius: 6px; flex: none; }
 
     .chips { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); cursor: pointer; font-size: 13px; font-weight: 600; color: #d4d4d8; transition: background .15s, border-color .15s; }
@@ -284,6 +310,36 @@
       </div>
 
       <div>
+        <div class="label">Home &amp; office</div>
+        <div class="anchors">
+          <div class="anchor" data-anchor="home">
+            <div class="anchor-btn" role="button" tabindex="0">
+              <span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3L12 3z"/></svg></span>
+              <span style="min-width:0"><div class="nm">Add home</div><div class="sub">Society, sector or address</div></span>
+              <button class="anchor-x" type="button" title="Remove home">×</button>
+            </div>
+            <div class="anchor-pop">
+              <input placeholder="Search your society, sector or address" autocomplete="off" />
+              <div class="anchor-res"></div>
+              <button class="anchor-pick" type="button">📍 Pick on map</button>
+            </div>
+          </div>
+          <div class="anchor" data-anchor="office">
+            <div class="anchor-btn" role="button" tabindex="0">
+              <span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4 21V5l8-3v5l8 3v11h-6v-4h-4v4H4zm3-13v2h2V8H7zm0 4v2h2v-2H7zm4-4v2h2V8h-2zm0 4v2h2v-2h-2zm4 0v2h2v-2h-2z"/></svg></span>
+              <span style="min-width:0"><div class="nm">Add office</div><div class="sub">Office, business park or address</div></span>
+              <button class="anchor-x" type="button" title="Remove office">×</button>
+            </div>
+            <div class="anchor-pop">
+              <input placeholder="Search your office, business park or address" autocomplete="off" />
+              <div class="anchor-res"></div>
+              <button class="anchor-pick" type="button">📍 Pick on map</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
         <div class="label">School</div>
         <button class="school-btn" id="schoolBtn" type="button">
           <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.2V16c0 1.7 3 3.5 6.8 3.5s6.8-1.8 6.8-3.5v-3.8L12 16l-6.8-3.8z"/></svg></span>
@@ -299,6 +355,11 @@
       <div>
         <div class="label">Radius</div>
         <div class="chips" id="radiusChips"></div>
+      </div>
+
+      <div>
+        <div class="label">Type</div>
+        <div class="chips" id="typeChips"></div>
       </div>
 
       <div>
@@ -439,6 +500,13 @@ const PRICE_BANDS = [
   { id: '10to15', label: '₹10–15 Cr', test: p => p._pmin != null && p._pmin <= 15 * CR && p._pmax >= 10 * CR },
   { id: 'gt15', label: '> ₹15 Cr', test: p => p._pmax != null && p._pmax > 15 * CR }
 ];
+// Project type from PropertyAI (project_types). A "Mixed Land" project has both homes and
+// commercial space, so it shows under either chip.
+const TYPES = [
+  { id: 'residential', label: 'Residential', test: p => p.project_type !== 'Commercial' },
+  { id: 'commercial', label: 'Commercial', test: p => p.project_type === 'Commercial' || p.project_type === 'Mixed Land' }
+];
+const isMixed = p => p.project_type === 'Mixed Land';
 const BHKS = [
   { id: '2 BHK', label: '2 BHK' },
   { id: '3 BHK', label: '3 BHK' },
@@ -457,7 +525,13 @@ const TILE_Z = 15;
 
 const state = {
   school: null,
+  // The buyer's own places ({ name, lat, lng } or null). With the school they form the area the
+  // projects must sit in: the triangle (or line) joining them, widened by the radius.
+  home: null,
+  office: null,
+  picking: null, // 'home' | 'office' while the next map click sets that place
   radiusKm: 2.5,
+  type: 'all', // 'residential' | 'commercial' | 'all'
   price: 'all',
   bhk: 'all',
   inRadius: [],
@@ -478,6 +552,72 @@ function circleFeature(lng, lat, km, n = 128) {
   for (let i = 0; i <= n; i++) { const t = i / n * Math.PI * 2; c.push([lng + dx * Math.cos(t), lat + dy * Math.sin(t)]); }
   return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [c] }, properties: {} };
 }
+// ---------------------------------------------------------------------
+// Home / Office / School zone
+// ---------------------------------------------------------------------
+const ANCHOR_META = {
+  home: { label: 'Home', icon: '🏠', color: '#4ade80', stroke: '#86efac' },
+  office: { label: 'Office', icon: '🏢', color: '#60a5fa', stroke: '#93c5fd' },
+  school: { label: 'School', icon: '🎓', color: '#f87171', stroke: '#fca5a5' }
+};
+// The places set, in the order the buyer gives them: home, office, school.
+function anchors() {
+  return ['home', 'office', 'school'].filter(k => state[k]).map(k => ({ key: k, name: state[k].name, lat: state[k].lat, lng: state[k].lng }));
+}
+function multiZone() { return anchors().length > 1; }
+// Flat km plane around the places (accurate to metres over a city).
+function zonePlane(A) {
+  const lat0 = A.reduce((s, a) => s + a.lat, 0) / A.length, lng0 = A.reduce((s, a) => s + a.lng, 0) / A.length;
+  const kx = 111.32 * Math.cos(lat0 * Math.PI / 180), ky = 110.574;
+  return { toXY: (lng, lat) => [(lng - lng0) * kx, (lat - lat0) * ky], toLL: (x, y) => [lng0 + x / kx, lat0 + y / ky] };
+}
+// Convex hull (monotone chain), counter-clockwise, no repeated last point.
+function convexHull(pts) {
+  const P = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (P.length < 3) return P;
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], hi = [];
+  for (const p of P) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+  return lo.slice(0, -1).concat(hi.slice(0, -1));
+}
+function segDist(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+  const t = L ? clamp(((px - ax) * dx + (py - ay) * dy) / L, 0, 1) : 0;
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+// km from a point to the hull of the places: 0 inside the triangle, else to its nearest edge.
+function hullDistance(x, y, hull) {
+  if (hull.length === 1) return Math.hypot(x - hull[0][0], y - hull[0][1]);
+  if (hull.length >= 3) {
+    let inside = true;
+    for (let i = 0; i < hull.length; i++) {
+      const a = hull[i], b = hull[(i + 1) % hull.length];
+      if ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) < 0) { inside = false; break; }
+    }
+    if (inside) return 0;
+  }
+  let d = Infinity;
+  for (let i = 0; i < hull.length; i++) { const a = hull[i], b = hull[(i + 1) % hull.length]; d = Math.min(d, segDist(x, y, a[0], a[1], b[0], b[1])); }
+  return d;
+}
+function zoneOf(A) {
+  const plane = zonePlane(A);
+  return { plane, hull: convexHull(A.map(a => plane.toXY(a.lng, a.lat))) };
+}
+// The area on the map: the hull of the places widened by the radius (hull of a circle round each).
+function zoneFeature(A, km) {
+  if (A.length === 1) return circleFeature(A[0].lng, A[0].lat, km);
+  const { plane } = zoneOf(A), pts = [];
+  for (const a of A) {
+    const [cx, cy] = plane.toXY(a.lng, a.lat);
+    for (let i = 0; i < 72; i++) { const t = i / 72 * Math.PI * 2; pts.push([cx + km * Math.cos(t), cy + km * Math.sin(t)]); }
+  }
+  const ring = convexHull(pts).map(([x, y]) => plane.toLL(x, y));
+  ring.push(ring[0]);
+  return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: {} };
+}
+
 function projectSlug(p) {
   return (p.name || '').trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-');
 }
@@ -2321,7 +2461,7 @@ function buildProjects(list, fromRefit = false) {
   exclusion = zones;
   rebuildTilesNear(changed);
   if (changed.length) remarkAllSiteRoads();
-  if (schoolMeta && map.getSource('school-pt')) map.getSource('school-pt').setData({ type: 'Feature', geometry: { type: 'Point', coordinates: localToLL(schoolMeta.x, schoolMeta.y) }, properties: {} });
+  if (schoolMeta && map.getSource('school-pt')) map.getSource('school-pt').setData(anchorPoints());
   if (fromRefit && labels.length) rebuildLabels();
   shadowGeomVersion++;
   map.triggerRepaint();
@@ -2330,11 +2470,28 @@ function buildProjects(list, fromRefit = false) {
 
 function buildFence() {
   while (fenceGroup.children.length) { const o = fenceGroup.children.pop(); o.geometry.dispose(); }
-  if (!state.school || !state.opts.fence) { map.triggerRepaint(); return; }
-  const [sx, sy] = llToLocal(state.school.lng, state.school.lat);
-  const r = state.radiusKm * 1000, H = 70;
-  const geo = new THREE.CylinderGeometry(r, r, H, 256, 1, true);
-  geo.rotateX(Math.PI / 2); geo.translate(sx, sy, H / 2);
+  const A = anchors();
+  if (!A.length || !state.opts.fence) { map.triggerRepaint(); return; }
+  const H = 70;
+  let geo;
+  if (A.length === 1) {
+    const [sx, sy] = llToLocal(A[0].lng, A[0].lat);
+    const r = state.radiusKm * 1000;
+    geo = new THREE.CylinderGeometry(r, r, H, 256, 1, true);
+    geo.rotateX(Math.PI / 2); geo.translate(sx, sy, H / 2);
+  } else {
+    // A wall along the edge of the area between home, office and school.
+    const ring = zoneFeature(A, state.radiusKm).geometry.coordinates[0].map(([lng, lat]) => llToLocal(lng, lat));
+    const pos = [], uv = [];
+    for (let i = 0; i < ring.length - 1; i++) {
+      const [x1, y1] = ring[i], [x2, y2] = ring[i + 1];
+      pos.push(x1, y1, 0, x2, y2, 0, x2, y2, H, x1, y1, 0, x2, y2, H, x1, y1, H);
+      uv.push(0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1);
+    }
+    geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  }
   const mat = new THREE.MeshBasicMaterial({ color: 0xf5c451, transparent: true, opacity: 0.85, alphaMap: fenceAlpha(), side: THREE.DoubleSide, depthWrite: false });
   const mesh = new THREE.Mesh(geo, mat); mesh.renderOrder = 10;
   fenceGroup.add(mesh);
@@ -2712,6 +2869,7 @@ function r3dMarkers() {
     R3D.el.append(m); R3D.markers.push(m);
   };
   if (state.school) add(state.school.lat, state.school.lng, state.school.name, 70, () => fitRadius());
+  for (const k of ['home', 'office']) if (state[k]) add(state[k].lat, state[k].lng, `${ANCHOR_META[k].label}: ${state[k].name}`, 70, () => fitRadius());
   for (const p of shownProjects()) add(p.lat, p.lng, `${p.name} · ${p._km.toFixed(1)} km`, 90, () => focusProject(p, true));
   if (placeMarker) { const ll = placeMarker.getLngLat(); add(ll.lat, ll.lng, placeMarker.getElement().title || 'Place', 50); }
 }
@@ -2766,9 +2924,17 @@ function rebuildLabels() {
     const [sx, sy] = schoolMeta ? [schoolMeta.x, schoolMeta.y] : llToLocal(state.school.lng, state.school.lat);
     addLabel(`<span class="cap">${CAP_SVG}</span>${esc(state.school.name)}`, 'school', sx, sy, schoolMeta ? schoolMeta.top + 8 : 30, 1000, () => fitRadius());
   }
+  for (const k of ['home', 'office']) {
+    const a = state[k]; if (!a) continue;
+    const [x, y] = llToLocal(a.lng, a.lat);
+    addLabel(`<span class="cap">${ANCHOR_META[k].icon}</span>${ANCHOR_META[k].label}: ${esc(a.name)}`, k, x, y, 40, 990, () => fitRadius());
+  }
+  const multi = multiZone();
   for (const p of shownProjects()) {
     const m = projectMeta.get(p.id); if (!m) continue;
-    addLabel(`<span class="dot"></span>${esc(p.name)} <span class="km">${p._km.toFixed(1)} km</span>`, 'proj' + (state.selectedId === p.id ? ' sel' : ''), m.x, m.y, m.top + 6, 500 - p._km, () => focusProject(p, true), { id: p.id });
+    // With several places the km is to the farthest one: every place is within it.
+    const km = multi ? `≤ ${p._km.toFixed(1)} km` : `${p._km.toFixed(1)} km`;
+    addLabel(`<span class="dot"></span>${esc(p.name)} <span class="km">${km}</span>`, 'proj' + (state.selectedId === p.id ? ' sel' : ''), m.x, m.y, m.top + 6, 500 - p._km, () => focusProject(p, true), { id: p.id });
   }
   if (state.opts.landmarks) for (const lm of LANDMARKS) {
     const [x, y] = llToLocal(lm.lng, lm.lat), [ch, col] = LM_STYLE[lm.k] || ['•', '#e4e4e7'];
@@ -2815,20 +2981,58 @@ function updateLabels() {
 // =====================================================================
 // FILTERING + UI
 // =====================================================================
+// Projects in the area between the buyer's places: inside the triangle (or on the line) joining
+// home, office and school, or within the radius of it. With one place it is the plain circle.
+// _d: km to each place; _km: km to the farthest place; _sum: total km to all of them;
+// _mid: inside the triangle / on the line itself.
 function computeInRadius() {
-  if (!state.school) return [];
-  const s = state.school;
+  const A = anchors();
+  if (!A.length) return [];
+  const { plane, hull } = zoneOf(A);
   return PROJECTS.filter(p => p.lat && p.lng)
-    .map(p => Object.assign(p, { _km: haversineKm(s.lat, s.lng, p.lat, p.lng) }))
-    .filter(p => p._km <= state.radiusKm && matchesFilters(p))
-    .sort((a, b) => a._km - b._km);
+    .map(p => {
+      const d = A.map(a => haversineKm(a.lat, a.lng, p.lat, p.lng));
+      const [x, y] = plane.toXY(p.lng, p.lat);
+      const off = A.length === 1 ? d[0] : hullDistance(x, y, hull);
+      return Object.assign(p, {
+        _d: Object.fromEntries(A.map((a, i) => [a.key, d[i]])),
+        _km: Math.max(...d), _sum: d.reduce((s, v) => s + v, 0), _off: off, _mid: A.length > 1 && off < 0.05
+      });
+    })
+    .filter(p => p._off <= state.radiusKm && matchesFilters(p))
+    .sort((a, b) => a._sum - b._sum);
+}
+function zoneNames() {
+  const A = anchors();
+  const names = A.map(a => ANCHOR_META[a.key].label);
+  return names.length > 1 ? names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1] : names[0] || '';
+}
+function distLine(p) {
+  return anchors().map(a => `${ANCHOR_META[a.key].icon} ${p._d[a.key].toFixed(1)}`).join(' · ') + ' km';
+}
+// Map overlay for home / office (school keeps its own label + campus).
+function anchorPoints() {
+  const feats = anchors().map(a => {
+    const ll = a.key === 'school' && schoolMeta ? localToLL(schoolMeta.x, schoolMeta.y) : [a.lng, a.lat];
+    return { type: 'Feature', geometry: { type: 'Point', coordinates: ll }, properties: { c: ANCHOR_META[a.key].color, s: ANCHOR_META[a.key].stroke } };
+  });
+  return { type: 'FeatureCollection', features: feats };
+}
+function zoneCore() {
+  const A = anchors();
+  if (A.length < 2) return { type: 'FeatureCollection', features: [] };
+  const ring = A.map(a => [a.lng, a.lat]);
+  if (A.length > 2) ring.push(ring[0]);
+  return { type: 'Feature', geometry: { type: 'LineString', coordinates: ring }, properties: {} };
 }
 function matchesFilters(p) {
+  const type = TYPES.find(t => t.id === state.type);
+  if (type && !type.test(p)) return false;
   if (state.bhk !== 'all' && !(p.configurations || []).includes(state.bhk)) return false;
   const band = PRICE_BANDS.find(b => b.id === state.price);
   return !band || band.test(p);
 }
-function filtersActive() { return state.price !== 'all' || state.bhk !== 'all'; }
+function filtersActive() { return state.type !== 'all' || state.price !== 'all' || state.bhk !== 'all'; }
 // With a project open, only that project's name and marker show on the map.
 function shownProjects() {
   if (!state.selectedId) return state.inRadius;
@@ -2837,14 +3041,16 @@ function shownProjects() {
 function refresh({ fly = false } = {}) {
   state.inRadius = computeInRadius();
   if (state.selectedId && !state.inRadius.some(p => p.id === state.selectedId)) { state.selectedId = null; closePanel('cardPanel'); }
+  const A = anchors();
   if (map.getSource('radius')) {
-    map.getSource('radius').setData(state.school ? circleFeature(state.school.lng, state.school.lat, state.radiusKm) : { type: 'FeatureCollection', features: [] });
-    map.getSource('school-pt').setData(state.school ? { type: 'Feature', geometry: { type: 'Point', coordinates: [state.school.lng, state.school.lat] }, properties: {} } : { type: 'FeatureCollection', features: [] });
+    map.getSource('radius').setData(A.length ? zoneFeature(A, state.radiusKm) : { type: 'FeatureCollection', features: [] });
+    map.getSource('school-pt').setData(anchorPoints());
+    map.getSource('zone-core').setData(zoneCore());
   }
-  if (state.school) requestTiles(tilesAround(state.school.lng, state.school.lat, Math.min(state.radiusKm, 2.5) + 0.5));
+  for (const a of A) requestTiles(tilesAround(a.lng, a.lat, Math.min(state.radiusKm, 2.5) + 0.5));
   if (renderer) { buildProjects(state.inRadius); buildFence(); }
   rebuildLabels();
-  renderSchoolCard(); renderChips(); renderResult(); renderList();
+  renderSchoolCard(); renderAnchors(); renderChips(); renderResult(); renderList();
   writeUrl();
   if (fly) fitRadius();
 }
@@ -2870,6 +3076,8 @@ function renderChips() {
   document.getElementById('radiusChips').innerHTML = RADII.map(r => `<button class="chip ${r === state.radiusKm ? 'on' : ''}" data-r="${r}" type="button">${r} km</button>`).join('');
   document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { state.radiusKm = +b.dataset.r; refresh({ fly: true }); });
   // Tap a chip to pick it, tap it again to clear (no "Any" chip).
+  document.getElementById('typeChips').innerHTML = TYPES.map(t => `<button class="chip seg ${t.id === state.type ? 'on' : ''}" data-type="${t.id}" type="button">${esc(t.label)}</button>`).join('');
+  document.querySelectorAll('[data-type]').forEach(b => b.onclick = () => { state.type = state.type === b.dataset.type ? 'all' : b.dataset.type; refresh(); });
   document.getElementById('priceChips').innerHTML = PRICE_BANDS.map(b => `<button class="chip seg ${b.id === state.price ? 'on' : ''}" data-price="${b.id}" type="button">${esc(b.label)}</button>`).join('');
   document.querySelectorAll('[data-price]').forEach(b => b.onclick = () => { state.price = state.price === b.dataset.price ? 'all' : b.dataset.price; refresh(); });
   document.getElementById('bhkChips').innerHTML = BHKS.map(b => `<button class="chip seg ${b.id === state.bhk ? 'on' : ''}" data-bhk="${esc(b.id)}" type="button">${esc(b.label)}</button>`).join('');
@@ -2881,26 +3089,34 @@ function setLeftMin(on) {
   try { localStorage.setItem('city.leftMin', on ? '1' : '0'); } catch (e) {}
 }
 function renderResult() {
-  const n = state.inRadius.length;
-  document.getElementById('miniName').textContent = state.school ? state.school.name : 'Select a school';
-  const f = [PRICE_BANDS.find(b => b.id === state.price), BHKS.find(x => x.id === state.bhk)]
+  const n = state.inRadius.length, A = anchors(), multi = A.length > 1;
+  document.getElementById('miniName').textContent = multi ? A.map(a => ANCHOR_META[a.key].icon + ' ' + a.name).join('  ') : (A[0] ? A[0].name : 'Select a school');
+  const f = [TYPES.find(t => t.id === state.type), PRICE_BANDS.find(b => b.id === state.price), BHKS.find(x => x.id === state.bhk)]
     .filter(Boolean).map(x => x.label);
-  document.getElementById('miniSub').innerHTML = state.school
+  document.getElementById('miniSub').innerHTML = A.length
     ? `${state.radiusKm} km · <b>${n} project${n === 1 ? '' : 's'}</b>${f.length ? ' · ' + esc(f.join(', ')) : ''}`
     : '';
-  document.getElementById('resultText').innerHTML = state.school
-    ? `<b>${n}</b> project${n === 1 ? '' : 's'} within <b>${state.radiusKm} km</b>`
-    : 'Select a school';
+  document.getElementById('resultText').innerHTML = !A.length ? 'Select a school'
+    : multi ? `<b>${n}</b> project${n === 1 ? '' : 's'} between <b>${esc(zoneNames())}</b> · ${state.radiusKm} km`
+    : `<b>${n}</b> project${n === 1 ? '' : 's'} within <b>${state.radiusKm} km</b>`;
 }
 function renderList() {
-  document.getElementById('listTitle').textContent = `${state.inRadius.length} projects · ${state.radiusKm} km`;
+  const multi = multiZone();
+  document.getElementById('listTitle').textContent = multi
+    ? `${state.inRadius.length} projects · between ${zoneNames()}`
+    : `${state.inRadius.length} projects · ${state.radiusKm} km`;
   const body = document.getElementById('listBody');
-  if (!state.inRadius.length) { body.innerHTML = `<div class="empty">No projects within ${state.radiusKm} km of this school${filtersActive() ? ' for these filters' : ''}.<br/>${filtersActive() ? 'Try loosening a filter' : 'Try a bigger radius'}.</div>`; return; }
+  if (!state.inRadius.length) {
+    const where = multi ? `between your ${zoneNames().toLowerCase()} (within ${state.radiusKm} km)` : `within ${state.radiusKm} km of this school`;
+    const hint = filtersActive() ? 'Try loosening a filter' : state.radiusKm < 5 ? 'Try 5 km' : 'Try places closer together';
+    body.innerHTML = `<div class="empty">No projects ${where}${filtersActive() ? ' for these filters' : ''}.<br/>${hint}.</div>`;
+    return;
+  }
   body.innerHTML = state.inRadius.map(p => `
     <div class="p-row" data-pid="${p.id}">
       <span class="ring"></span>
-      <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${esc(p.sector || '')} · ${esc(p.target_market || '')}</div><div class="sub" style="color:var(--gold)">${esc(fmtPrice(p))}</div></div>
-      <span class="km">${p._km.toFixed(1)} km</span>
+      <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${esc(p.sector || '')} · ${esc(p.target_market || '')}</div>${multi ? `<div class="sub dists">${distLine(p)}</div>` : ''}<div class="sub" style="color:var(--gold)">${esc(fmtPrice(p))}</div></div>
+      ${multi ? (p._mid ? '<span class="mid" title="Inside the area joining your places">Between</span>' : '') : `<span class="km">${p._km.toFixed(1)} km</span>`}
     </div>`).join('');
   body.querySelectorAll('[data-pid]').forEach(el => el.onclick = () => focusProject(PROJECTS.find(p => p.id === +el.dataset.pid), true));
 }
@@ -2914,11 +3130,14 @@ function renderCard(p) {
     <div class="card-dev">by ${esc(p.developer || '—')}</div>
     <div class="tags">
       <span class="tag gold">${esc(p.target_market || '—')}</span>
+      <span class="tag">${isMixed(p) ? 'Mixed use · Residential + Commercial' : esc(p.project_type || 'Residential')}</span>
       <span class="tag">${esc(p.status || '—')}</span>
       <span class="tag">${esc(p.sector || '—')}</span>
     </div>
     <div class="stats">
-      <div class="stat"><div class="k">From school</div><div class="v">${p._km != null ? p._km.toFixed(2) + ' km' : '—'}</div></div>
+      ${p._d && Object.keys(p._d).length > 1
+        ? anchors().map(a => `<div class="stat"><div class="k">From ${ANCHOR_META[a.key].label.toLowerCase()}</div><div class="v">${p._d[a.key].toFixed(2)} km</div></div>`).join('')
+        : `<div class="stat"><div class="k">From ${anchors()[0] ? ANCHOR_META[anchors()[0].key].label.toLowerCase() : 'school'}</div><div class="v">${p._km != null ? p._km.toFixed(2) + ' km' : '—'}</div></div>`}
       <div class="stat"><div class="k">Configurations</div><div class="v">${esc(cfg)}</div></div>
       <div class="stat"><div class="k">Land</div><div class="v">${p.total_area_acres ? p.total_area_acres + ' acres' : '—'}</div></div>
       <div class="stat"><div class="k">Open area</div><div class="v">${p.open_area_percent ? p.open_area_percent + '%' : '—'}</div></div>
@@ -2936,14 +3155,18 @@ function renderCard(p) {
 function focusProject(p, fly) {
   if (!p) return;
   if (!state.inRadius.some(x => x.id === p.id)) {
-    // project outside current filters → switch to nearest school that includes it
-    if (state.school) {
+    if (multiZone()) {
+      // Keep the buyer's places; widen to 5 km and drop filters so the project can show.
+      state.type = 'all'; state.price = 'all'; state.bhk = 'all'; state.radiusKm = 5;
+    } else if (state.school) {
+      // project outside current filters → switch to nearest school that includes it
       const km = haversineKm(state.school.lat, state.school.lng, p.lat, p.lng);
       if (km > state.radiusKm) state.radiusKm = RADII.find(r => r >= km) || 5;
-      state.price = 'all'; state.bhk = 'all';
+      state.type = 'all'; state.price = 'all'; state.bhk = 'all';
       if (km > 5) { const near = SCHOOLS.slice().sort((a, b) => haversineKm(a.lat, a.lng, p.lat, p.lng) - haversineKm(b.lat, b.lng, p.lat, p.lng))[0]; state.school = near; state.radiusKm = RADII.find(r => r >= haversineKm(near.lat, near.lng, p.lat, p.lng)) || 5; }
     }
     refresh();
+    if (multiZone() && !state.inRadius.some(x => x.id === p.id)) toast(`${p.name} is outside the area between your ${zoneNames().toLowerCase()}`);
   }
   state.selectedId = p.id;
   rebuildLabels(); // only this project stays on the map
@@ -2958,8 +3181,18 @@ function focusProject(p, fly) {
   map.triggerRepaint();
 }
 function fitRadius() {
-  if (!state.school) return;
-  const s = state.school, W = window.innerWidth, H = window.innerHeight;
+  const A = anchors(), W = window.innerWidth, H = window.innerHeight;
+  if (A.length > 1) {
+    // The whole area between home, office and school on screen, clear of the left card.
+    const ring = zoneFeature(A, state.radiusKm).geometry.coordinates[0];
+    const lngs = ring.map(c => c[0]), lats = ring.map(c => c[1]);
+    const cam = map.cameraForBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
+      { padding: { top: 70, bottom: 70, left: W > 760 ? 380 : 30, right: W > 760 ? 90 : 30 }, bearing: -20 });
+    if (cam) map.flyTo({ center: cam.center, zoom: clamp(cam.zoom + 0.35, 11, 16.5), pitch: 55, bearing: -20, speed: 1.1, curve: 1.3, essential: true });
+    return;
+  }
+  if (!A.length) return;
+  const s = A[0];
   const mppAt0 = 40075016.7 * Math.cos(s.lat * Math.PI / 180) / 512;
   const z = Math.log2(mppAt0 * Math.min(W, H) * 0.95 / (state.radiusKm * 2000)) + 0.35;
   map.flyTo({ center: [s.lng, s.lat], zoom: clamp(z, 12.5, 16.5), pitch: 58, bearing: -20, speed: 1.1, curve: 1.3, essential: true, offset: [W > 760 ? 120 : 0, 30] });
@@ -3014,6 +3247,94 @@ document.getElementById('schoolBtn').onclick = () => {
   if (l.classList.contains('open')) { renderSchoolItems(); const i = document.getElementById('schoolFilterInput'); i.value = ''; i.focus(); }
 };
 document.getElementById('schoolFilterInput').oninput = e => renderSchoolItems(e.target.value);
+
+// Home / Office pickers: search (societies, famous places, any address) or pick on the map
+const ANCHOR_HINT = { home: 'Society, sector or address', office: 'Office, business park or address' };
+const anchorSeq = { home: 0, office: 0 };
+function renderAnchors() {
+  document.querySelectorAll('.anchor').forEach(el => {
+    const k = el.dataset.anchor, a = state[k];
+    el.classList.toggle('set', !!a);
+    el.querySelector('.nm').textContent = a ? a.name : `Add ${k}`;
+    el.querySelector('.sub').textContent = !a ? ANCHOR_HINT[k]
+      : state.school ? `${ANCHOR_META[k].label} · ${haversineKm(a.lat, a.lng, state.school.lat, state.school.lng).toFixed(1)} km to school` : ANCHOR_META[k].label;
+  });
+}
+function setAnchor(key, place, fly = true) {
+  state[key] = place ? { name: place.name, lat: +place.lat, lng: +place.lng } : null;
+  state.selectedId = null; closePanel('cardPanel');
+  renderAnchors();
+  refresh({ fly });
+  if (place && multiZone() && !state.inRadius.length) toast(state.radiusKm < 5 ? 'No projects between these places at 2.5 km. Try 5 km.' : 'No projects between these places. They may be too far apart.');
+}
+async function geocodePlaces(q) {
+  const ll = q.match(/^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/);
+  if (ll) return [{ name: `${(+ll[1]).toFixed(5)}, ${(+ll[2]).toFixed(5)}`, sub: 'Coordinates', lat: +ll[1], lng: +ll[2], kind: 'Place' }];
+  try {
+    const c = map.getCenter();
+    const url = `https://api.maptiler.com/geocoding/${encodeURIComponent(q)}.json?key=${MAPTILER_KEY}&bbox=${GURUGRAM_BBOX}&proximity=${c.lng.toFixed(4)},${c.lat.toFixed(4)}&limit=6&language=en&autocomplete=true`;
+    const d = await (await fetch(url)).json();
+    return (d.features || []).map(f => {
+      const parts = (f.place_name || f.text || '').split(',').map(x => x.trim()).filter(Boolean);
+      return { name: f.text || parts[0] || q, sub: parts.slice(1).join(', ').replace(/,?\s*India$/, ''), lng: f.center[0], lat: f.center[1], kind: 'Place' };
+    });
+  } catch (e) { return []; }
+}
+function anchorSearch(el) {
+  const k = el.dataset.anchor, input = el.querySelector('input'), box = el.querySelector('.anchor-res');
+  const raw = input.value.trim(), q = raw.toLowerCase(), seq = ++anchorSeq[k];
+  clearTimeout(el._t);
+  if (!q) { box.innerHTML = ''; box._items = []; return; }
+  const local = PROJECTS.filter(p => p.lat && p.lng && (p.name + ' ' + (p.sector || '')).toLowerCase().includes(q)).slice(0, 4)
+    .map(p => ({ name: p.name, sub: p.sector || 'Society', lat: p.lat, lng: p.lng, kind: 'Society' }))
+    .concat(LANDMARKS.filter(l => l.n.toLowerCase().includes(q)).slice(0, 4).map(l => ({ name: l.n, sub: LM_KIND_NAME[l.k] || 'Place', lat: l.lat, lng: l.lng, kind: 'Famous' })));
+  const draw = (places, searching) => {
+    const items = local.concat(places);
+    box._items = items;
+    box.innerHTML = items.map((it, i) => `<div class="sr-item" data-i="${i}"><div style="min-width:0"><div style="font-weight:600">${esc(it.name)}</div><div class="sub">${esc(it.sub || '')}</div></div><span class="sr-kind">${it.kind}</span></div>`).join('')
+      || `<div class="empty">${searching ? 'Searching places…' : 'No matches'}</div>`;
+    box.querySelectorAll('[data-i]').forEach(r => r.onclick = () => { el.classList.remove('open'); setAnchor(k, items[+r.dataset.i]); });
+  };
+  draw([], raw.length >= 3);
+  if (raw.length < 3) return;
+  el._t = setTimeout(async () => { const places = await geocodePlaces(raw); if (seq === anchorSeq[k]) draw(places, false); }, 280);
+}
+function stopPicking() { state.picking = null; document.body.classList.remove('picking'); }
+function startPicking(k) {
+  state.picking = k; document.body.classList.add('picking');
+  document.querySelectorAll('.anchor').forEach(e => e.classList.remove('open'));
+  toast(`Tap the map where your ${k} is`);
+}
+async function pickAt(ll) {
+  const k = state.picking; stopPicking();
+  const lat = +ll.lat.toFixed(6), lng = +ll.lng.toFixed(6);
+  setAnchor(k, { name: `${lat.toFixed(4)}, ${lng.toFixed(4)}`, lat, lng });
+  try { // a readable name for the pin
+    const d = await (await fetch(`https://api.maptiler.com/geocoding/${lng},${lat}.json?key=${MAPTILER_KEY}&limit=1&language=en`)).json();
+    const f = (d.features || [])[0], a = state[k];
+    if (f && f.text && a && a.lat === lat && a.lng === lng) { a.name = f.text; renderAnchors(); rebuildLabels(); renderResult(); renderList(); writeUrl(); }
+  } catch (e) {}
+}
+document.querySelectorAll('.anchor').forEach(el => {
+  const k = el.dataset.anchor, input = el.querySelector('input');
+  const toggle = () => {
+    const open = !el.classList.contains('open');
+    document.querySelectorAll('.anchor').forEach(e => e.classList.remove('open'));
+    document.getElementById('schoolList').classList.remove('open');
+    if (open) { el.classList.add('open'); input.value = ''; anchorSearch(el); input.focus(); }
+  };
+  const btn = el.querySelector('.anchor-btn');
+  btn.onclick = toggle;
+  btn.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+  el.querySelector('.anchor-x').onclick = e => { e.stopPropagation(); el.classList.remove('open'); setAnchor(k, null); };
+  el.querySelector('.anchor-pick').onclick = () => startPicking(k);
+  input.oninput = () => anchorSearch(el);
+  input.onkeydown = e => {
+    const items = el.querySelector('.anchor-res')._items || [];
+    if (e.key === 'Enter' && items.length) { el.classList.remove('open'); setAnchor(k, items[0]); }
+    else if (e.key === 'Escape') el.classList.remove('open');
+  };
+});
 
 // Search
 const searchInput = document.getElementById('searchInput'), searchResults = document.getElementById('searchResults');
@@ -3096,7 +3417,7 @@ document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setLeftMin(false); searchInput.focus(); searchInput.select(); return; }
   if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
   if (e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey && !e.altKey) setLeftMin(!document.getElementById('leftCol').classList.contains('min'));
-  if (e.key === 'Escape') { ['cardPanel', 'listPanel', 'layersPanel'].forEach(closePanel); }
+  if (e.key === 'Escape') { if (state.picking) stopPicking(); ['cardPanel', 'listPanel', 'layersPanel'].forEach(closePanel); }
   if (e.key === '1') setView('bird'); if (e.key === '2') setView('street'); if (e.key === '3') setView('top');
   if (e.key.toLowerCase() === 'f') fitRadius();
 });
@@ -3106,6 +3427,7 @@ document.getElementById('leftMini').onkeydown = e => { if (e.key === 'Enter' || 
 try { if (localStorage.getItem('city.leftMin') === '1') setLeftMin(true); } catch (e) {}
 document.addEventListener('click', e => {
   if (!e.target.closest('.search')) searchResults.classList.remove('open');
+  if (!e.target.closest('.anchor')) document.querySelectorAll('.anchor.open').forEach(a => a.classList.remove('open'));
   if (!e.target.closest('#timeWrap')) document.getElementById('timePop').classList.remove('open');
   if (!e.target.closest('#viewsWrap')) document.getElementById('viewsPop').classList.remove('open');
   if (!e.target.closest('#schoolList') && !e.target.closest('#schoolBtn')) document.getElementById('schoolList').classList.remove('open');
@@ -3177,19 +3499,35 @@ function writeUrl() {
   if (state.school) u.searchParams.set('school', state.school.id);
   u.searchParams.set('r', state.radiusKm);
   u.searchParams.delete('seg');
-  for (const [k, v] of [['price', state.price], ['bhk', state.bhk]]) { if (v !== 'all') u.searchParams.set(k, v); else u.searchParams.delete(k); }
+  for (const [k, v] of [['type', state.type], ['price', state.price], ['bhk', state.bhk]]) { if (v !== 'all') u.searchParams.set(k, v); else u.searchParams.delete(k); }
+  for (const k of ['home', 'office']) {
+    const a = state[k];
+    if (a) { u.searchParams.set(k, `${a.lat.toFixed(5)},${a.lng.toFixed(5)}`); u.searchParams.set(k + 'Name', a.name); }
+    else { u.searchParams.delete(k); u.searchParams.delete(k + 'Name'); }
+  }
   history.replaceState(null, '', u);
+}
+// ?home=28.45,77.07&homeName=DLF Phase 4 → { name, lat, lng } (Gurugram area only)
+function readAnchor(u, k) {
+  const m = (u.searchParams.get(k) || '').match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
+  if (!m) return null;
+  const lat = +m[1], lng = +m[2];
+  if (lat < 28.2 || lat > 28.7 || lng < 76.7 || lng > 77.4) return null;
+  return { name: (u.searchParams.get(k + 'Name') || ANCHOR_META[k].label).slice(0, 80), lat, lng };
 }
 function readUrl() {
   const u = new URL(location.href);
   const s = SCHOOLS.find(x => x.id === u.searchParams.get('school'));
   const r = +u.searchParams.get('r');
-  const price = u.searchParams.get('price'), bhk = u.searchParams.get('bhk');
+  const price = u.searchParams.get('price'), bhk = u.searchParams.get('bhk'), type = u.searchParams.get('type');
   return {
     school: s || SCHOOLS.find(x => x.name.toLowerCase().includes('heritage')) || SCHOOLS[0],
     radius: RADII.includes(r) ? r : 2.5,
+    type: TYPES.some(x => x.id === type) ? type : 'all',
     price: PRICE_BANDS.some(x => x.id === price) ? price : 'all',
-    bhk: BHKS.some(x => x.id === bhk) ? bhk : 'all'
+    bhk: BHKS.some(x => x.id === bhk) ? bhk : 'all',
+    home: readAnchor(u, 'home'),
+    office: readAnchor(u, 'office')
   };
 }
 
@@ -3219,7 +3557,10 @@ map.on('moveend', () => {
   // stream city fabric around wherever the camera is looking
   if (map.getZoom() >= 14.2) { const c = map.getCenter(); requestTiles(tilesAround(c.lng, c.lat, clamp(2.2 * 2 ** (15 - map.getZoom()), 0.8, 2.5))); }
 });
-map.on('click', () => { if (document.getElementById('cardPanel').classList.contains('open')) closePanel('cardPanel'); });
+map.on('click', e => {
+  if (state.picking) { pickAt(e.lngLat); return; }
+  if (document.getElementById('cardPanel').classList.contains('open')) closePanel('cardPanel');
+});
 
 // =====================================================================
 // STYLE SETUP
@@ -3244,12 +3585,16 @@ map.on('style.load', () => {
   map.addSource('school-pt', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addLayer({ id: 'radius-fill', type: 'fill', source: 'radius', paint: { 'fill-color': '#f5c451', 'fill-opacity': 0.06 } });
   map.addLayer({ id: 'radius-line', type: 'line', source: 'radius', paint: { 'line-color': '#f5c451', 'line-width': 2.2, 'line-opacity': 0.9 } });
-  map.addLayer({ id: 'school-glow', type: 'circle', source: 'school-pt', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 8, 17, 40], 'circle-color': '#f87171', 'circle-opacity': 0.18, 'circle-stroke-color': '#fca5a5', 'circle-stroke-width': 1.5, 'circle-stroke-opacity': 0.7, 'circle-pitch-alignment': 'map' } });
+  map.addSource('zone-core', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({ id: 'zone-core-line', type: 'line', source: 'zone-core', paint: { 'line-color': '#ffffff', 'line-width': 1.6, 'line-opacity': 0.75, 'line-dasharray': [2, 2] } });
+  map.addLayer({ id: 'school-glow', type: 'circle', source: 'school-pt', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 8, 17, 40], 'circle-color': ['coalesce', ['get', 'c'], '#f87171'], 'circle-opacity': 0.18, 'circle-stroke-color': ['coalesce', ['get', 's'], '#fca5a5'], 'circle-stroke-width': 1.5, 'circle-stroke-opacity': 0.7, 'circle-pitch-alignment': 'map' } });
   map.addLayer(customLayer);
   if (firstLoad) {
     firstLoad = false;
     const u = readUrl();
-    state.school = u.school; state.radiusKm = u.radius; state.price = u.price; state.bhk = u.bhk;
+    state.school = u.school; state.radiusKm = u.radius; state.type = u.type; state.price = u.price; state.bhk = u.bhk;
+    state.home = u.home; state.office = u.office;
+    renderAnchors();
     const h = now.getHours() + now.getMinutes() / 60;
     // Cinematic base opens at golden hour (long warm shadows); the time pill's "Now" restores the clock
     applyTime(state.base === 'cinematic' && !new URL(location.href).searchParams.has('now') ? 16.5 : clamp(h, 5, 21));
