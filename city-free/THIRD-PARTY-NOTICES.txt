@@ -1,0 +1,7 @@
+Map data and tiles: © OpenStreetMap contributors, Open Database License (ODbL) 1.0
+  https://www.openstreetmap.org/copyright
+MapLibre GL JS: BSD-3-Clause (vendor/LICENSE.maplibre-gl)
+three.js: MIT (vendor/three/LICENSE)
+earcut, pbf, point-geometry, vector-tile: see vendor/LICENSE.*
+Noto Sans glyphs (fonts/): Noto fonts, SIL Open Font License 1.1
+  https://openfontlicense.org
