@@ -69,9 +69,10 @@ function render(){
 function show(i){tr=i;cur=i?fig.data[i].ids[0]:null;Plotly.restyle('chart',{visible:fig.data.map((_,k)=>k===i)});render();}
 function go(id){cur=id;Plotly.restyle('chart',{level:id},[tr]);render();}
 el('crumb').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.all){show(0);return;}go(a.dataset.id);});
-el('chart').on('plotly_click',e=>{ if(tr!==0)return; const i=fig.data[0].ids.indexOf(e.points[0].id); if(i>=0){show(i+1);return false;}});
+let backing=false;  // the same click that goes back to the overview must not also re-open a market
+el('chart').on('plotly_click',e=>{ if(backing||tr!==0)return; const i=fig.data[0].ids.indexOf(e.points[0].id); if(i>=0){show(i+1);return false;}});
 el('chart').on('plotly_sunburstclick',e=>{ if(!tr)return; const root=fig.data[tr].ids[0];
-  if(e.nextLevel===undefined||e.nextLevel===''||e.nextLevel===null){ if(cur===root){show(0);} return; }
+  if(e.nextLevel===undefined||e.nextLevel===''||e.nextLevel===null){ if(cur===root){backing=true;setTimeout(()=>{backing=false;},80);show(0);} return; }
   cur=e.nextLevel; setTimeout(render,0);});
 show(0);
 </script></body></html>
