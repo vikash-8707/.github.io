@@ -29,20 +29,28 @@ df["bhk"] = df["config"].map(bhk)
 df = df.drop_duplicates(["project_id", "bhk"])  # "3 BHK" and "3 BHK + Servant" count once
 order = sorted(df["bhk"].unique(), key=lambda b: (b == "Other", int(b.split()[0]) if b != "Other" else 0))
 
-PALETTE = ["#8dd3c7", "#ffd966", "#bebada", "#fb8072", "#80b1d3", "#fdb462", "#b3de69", "#fccde5",
-           "#bc80bd", "#ccebc5", "#f4a6a6", "#9ecae1"]
+import json
+
 GROUP = "Other sectors (1-2 projects)"
-GREY = "#cfd4da"
+GREY = "#e5e7eb"
+LOW, HIGH = (219, 234, 254), (30, 64, 175)  # light blue -> deep blue, by project count
+
+
+def shade(n: int, lo: int, hi: int) -> str:
+    t = 0.0 if hi == lo else (n - lo) / (hi - lo)
+    t = t ** 0.7
+    return "#%02x%02x%02x" % tuple(round(a + (b - a) * t) for a, b in zip(LOW, HIGH))
 
 
 def tree(b: str):
     sub = df[df["bhk"] == b]
     counts = sub.groupby("sector").size()
     small = set(counts[counts <= 2].index) if len(counts) > 25 else set()
-    ids, labels, parents, values, colors = [b], [b], [""], [len(sub)], ["#ffffff"]
     big = counts[~counts.index.isin(small)].sort_values(ascending=False)
-    for i, (sector, n) in enumerate(big.items()):
-        sid, color = f"{b}/{sector}", PALETTE[i % len(PALETTE)]
+    lo, hi = (int(big.min()), int(big.max())) if len(big) else (0, 1)
+    ids, labels, parents, values, colors = [b], [b], [""], [len(sub)], ["#ffffff"]
+    for sector, n in big.items():
+        sid, color = f"{b}/{sector}", shade(int(n), lo, hi)
         ids.append(sid); labels.append(f"{sector} ({n})"); parents.append(b); values.append(int(n)); colors.append(color)
         for _, r in sub[sub.sector == sector].iterrows():
             ids.append(f"{sid}/{r.project_id}"); labels.append(r.project); parents.append(sid); values.append(1); colors.append(color)
@@ -55,33 +63,75 @@ def tree(b: str):
     return ids, labels, parents, values, colors
 
 
-fig = go.Figure()
 totals = {b: int((df.bhk == b).sum()) for b in order}
-fig.add_trace(go.Treemap(
+LINE = dict(width=3, color="#ffffff")
+HOVER = dict(bgcolor="#0f172a", font=dict(color="#ffffff", family="Inter, system-ui, sans-serif", size=13), bordercolor="#0f172a")
+FONT = dict(family="Inter, system-ui, sans-serif", size=14)
+
+traces = [go.Treemap(
     ids=order, labels=[f"{b} ({totals[b]})" for b in order], parents=[""] * len(order),
     values=[totals[b] for b in order], branchvalues="total", sort=False,
-    marker=dict(colors=PALETTE[: len(order)], line=dict(width=2, color="white")),
-    textfont=dict(size=20), hovertemplate="<b>%{label}</b><extra></extra>", visible=True,
-))
+    marker=dict(colors=[shade(totals[b], min(totals.values()), max(totals.values())) for b in order], line=LINE),
+    textfont=dict(size=22, family=FONT["family"]), hoverlabel=HOVER,
+    hovertemplate="<b>%{label}</b><extra></extra>", visible=True, pathbar=dict(visible=False),
+)]
 for b in order:
     ids, labels, parents, values, colors = tree(b)
-    fig.add_trace(go.Treemap(
+    traces.append(go.Treemap(
         ids=ids, labels=labels, parents=parents, values=values, branchvalues="total",
-        maxdepth=2, sort=True, marker=dict(colors=colors, line=dict(width=2, color="white")),
-        textfont=dict(size=15, color="#1f2933"), textposition="middle center",
-        hovertemplate="<b>%{label}</b><br>Projects: %{value}<extra></extra>", visible=False,
-        pathbar=dict(visible=True, thickness=28),
+        maxdepth=2, sort=True, marker=dict(colors=colors, line=LINE), textfont=FONT, hoverlabel=HOVER,
+        hovertemplate="<b>%{label}</b><extra></extra>", visible=False,
+        pathbar=dict(visible=True, thickness=30, textfont=dict(size=13, family=FONT["family"])),
     ))
 
-buttons = [dict(label=f"All BHK", method="update", args=[{"visible": [True] + [False] * len(order)}])]
-for k, b in enumerate(order):
-    vis = [False] * (len(order) + 1); vis[k + 1] = True
-    buttons.append(dict(label=f"{b} ({totals[b]})", method="update", args=[{"visible": vis}]))
-
-fig.update_layout(
-    title="Propium projects by BHK: choose a BHK, then click a sector box to see its projects",
-    updatemenus=[dict(type="dropdown", buttons=buttons, x=1.0, y=1.0, xanchor="right", yanchor="bottom")],
-    margin=dict(t=110, l=8, r=8, b=8), height=860,
+layout = dict(margin=dict(t=4, l=0, r=0, b=0), paper_bgcolor="rgba(0,0,0,0)", font=FONT, height=640)
+fig = go.Figure(data=traces, layout=layout)
+n_projects, n_sectors = df["project_id"].nunique(), df["sector"].nunique()
+pills = "".join(
+    f'<button class="pill" data-i="{k + 1}">{b}<span>{totals[b]}</span></button>' for k, b in enumerate(order)
 )
-fig.write_html("treemap/propium_treemap.html", include_plotlyjs="cdn", full_html=True)
-print(totals)
+
+HTML = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propium Projects by BHK and Sector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#0f172a;font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 24px 40px}
+h1{font-size:26px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}.sub{color:#64748b;font-size:14px;margin:0 0 22px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 20px;min-width:150px}
+.stat b{display:block;font-size:24px;font-weight:700;color:#1e40af}.stat span{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.05em}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 18px 12px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pill{border:1px solid #cbd5e1;background:#fff;color:#334155;font:500 13px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+.pill span{margin-left:8px;font-size:11px;color:#64748b;background:#f1f5f9;border-radius:999px;padding:2px 7px}
+.pill:hover{border-color:#1e40af;color:#1e40af}.pill.on{background:#1e40af;border-color:#1e40af;color:#fff}.pill.on span{background:rgba(255,255,255,.2);color:#fff}
+.hint{color:#64748b;font-size:13px;margin:0 0 8px}.foot{color:#94a3b8;font-size:12px;margin-top:14px}
+</style></head><body><div class="wrap">
+<h1>Propium Projects by BHK and Sector</h1>
+<p class="sub">Pick a BHK, then click a sector to see its projects.</p>
+<div class="stats"><div class="stat"><b>__PROJECTS__</b><span>Projects</span></div>
+<div class="stat"><b>__SECTORS__</b><span>Sectors</span></div><div class="stat"><b>__BHKS__</b><span>BHK types</span></div></div>
+<div class="card"><div class="bar"><button class="pill on" data-i="0">All BHK</button>__PILLS__</div>
+<p class="hint" id="hint">Click a BHK box or a tab above.</p><div id="chart"></div></div>
+<p class="foot">A project with several variants of one BHK (for example 3 BHK and 3 BHK + Servant) is counted once. A project in more than one BHK appears under each.</p>
+</div>
+<script>
+const fig=__FIG__;
+Plotly.newPlot('chart',fig.data,fig.layout,{displayModeBar:false,responsive:true});
+const n=fig.data.length, pills=[...document.querySelectorAll('.pill')];
+function show(i){Plotly.restyle('chart',{visible:fig.data.map((_,k)=>k===i)});
+ pills.forEach(p=>p.classList.toggle('on',+p.dataset.i===i));
+ document.getElementById('hint').textContent=i===0?'Click a BHK box or a tab above.':'Click a sector box to see its projects. Use the path above the chart to go back.';}
+pills.forEach(p=>p.onclick=()=>show(+p.dataset.i));
+document.getElementById('chart').on('plotly_click',e=>{const pt=e.points[0];
+ if(fig.data[0].visible!==false&&document.querySelector('.pill.on').dataset.i==='0'){const i=fig.data[0].ids.indexOf(pt.id);if(i>=0){show(i+1);return false;}}});
+</script></body></html>"""
+
+html = (HTML.replace("__FIG__", fig.to_json()).replace("__PILLS__", pills)
+        .replace("__PROJECTS__", str(n_projects)).replace("__SECTORS__", str(n_sectors)).replace("__BHKS__", str(len(order))))
+open("treemap/propium_treemap.html", "w").write(html)
+print(totals, n_projects, n_sectors)
