@@ -83,6 +83,14 @@ def score_color(score):
     return "#%02x%02x%02x" % tuple(round(a + (b - a) * t) for a, b in zip((220, 252, 231), (22, 163, 74)))
 
 
+def text_color(hex_color):
+    """Dark text on light fills, white text on dark fills (WCAG-style relative luminance)."""
+    chan = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in chan]
+    lum = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+    return "#0f172a" if lum > 0.18 else "#ffffff"
+
+
 def wrap(text, width=16, lines=3):
     words, out_lines, line = text.split(), [], ""
     for w in words:
@@ -106,11 +114,11 @@ def hover_for(pid):
 
 def tree(market, base):
     sub = df[df.market == market]
-    n = {"ids": [market], "labels": [market], "parents": [""], "values": [len(sub)], "colors": [base], "hover": [market]}
+    n = {"ids": [market], "labels": [market], "parents": [""], "values": [len(sub)], "colors": [base], "tcolors": [text_color(base)], "hover": [market]}
 
     def add(i, label, parent, value, color, hover=None):
         n["ids"].append(i); n["labels"].append(label); n["parents"].append(parent)
-        n["values"].append(value); n["colors"].append(color); n["hover"].append(hover or label.replace("<br>", " "))
+        n["values"].append(value); n["colors"].append(color); n["tcolors"].append(text_color(color)); n["hover"].append(hover or label.replace("<br>", " "))
 
     shade = {"bhk": 0.9, "band": 0.7, "sector": 0.55, "builder": 0.4}
     for b in bhk_order:
@@ -141,12 +149,12 @@ totals = {m: int((df.market == m).sum()) for m in markets}
 traces = [go.Sunburst(
     ids=markets, labels=[f"<b>{m}</b><br>{totals[m]} projects" for m in markets], parents=[""] * len(markets), values=[1] * len(markets),
     branchvalues="total", sort=False, marker=dict(colors=BASE[: len(markets)], line=LINE),
-    textfont=dict(size=15, color="#fff", family=FONT["family"]), insidetextorientation="horizontal", hoverinfo="skip", visible=True)]
+    textfont=dict(size=16, color=[text_color(c) for c in BASE[: len(markets)]], family=FONT["family"]), insidetextorientation="horizontal", hoverinfo="skip", visible=True)]
 for k, m in enumerate(markets):
     n = tree(m, BASE[k % len(BASE)])
     traces.append(go.Sunburst(
         ids=n["ids"], labels=n["labels"], parents=n["parents"], values=n["values"], branchvalues="total", maxdepth=2, sort=False,
-        marker=dict(colors=n["colors"], line=LINE), textfont=dict(size=12, family=FONT["family"], color=["#1f2933"] * len(n["ids"])),
+        marker=dict(colors=n["colors"], line=LINE), textfont=dict(size=13, family=FONT["family"], color=n["tcolors"]), meta=n["tcolors"],
         insidetextorientation="radial", hoverlabel=HOVER, hovertext=n["hover"], hoverinfo="text", visible=False))
 fig = go.Figure(data=traces, layout=dict(margin=dict(t=4, l=0, r=0, b=0), paper_bgcolor="rgba(0,0,0,0)", font=FONT, height=780,
                                          uniformtext=dict(minsize=10, mode="hide")))
@@ -171,9 +179,9 @@ h1{font-size:26px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}.sub{colo
 .hint{color:#64748b;font-size:13px;margin:0 0 4px}
 #stage{position:relative}
 #center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:290px;text-align:center;pointer-events:none;display:none}
-#center .step{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e40af;margin-bottom:8px}
-#center .row{font-size:12px;line-height:1.35;color:#334155;margin:2px 0}#center .row small{color:#94a3b8;margin-right:5px;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
-#center .row.last{font-weight:700;color:#0f172a}#center .next{margin-top:9px;font-size:11px;color:#64748b}
+#center{--fg:#0f172a;--muted:#475569;--accent:#1e40af}#center .step{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+#center .row{font-size:13px;line-height:1.4;color:var(--fg);margin:2px 0}#center .row small{color:var(--muted);margin-right:5px;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+#center .row.last{font-weight:700}#center .next{margin-top:9px;font-size:11px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#64748b;padding:8px 10px;border-bottom:1px solid #e2e8f0}
 td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}td.name{font-weight:600}
 .sc{display:flex;align-items:center;gap:8px}.bar{flex:1;height:7px;background:#eef2f7;border-radius:99px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:#16a34a;border-radius:99px}
@@ -207,9 +215,11 @@ function render(){
   crumb.innerHTML='<a data-all="1">All</a>'+c.map((p,k)=>'<i>&rsaquo;</i>'+(k===c.length-1?'<span class="cur">'+p.label+'</span>':'<a data-id="'+p.id.replace(/"/g,'&quot;')+'">'+p.label+'</a>')).join('');
   hint.textContent=depth<6?'Next: click a '+LEVELS[depth].toLowerCase()+'. Click the centre to go back one step.':'Click the centre to go back one step.';
   center.innerHTML='<div class="step">Step '+depth+' of 6</div>'+c.map((p,k)=>'<div class="row'+(k===c.length-1?' last':'')+'"><small>'+LEVELS[k]+'</small>'+p.label+'</div>').join('')+(depth<6?'<div class="next">Next: '+LEVELS[depth]+'</div>':'');
+  const idx=t.ids.indexOf(cur), fill=t.marker.colors[idx], dark=t.meta[idx]==='#ffffff';
+  center.style.setProperty('--fg',dark?'#ffffff':'#0f172a'); center.style.setProperty('--muted',dark?'rgba(255,255,255,.8)':'rgba(15,23,42,.72)'); center.style.setProperty('--accent',dark?'#ffffff':'#0f172a');
   center.style.display='block';
   // hide Plotly's own centre text so only the steps show
-  Plotly.restyle('chart',{'textfont.color':[t.ids.map(i=>i===cur?'rgba(0,0,0,0)':'#1f2933')]},[tr]);
+  Plotly.restyle('chart',{'textfont.color':[t.ids.map((i,k)=>i===cur?'rgba(0,0,0,0)':t.meta[k])]},[tr]);
   // project scores table: the projects under this builder (or this one project)
   const pids=[]; const isLeaf=id=>/\\/\\d+$/.test(id)&&depth===6;
   if(depth>=5){t.ids.forEach((i,k)=>{if(t.parents[k]===cur&&/\\/\\d+$/.test(i))pids.push(i.split('/').pop());});if(depth===6)pids.push(cur.split('/').pop());}
