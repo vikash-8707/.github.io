@@ -1,4 +1,6 @@
-"""Micro market -> BHK -> price band -> sector -> builder -> project (score). Local Propium DB (aiproperty)."""
+"""Deep sunburst: micro market -> BHK -> price band -> sector -> builder -> project (4 score types).
+Reads the local Propium DB (aiproperty). Usage: python3 build_sunburst_deep.py treemap/sunburst_deep.html"""
+import json
 import re
 import subprocess
 import sys
@@ -10,7 +12,15 @@ SQL = """
 select distinct p.project_id, p.project_name, coalesce(p.total_score, -1) as score,
        c.corridor_name, s.sector_name, puc.configuration_name,
        pp.current_price_min_sqft as price_sqft,
-       coalesce(d.developer_name, 'Builder not available') as builder
+       coalesce(d.developer_name, 'Builder not available') as builder,
+       (select max(a.aspect_score) from project_aspect_scores a join scoring_aspects sa on sa.id = a.aspect_id
+         where a.project_id = p.project_id and sa.name = 'Location') as s_loc,
+       (select max(a.aspect_score) from project_aspect_scores a join scoring_aspects sa on sa.id = a.aspect_id
+         where a.project_id = p.project_id and sa.name = 'Product Quality') as s_prod,
+       (select max(a.aspect_score) from project_aspect_scores a join scoring_aspects sa on sa.id = a.aspect_id
+         where a.project_id = p.project_id and sa.name = 'Investment Potential') as s_inv,
+       (select max(a.aspect_score) from developer_aspect_scores a join scoring_aspects sa on sa.id = a.aspect_id
+         where a.developer_id = d.developer_id and sa.name = 'Builder Credibility') as s_bld
 from projects p
 join project_locations pl on pl.project_id = p.project_id
 join sectors s on s.sector_id = pl.sector_id
@@ -24,9 +34,11 @@ where p.visible
 out = subprocess.run(["psql", "-d", "aiproperty", "-A", "-F", "\t", "-t", "-c", SQL],
                      capture_output=True, text=True, check=True).stdout
 df = pd.DataFrame([l.split("\t") for l in out.strip().splitlines()],
-                  columns=["pid", "project", "score", "market", "sector", "config", "price", "builder"])
-df["score"] = df["score"].astype(float)
-df["price"] = pd.to_numeric(df["price"].replace("", None), errors="coerce")
+                  columns=["pid", "project", "score", "market", "sector", "config", "price", "builder",
+                           "s_loc", "s_prod", "s_inv", "s_bld"])
+for c in ("score", "price", "s_loc", "s_prod", "s_inv", "s_bld"):
+    df[c] = pd.to_numeric(df[c].replace("", None), errors="coerce")
+df["score"] = df["score"].fillna(-1)
 
 
 def bhk(name):
@@ -37,22 +49,26 @@ def bhk(name):
 BANDS = [(0, 10000, "Below ₹10k/sqft"), (10000, 15000, "₹10k-15k/sqft"), (15000, 20000, "₹15k-20k/sqft"),
          (20000, 30000, "₹20k-30k/sqft"), (30000, 1e12, "Above ₹30k/sqft")]
 NA = "Price not available"
-
-
-def band(v):
-    if pd.isna(v):
-        return NA
-    return next(label for lo, hi, label in BANDS if lo <= v < hi)
-
-
 df["bhk"] = df["config"].map(bhk)
-df["band"] = df["price"].map(band)
+df["band"] = df["price"].map(lambda v: NA if pd.isna(v) else next(b[2] for b in BANDS if b[0] <= v < b[1]))
 df = df.drop_duplicates(["pid", "bhk"])
 band_order = [b[2] for b in BANDS] + [NA]
 bhk_order = sorted(df["bhk"].unique(), key=lambda b: (b == "Other", int(b.split()[0]) if b != "Other" else 0))
 markets = df.groupby("market").size().sort_values(ascending=False).index.tolist()
 BASE = ["#2563eb", "#0d9488", "#7c3aed", "#db2777", "#ea580c", "#65a30d", "#0891b2", "#b45309", "#64748b"]
-LEVELS = ["market", "bhk", "band", "sector", "builder", "project"]
+
+
+def num(v):
+    return None if pd.isna(v) else int(round(v))
+
+
+# Builder Credibility is a builder-level score; if missing, it is what is left of the 100-point total.
+PROJ = {}
+for _, r in df.drop_duplicates("pid").iterrows():
+    parts = {"loc": num(r.s_loc), "prod": num(r.s_prod), "inv": num(r.s_inv), "bld": num(r.s_bld)}
+    if parts["bld"] is None and r.score >= 0 and None not in (parts["loc"], parts["prod"], parts["inv"]):
+        parts["bld"] = max(0, min(25, int(r.score) - parts["loc"] - parts["prod"] - parts["inv"]))
+    PROJ[str(r.pid)] = {"name": r.project, "total": None if r.score < 0 else int(r.score), **parts}
 
 
 def mix(hex_color, k):
@@ -64,15 +80,37 @@ def score_color(score):
     if score < 0:
         return "#e5e7eb"
     t = min(score / 90, 1) ** 1.2
-    return "#%02x%02x%02x" % tuple(round(a + (b - a) * t) for a, b in zip((254, 226, 226), (22, 163, 74)))
+    return "#%02x%02x%02x" % tuple(round(a + (b - a) * t) for a, b in zip((220, 252, 231), (22, 163, 74)))
+
+
+def wrap(text, width=16, lines=3):
+    words, out_lines, line = text.split(), [], ""
+    for w in words:
+        if line and len(line) + 1 + len(w) > width:
+            out_lines.append(line); line = w
+        else:
+            line = f"{line} {w}".strip()
+    out_lines.append(line)
+    if len(out_lines) > lines:
+        out_lines = out_lines[:lines]; out_lines[-1] = out_lines[-1].rstrip(".") + "…"
+    return "<br>".join(out_lines)
+
+
+def hover_for(pid):
+    p = PROJ[pid]
+    f = lambda v: "-" if v is None else f"{v}/25"
+    total = "no score" if p["total"] is None else f"{p['total']}/100"
+    return (f"<b>{p['name']}</b><br>Total score: {total}<br>Location: {f(p['loc'])}<br>Builder Credibility: {f(p['bld'])}"
+            f"<br>Product Quality: {f(p['prod'])}<br>Investment Potential: {f(p['inv'])}")
 
 
 def tree(market, base):
     sub = df[df.market == market]
-    ids, labels, parents, values, colors, custom = [market], [market], [""], [len(sub)], [base], [""]
+    n = {"ids": [market], "labels": [market], "parents": [""], "values": [len(sub)], "colors": [base], "hover": [market]}
 
-    def add(pid_, label, parent, value, color, extra=""):
-        ids.append(pid_); labels.append(label); parents.append(parent); values.append(value); colors.append(color); custom.append(extra)
+    def add(i, label, parent, value, color, hover=None):
+        n["ids"].append(i); n["labels"].append(label); n["parents"].append(parent)
+        n["values"].append(value); n["colors"].append(color); n["hover"].append(hover or label.replace("<br>", " "))
 
     shade = {"bhk": 0.9, "band": 0.7, "sector": 0.55, "builder": 0.4}
     for b in bhk_order:
@@ -84,41 +122,113 @@ def tree(market, base):
             s2 = s1[s1.band == bd]
             if s2.empty:
                 continue
-            i2 = f"{i1}/{bd}"; add(i2, f"{bd} ({len(s2)})", i1, len(s2), mix(base, shade["band"]) if bd != NA else "#e5e7eb")
+            i2 = f"{i1}/{bd}"
+            add(i2, wrap(f"{bd} ({len(s2)})", 18), i1, len(s2), mix(base, shade["band"]) if bd != NA else "#e5e7eb", f"{bd} ({len(s2)})")
             for sec, s3 in s2.groupby("sector"):
                 i3 = f"{i2}/{sec}"; add(i3, f"{sec} ({len(s3)})", i2, len(s3), mix(base, shade["sector"]))
                 for bl, s4 in s3.groupby("builder"):
-                    i4 = f"{i3}/{bl}"; add(i4, f"{bl} ({len(s4)})", i3, len(s4), mix(base, shade["builder"]))
+                    i4 = f"{i3}/{bl}"; add(i4, wrap(f"{bl} ({len(s4)})", 18), i3, len(s4), mix(base, shade["builder"]), f"{bl} ({len(s4)})")
                     for _, r in s4.iterrows():
-                        sc = "no score" if r.score < 0 else f"score {int(r.score)}"
-                        add(f"{i4}/{r.pid}", f"{r.project}<br>{sc}", i4, 1, score_color(r.score), sc)
-    return ids, labels, parents, values, colors
+                        sc = "no score" if r.score < 0 else f"Score {int(r.score)}"
+                        add(f"{i4}/{r.pid}", f"<b>{wrap(r.project, 16, 3)}</b><br>{sc}", i4, 1, score_color(r.score), hover_for(str(r.pid)))
+    return n
 
 
-FONT = dict(family="Inter, system-ui, sans-serif", size=13)
-HOVER = dict(bgcolor="#0f172a", font=dict(color="#fff", family=FONT["family"], size=13), bordercolor="#0f172a")
+FONT = dict(family="Inter, system-ui, sans-serif", size=12)
+HOVER = dict(bgcolor="#0f172a", font=dict(color="#fff", family=FONT["family"], size=13), bordercolor="#0f172a", align="left")
 LINE = dict(width=2, color="#fff")
 totals = {m: int((df.market == m).sum()) for m in markets}
 traces = [go.Sunburst(
-    ids=markets, labels=[f"<b>{m}</b><br>{totals[m]}" for m in markets], parents=[""] * len(markets), values=[1] * len(markets),
+    ids=markets, labels=[f"<b>{m}</b><br>{totals[m]} projects" for m in markets], parents=[""] * len(markets), values=[1] * len(markets),
     branchvalues="total", sort=False, marker=dict(colors=BASE[: len(markets)], line=LINE),
     textfont=dict(size=15, color="#fff", family=FONT["family"]), insidetextorientation="horizontal", hoverinfo="skip", visible=True)]
 for k, m in enumerate(markets):
-    ids, labels, parents, values, colors = tree(m, BASE[k % len(BASE)])
-    traces.append(go.Sunburst(ids=ids, labels=labels, parents=parents, values=values, branchvalues="total", maxdepth=2,
-                              sort=False, marker=dict(colors=colors, line=LINE), textfont=FONT, insidetextorientation="radial",
-                              hoverlabel=HOVER, hovertemplate="<b>%{label}</b><extra></extra>", visible=False))
-fig = go.Figure(data=traces, layout=dict(margin=dict(t=4, l=0, r=0, b=0), paper_bgcolor="rgba(0,0,0,0)", font=FONT, height=760))
+    n = tree(m, BASE[k % len(BASE)])
+    traces.append(go.Sunburst(
+        ids=n["ids"], labels=n["labels"], parents=n["parents"], values=n["values"], branchvalues="total", maxdepth=2, sort=False,
+        marker=dict(colors=n["colors"], line=LINE), textfont=dict(size=12, family=FONT["family"], color=["#1f2933"] * len(n["ids"])),
+        insidetextorientation="radial", hoverlabel=HOVER, hovertext=n["hover"], hoverinfo="text", visible=False))
+fig = go.Figure(data=traces, layout=dict(margin=dict(t=4, l=0, r=0, b=0), paper_bgcolor="rgba(0,0,0,0)", font=FONT, height=780,
+                                         uniformtext=dict(minsize=10, mode="hide")))
 
-src = open("build_sunburst_propium.py").read()
-tpl = src[src.index('HTML = """'):src.index('html = (HTML')]
-exec(tpl)  # reuse page template
-HTML = (HTML.replace("Propium Projects: BHK, Sector, Project", "Propium Projects: Micro Market, BHK, Price, Sector, Builder, Project")
-        .replace("Start with a BHK, open its sectors, then open a sector to see its projects.",
-                 "Micro market, then BHK, price, sector, builder, and the project with its score.")
-        .replace("Click a BHK", "Click a micro market").replace("Click a sector to see its projects", "Keep clicking to go deeper: BHK, price, sector, builder, project"))
-html = (HTML.replace("__FIG__", fig.to_json()).replace("__PROJECTS__", str(df.pid.nunique()))
-        .replace("__SECTORS__", str(df.sector.nunique())).replace("__BHKS__", str(len(markets))))
-html = html.replace("<span>BHK types</span>", "<span>Micro markets</span>")
+HTML = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propium Projects: Micro Market, BHK, Price, Sector, Builder, Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#0f172a;font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 24px 40px}
+h1{font-size:26px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}.sub{color:#64748b;font-size:14px;margin:0 0 22px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 20px;min-width:150px}
+.stat b{display:block;font-size:24px;font-weight:700;color:#1e40af}.stat span{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.05em}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 18px 12px;box-shadow:0 1px 3px rgba(15,23,42,.05);margin-bottom:18px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;margin:0 0 6px;color:#94a3b8;min-height:28px}
+.crumb a{color:#1e40af;cursor:pointer;padding:3px 8px;border-radius:6px;background:#eff6ff}.crumb a:hover{background:#dbeafe}
+.crumb .cur{font-weight:600;color:#0f172a;padding:3px 8px}.crumb i{font-style:normal}
+.hint{color:#64748b;font-size:13px;margin:0 0 4px}
+#stage{position:relative}
+#center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:290px;text-align:center;pointer-events:none;display:none}
+#center .step{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e40af;margin-bottom:8px}
+#center .row{font-size:12px;line-height:1.35;color:#334155;margin:2px 0}#center .row small{color:#94a3b8;margin-right:5px;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+#center .row.last{font-weight:700;color:#0f172a}#center .next{margin-top:9px;font-size:11px;color:#64748b}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#64748b;padding:8px 10px;border-bottom:1px solid #e2e8f0}
+td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}td.name{font-weight:600}
+.sc{display:flex;align-items:center;gap:8px}.bar{flex:1;height:7px;background:#eef2f7;border-radius:99px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:#16a34a;border-radius:99px}
+.tot{font-weight:700;color:#15803d}.muted{color:#94a3b8}
+.foot{color:#94a3b8;font-size:12px;margin-top:6px}
+</style></head><body><div class="wrap">
+<h1>Propium Projects: Micro Market, BHK, Price, Sector, Builder, Project</h1>
+<p class="sub">Click through the levels. At the last level you see each project with its four scores.</p>
+<div class="stats"><div class="stat"><b>__PROJECTS__</b><span>Projects</span></div><div class="stat"><b>__SECTORS__</b><span>Sectors</span></div>
+<div class="stat"><b>__MARKETS__</b><span>Micro markets</span></div></div>
+<div class="card"><div class="crumb" id="crumb"></div><p class="hint" id="hint"></p>
+<div id="stage"><div id="chart"></div><div id="center"></div></div></div>
+<div class="card" id="scores" style="display:none"><div id="scores-title" style="font-weight:600;margin-bottom:8px"></div>
+<table><thead><tr><th>Project</th><th>Total /100</th><th>Location /25</th><th>Builder Credibility /25</th><th>Product Quality /25</th><th>Investment Potential /25</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="foot">Price is the project's ₹ per sqft, so all BHKs of a project share one price band. Builder Credibility is the primary builder's score. A project with several variants of one BHK is counted once.</p>
+</div>
+<script>
+const fig=__FIG__, PROJ=__PROJ__;
+const LEVELS=['Micro market','BHK','Price','Sector','Builder','Project'];
+let tr=0, cur=null;
+const clean=s=>s.replace(/<br>/g,' ').replace(/<\\/?b>/g,'').replace(/\\s*\\(\\d+\\)$/,'');
+function chain(id){const t=fig.data[tr],out=[];let c=id;while(c){const i=t.ids.indexOf(c);out.unshift({id:c,label:clean(t.labels[i])});c=t.parents[i];}return out;}
+Plotly.newPlot('chart',fig.data,fig.layout,{displayModeBar:false,responsive:true});
+const el=id=>document.getElementById(id);
+function bar(v){return v==null?'<span class="muted">-</span>':'<div class="sc"><span>'+v+'</span><div class="bar"><i style="width:'+Math.round(v/25*100)+'%"></i></div></div>';}
+function render(){
+  const center=el('center'), crumb=el('crumb'), hint=el('hint'), scores=el('scores');
+  if(!tr||!cur){crumb.innerHTML='<span class="cur">All micro markets</span>';hint.textContent='Click a micro market to begin.';center.style.display='none';scores.style.display='none';
+    Plotly.restyle('chart',{'textfont.color':[null]},[0]);return;}
+  const c=chain(cur), t=fig.data[tr], depth=c.length;
+  crumb.innerHTML='<a data-all="1">All</a>'+c.map((p,k)=>'<i>&rsaquo;</i>'+(k===c.length-1?'<span class="cur">'+p.label+'</span>':'<a data-id="'+p.id.replace(/"/g,'&quot;')+'">'+p.label+'</a>')).join('');
+  hint.textContent=depth<6?'Next: click a '+LEVELS[depth].toLowerCase()+'. Click the centre to go back one step.':'Click the centre to go back one step.';
+  center.innerHTML='<div class="step">Step '+depth+' of 6</div>'+c.map((p,k)=>'<div class="row'+(k===c.length-1?' last':'')+'"><small>'+LEVELS[k]+'</small>'+p.label+'</div>').join('')+(depth<6?'<div class="next">Next: '+LEVELS[depth]+'</div>':'');
+  center.style.display='block';
+  // hide Plotly's own centre text so only the steps show
+  Plotly.restyle('chart',{'textfont.color':[t.ids.map(i=>i===cur?'rgba(0,0,0,0)':'#1f2933')]},[tr]);
+  // project scores table: the projects under this builder (or this one project)
+  const pids=[]; const isLeaf=id=>/\\/\\d+$/.test(id)&&depth===6;
+  if(depth>=5){t.ids.forEach((i,k)=>{if(t.parents[k]===cur&&/\\/\\d+$/.test(i))pids.push(i.split('/').pop());});if(depth===6)pids.push(cur.split('/').pop());}
+  if(pids.length){el('scores-title').textContent=depth===6?'Project scores':'Projects of '+c[c.length-1].label;
+    el('rows').innerHTML=pids.map(p=>{const j=PROJ[p];return '<tr><td class="name">'+j.name+'</td><td class="tot">'+(j.total==null?'<span class="muted">no score</span>':j.total)+'</td><td>'+bar(j.loc)+'</td><td>'+bar(j.bld)+'</td><td>'+bar(j.prod)+'</td><td>'+bar(j.inv)+'</td></tr>';}).join('');
+    scores.style.display='block';}else scores.style.display='none';
+}
+function show(i){tr=i;cur=i?fig.data[i].ids[0]:null;Plotly.restyle('chart',{visible:fig.data.map((_,k)=>k===i)});render();}
+function go(id){cur=id;Plotly.restyle('chart',{level:id},[tr]);render();}
+el('crumb').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.all){show(0);return;}go(a.dataset.id);});
+el('chart').on('plotly_click',e=>{ if(tr!==0)return; const i=fig.data[0].ids.indexOf(e.points[0].id); if(i>=0){show(i+1);return false;}});
+el('chart').on('plotly_sunburstclick',e=>{ if(!tr)return; const root=fig.data[tr].ids[0];
+  if(e.nextLevel===undefined||e.nextLevel===''||e.nextLevel===null){ if(cur===root){show(0);} return; }
+  cur=e.nextLevel; setTimeout(render,0);});
+show(0);
+</script></body></html>"""
+
+html = (HTML.replace("__FIG__", fig.to_json()).replace("__PROJ__", json.dumps(PROJ))
+        .replace("__PROJECTS__", str(df.pid.nunique())).replace("__SECTORS__", str(df.sector.nunique()))
+        .replace("__MARKETS__", str(len(markets))))
 open(sys.argv[1], "w").write(html)
-print(totals, df.pid.nunique(), (df.band == NA).mean().round(2), (df.score < 0).mean().round(2))
+print(totals, df.pid.nunique(), "no builder score:", sum(1 for p in PROJ.values() if p["bld"] is None))
