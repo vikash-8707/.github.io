@@ -121,24 +121,30 @@ def tree(market, base):
         n["values"].append(value); n["colors"].append(color); n["tcolors"].append(text_color(color)); n["hover"].append(hover or label.replace("<br>", " "))
 
     shade = {"bhk": 0.9, "band": 0.7, "sector": 0.55, "builder": 0.4}
-    for b in bhk_order:
+    for b in reversed(bhk_order):
         s1 = sub[sub.bhk == b]
         if s1.empty:
             continue
         i1 = f"{market}/{b}"; add(i1, f"{b} ({len(s1)})", market, len(s1), mix(base, shade["bhk"]))
-        for bd in band_order:
+        for bd in reversed(band_order):
             s2 = s1[s1.band == bd]
             if s2.empty:
                 continue
             i2 = f"{i1}/{bd}"
             add(i2, wrap(f"{bd} ({len(s2)})", 18), i1, len(s2), mix(base, shade["band"]) if bd != NA else "#e5e7eb", f"{bd} ({len(s2)})")
-            for sec, s3 in s2.groupby("sector"):
+            for sec, s3 in reversed(list(s2.groupby("sector"))):
                 i3 = f"{i2}/{sec}"; add(i3, f"{sec} ({len(s3)})", i2, len(s3), mix(base, shade["sector"]))
-                for bl, s4 in s3.groupby("builder"):
+                for bl, s4 in reversed(list(s3.groupby("builder"))):
                     i4 = f"{i3}/{bl}"; add(i4, wrap(f"{bl} ({len(s4)})", 18), i3, len(s4), mix(base, shade["builder"]), f"{bl} ({len(s4)})")
-                    for _, r in s4.iterrows():
+                    for _, r in s4.iloc[::-1].iterrows():
                         sc = "no score" if r.score < 0 else f"Score {int(r.score)}"
                         add(f"{i4}/{r.pid}", f"<b>{wrap(r.project, 16, 3)}</b><br>{sc}", i4, 1, score_color(r.score), hover_for(str(r.pid)))
+    # Slivers get no printed label (it would spill over the neighbours); hover still names them.
+    idx = {i: k for k, i in enumerate(n["ids"])}
+    n["text"] = []
+    for k, (i, label, parent) in enumerate(zip(n["ids"], n["labels"], n["parents"])):
+        share = 1 if not parent else n["values"][k] / n["values"][idx[parent]]
+        n["text"].append("" if share < 0.04 else label)
     return n
 
 
@@ -146,14 +152,16 @@ FONT = dict(family="Inter, system-ui, sans-serif", size=12)
 HOVER = dict(bgcolor="#0f172a", font=dict(color="#fff", family=FONT["family"], size=13), bordercolor="#0f172a", align="left")
 LINE = dict(width=2, color="#fff")
 totals = {m: int((df.market == m).sum()) for m in markets}
+rev = markets[::-1]
 traces = [go.Sunburst(
-    ids=markets, labels=[f"<b>{m}</b><br>{totals[m]} projects" for m in markets], parents=[""] * len(markets), values=[1] * len(markets),
-    branchvalues="total", sort=False, marker=dict(colors=BASE[: len(markets)], line=LINE),
-    textfont=dict(size=16, color=[text_color(c) for c in BASE[: len(markets)]], family=FONT["family"]), insidetextorientation="horizontal", hoverinfo="skip", visible=True)]
+    ids=rev, labels=[f"<b>{m}</b><br>{totals[m]} projects" for m in rev], parents=[""] * len(rev), values=[1] * len(rev),
+    branchvalues="total", sort=False, rotation=90, marker=dict(colors=[BASE[markets.index(m) % len(BASE)] for m in rev], line=LINE),
+    textfont=dict(size=16, color=[text_color(BASE[markets.index(m) % len(BASE)]) for m in rev], family=FONT["family"]), insidetextorientation="horizontal", hoverinfo="skip", visible=True)]
 for k, m in enumerate(markets):
     n = tree(m, BASE[k % len(BASE)])
     traces.append(go.Sunburst(
         ids=n["ids"], labels=n["labels"], parents=n["parents"], values=n["values"], branchvalues="total", maxdepth=2, sort=False,
+        text=n["text"], textinfo="text", rotation=90,
         marker=dict(colors=n["colors"], line=LINE), textfont=dict(size=13, family=FONT["family"], color=n["tcolors"]), meta=n["tcolors"],
         insidetextorientation="radial", hoverlabel=HOVER, hovertext=n["hover"], hoverinfo="text", visible=False))
 fig = go.Figure(data=traces, layout=dict(margin=dict(t=4, l=0, r=0, b=0), paper_bgcolor="rgba(0,0,0,0)", font=FONT, height=780,
