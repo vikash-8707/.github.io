@@ -30,14 +30,51 @@ def bhk(name: str) -> str:
 df["bhk"] = df["config"].map(bhk)
 # A project with several variants of one BHK (3 BHK, 3 BHK + Servant) counts once under that BHK.
 df = df.drop_duplicates(["project_id", "bhk"])
-df["count"] = 1
+import plotly.graph_objects as go
 
-fig = px.sunburst(
-    df, path=["bhk", "sector", "project"], values="count",
-    color="bhk",
-    title="Propium projects: BHK, then sector, then projects",
+order = sorted(df["bhk"].unique(), key=lambda b: (b == "Other", int(b.split()[0]) if b != "Other" else 0))
+COLORS = ["#2a9d8f", "#e9c46a", "#f4a261", "#e76f51", "#6a8caf", "#8e7dbe", "#7bb661", "#b56576"]
+
+
+def tree(bhk_name: str):
+    """ids/labels/parents/values for one BHK: BHK -> sector -> project (each project counts 1)."""
+    sub = df[df["bhk"] == bhk_name]
+    ids, labels, parents, values = [bhk_name], [bhk_name], [""], [len(sub)]
+    for sector, grp in sub.groupby("sector"):
+        sid = f"{bhk_name}/{sector}"
+        ids.append(sid); labels.append(f"{sector} ({len(grp)})"); parents.append(bhk_name); values.append(len(grp))
+        for _, row in grp.iterrows():
+            ids.append(f"{sid}/{row.project_id}"); labels.append(row.project); parents.append(sid); values.append(1)
+    return ids, labels, parents, values
+
+
+fig = go.Figure()
+# Trace 0: overview of the BHK rings only (click one to open it). Then one trace per BHK.
+fig.add_trace(go.Sunburst(
+    ids=order, labels=[f"{b} ({(df.bhk == b).sum()})" for b in order], parents=[""] * len(order),
+    values=[int((df.bhk == b).sum()) for b in order], branchvalues="total", sort=False,
+    marker=dict(colors=COLORS[: len(order)]), textfont=dict(size=16),
+    hovertemplate="<b>%{label}</b><extra></extra>", visible=True,
+))
+for k, b in enumerate(order):
+    ids, labels, parents, values = tree(b)
+    fig.add_trace(go.Sunburst(
+        ids=ids, labels=labels, parents=parents, values=values, branchvalues="total",
+        maxdepth=2, sort=True, insidetextorientation="radial",
+        marker=dict(colors=[COLORS[k % len(COLORS)]] * len(ids), line=dict(width=1, color="white")),
+        hovertemplate="<b>%{label}</b><br>Projects: %{value}<extra></extra>", visible=False,
+    ))
+
+buttons = [dict(label="All BHK", method="update", args=[{"visible": [True] + [False] * len(order)}])]
+for k, b in enumerate(order):
+    vis = [False] * (len(order) + 1)
+    vis[k + 1] = True
+    buttons.append(dict(label=f"{b} ({(df.bhk == b).sum()})", method="update", args=[{"visible": vis}]))
+
+fig.update_layout(
+    title="Propium projects: pick a BHK, click a sector to see its projects (click the centre to go back)",
+    updatemenus=[dict(type="dropdown", buttons=buttons, x=0.0, y=1.0, xanchor="left", yanchor="top", active=0)],
+    margin=dict(t=90, l=10, r=10, b=10), height=900,
 )
-fig.update_traces(hovertemplate="<b>%{label}</b><br>Projects: %{value}<extra></extra>")
-fig.update_layout(margin=dict(t=50, l=0, r=0, b=0), height=850)
 fig.write_html("treemap/sunburst.html", include_plotlyjs="cdn", full_html=True)
 print(df["bhk"].value_counts().to_dict(), df["project_id"].nunique(), "projects")
