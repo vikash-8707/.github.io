@@ -201,7 +201,7 @@ td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}td.nam
 <div class="stats"><div class="stat"><b>__PROJECTS__</b><span>Projects</span></div><div class="stat"><b>__SECTORS__</b><span>Sectors</span></div>
 <div class="stat"><b>__MARKETS__</b><span>Micro markets</span></div></div>
 <div class="card"><div class="crumb" id="crumb"></div><p class="hint" id="hint"></p>
-<div id="stage"><div id="chart"></div><div id="center"></div></div></div>
+<div id="stage"><div id="chart"></div></div></div>
 <div class="card" id="scores" style="display:none"><div id="scores-title" style="font-weight:600;margin-bottom:8px"></div>
 <table><thead><tr><th>Project</th><th>Total /100</th><th>Location /25</th><th>Builder Credibility /25</th><th>Product Quality /25</th><th>Investment Potential /25</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="foot">Price is the project's ₹ per sqft, so all BHKs of a project share one price band. Builder Credibility is the primary builder's score. A project with several variants of one BHK is counted once.</p>
@@ -217,15 +217,16 @@ const el=id=>document.getElementById(id);
 function bar(v){return v==null?'<span class="muted">-</span>':'<div class="sc"><span>'+v+'</span><div class="bar"><i style="width:'+Math.round(v/25*100)+'%"></i></div></div>';}
 function render(){
   const center=el('center'), crumb=el('crumb'), hint=el('hint'), scores=el('scores');
-  if(!tr||!cur){crumb.innerHTML='<span class="cur">All micro markets</span>';hint.textContent='Click a micro market to begin.';center.style.display='none';scores.style.display='none';
+  if(!tr||!cur){crumb.innerHTML='<span class="cur">All micro markets</span>';hint.textContent='Click a micro market to begin.';Plotly.relayout('chart',{annotations:[]});scores.style.display='none';
     Plotly.restyle('chart',{'textfont.color':[null]},[0]);return;}
   const c=chain(cur), t=fig.data[tr], depth=c.length;
   crumb.innerHTML='<a data-all="1">All</a>'+c.map((p,k)=>'<i>&rsaquo;</i>'+(k===c.length-1?'<span class="cur">'+p.label+'</span>':'<a data-id="'+p.id.replace(/"/g,'&quot;')+'">'+p.label+'</a>')).join('');
   hint.textContent=depth<6?'Click a section to go deeper. Click the centre to go back one step.':'Click the centre to go back one step.';
-  center.innerHTML=c.map((p,k)=>'<div class="row'+(k===c.length-1?' last':'')+'"><small>'+LEVELS[k]+'</small>'+p.label+'</div>').join('');
-  const idx=t.ids.indexOf(cur), fill=t.marker.colors[idx], dark=t.meta[idx]==='#ffffff';
-  center.style.setProperty('--fg',dark?'#ffffff':'#0f172a'); center.style.setProperty('--muted',dark?'rgba(255,255,255,.8)':'rgba(15,23,42,.72)'); center.style.setProperty('--accent',dark?'#ffffff':'#0f172a');
-  center.style.display='block';
+  const idx=t.ids.indexOf(cur), dark=t.meta[idx]==='#ffffff';
+  const fg=dark?'#ffffff':'#0f172a', muted=dark?'rgba(255,255,255,0.8)':'rgba(15,23,42,0.72)';
+  const lines=c.map((p,k)=>'<span style="color:'+muted+';font-size:10px">'+LEVELS[k].toUpperCase()+'</span>  '+(k===c.length-1?'<b>'+p.label+'</b>':p.label));
+  Plotly.relayout('chart',{annotations:[{xref:'paper',yref:'paper',x:0.5,y:0.5,xanchor:'center',yanchor:'middle',showarrow:false,align:'center',
+    text:lines.join('<br>'),font:{size:13,color:fg,family:'Inter, system-ui, sans-serif'},captureevents:false}]});
   // hide Plotly's own centre text so only the steps show
   Plotly.restyle('chart',{'textfont.color':[t.ids.map((i,k)=>i===cur?'rgba(0,0,0,0)':t.meta[k])]},[tr]);
   // project scores table: the projects under this builder (or this one project)
