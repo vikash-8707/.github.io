@@ -69,11 +69,11 @@ HOVER = dict(bgcolor="#0f172a", font=dict(color="#ffffff", family="Inter, system
 FONT = dict(family="Inter, system-ui, sans-serif", size=14)
 
 traces = [go.Treemap(
-    ids=order, labels=[f"{b} ({totals[b]})" for b in order], parents=[""] * len(order),
-    values=[totals[b] for b in order], branchvalues="total", sort=False,
+    ids=order, labels=[f"<b>{b}</b><br>{totals[b]} project{'' if totals[b] == 1 else 's'}" for b in order], parents=[""] * len(order),
+    values=[1] * len(order), branchvalues="total", sort=False,  # equal tiles: no BHK box is a sliver
     marker=dict(colors=[shade(totals[b], min(totals.values()), max(totals.values())) for b in order], line=LINE),
-    textfont=dict(size=22, family=FONT["family"]), hoverlabel=HOVER,
-    hovertemplate="<b>%{label}</b><extra></extra>", visible=True, pathbar=dict(visible=False),
+    textfont=dict(size=24, family=FONT["family"]), hoverlabel=HOVER,
+    hoverinfo="skip", visible=True, pathbar=dict(visible=False), textposition="middle center",
 )]
 for b in order:
     ids, labels, parents, values, colors = tree(b)
