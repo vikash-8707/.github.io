@@ -213,8 +213,8 @@ function render(){
     Plotly.restyle('chart',{'textfont.color':[null]},[0]);return;}
   const c=chain(cur), t=fig.data[tr], depth=c.length;
   crumb.innerHTML='<a data-all="1">All</a>'+c.map((p,k)=>'<i>&rsaquo;</i>'+(k===c.length-1?'<span class="cur">'+p.label+'</span>':'<a data-id="'+p.id.replace(/"/g,'&quot;')+'">'+p.label+'</a>')).join('');
-  hint.textContent=depth<6?'Next: click a '+LEVELS[depth].toLowerCase()+'. Click the centre to go back one step.':'Click the centre to go back one step.';
-  center.innerHTML='<div class="step">Step '+depth+' of 6</div>'+c.map((p,k)=>'<div class="row'+(k===c.length-1?' last':'')+'"><small>'+LEVELS[k]+'</small>'+p.label+'</div>').join('')+(depth<6?'<div class="next">Next: '+LEVELS[depth]+'</div>':'');
+  hint.textContent=depth<6?'Click a section to go deeper. Click the centre to go back one step.':'Click the centre to go back one step.';
+  center.innerHTML=c.map((p,k)=>'<div class="row'+(k===c.length-1?' last':'')+'"><small>'+LEVELS[k]+'</small>'+p.label+'</div>').join('');
   const idx=t.ids.indexOf(cur), fill=t.marker.colors[idx], dark=t.meta[idx]==='#ffffff';
   center.style.setProperty('--fg',dark?'#ffffff':'#0f172a'); center.style.setProperty('--muted',dark?'rgba(255,255,255,.8)':'rgba(15,23,42,.72)'); center.style.setProperty('--accent',dark?'#ffffff':'#0f172a');
   center.style.display='block';
