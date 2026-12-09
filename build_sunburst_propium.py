@@ -89,9 +89,6 @@ for k, b in enumerate(order):
 layout = dict(margin=dict(t=4, l=0, r=0, b=0), paper_bgcolor="rgba(0,0,0,0)", font=FONT, height=720)
 fig = go.Figure(data=traces, layout=layout)
 n_projects, n_sectors = df["project_id"].nunique(), df["sector"].nunique()
-pills = "".join(
-    f'<button class="pill" data-i="{k + 1}">{b}<span>{totals[b]}</span></button>' for k, b in enumerate(order)
-)
 
 HTML = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -118,24 +115,25 @@ h1{font-size:26px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}.sub{colo
 <p class="sub">Start with a BHK, open its sectors, then open a sector to see its projects.</p>
 <div class="stats"><div class="stat"><b>__PROJECTS__</b><span>Projects</span></div>
 <div class="stat"><b>__SECTORS__</b><span>Sectors</span></div><div class="stat"><b>__BHKS__</b><span>BHK types</span></div></div>
-<div class="card"><div class="bar"><button class="pill on" data-i="0">All BHK</button>__PILLS__</div>
-<p class="steps" id="steps"><span><b>1.</b> Click a BHK</span></p><div id="chart"></div></div>
+<div class="card"><p class="steps" id="steps"></p><div id="chart"></div></div>
 <p class="foot">A project with several variants of one BHK (for example 3 BHK and 3 BHK + Servant) is counted once. A project in more than one BHK appears under each.</p>
 </div>
 <script>
 const fig=__FIG__;
 Plotly.newPlot('chart',fig.data,fig.layout,{displayModeBar:false,responsive:true});
-const pills=[...document.querySelectorAll('.pill')], steps=document.getElementById('steps');
-function show(i){Plotly.restyle('chart',{visible:fig.data.map((_,k)=>k===i)});
- pills.forEach(p=>p.classList.toggle('on',+p.dataset.i===i));
- steps.innerHTML=i===0?'<span><b>1.</b> Click a BHK</span>':'<span><b>2.</b> Click a sector to see its projects</span><span><b>3.</b> Click the centre to go back one step, or use the tabs above</span>';}
-pills.forEach(p=>p.onclick=()=>show(+p.dataset.i));
+const steps=document.getElementById('steps');
+let level=0;  // 0 = BHK ring, 1 = one BHK's sectors and projects
+const HINTS=['<span><b>1.</b> Click a BHK</span>',
+ '<span><b>2.</b> Click a sector to see its projects</span><span><b>3.</b> Click the centre to go back</span>'];
+function show(i){level=i===0?0:1;Plotly.restyle('chart',{visible:fig.data.map((_,k)=>k===i)});steps.innerHTML=HINTS[level];}
+show(0);
 document.getElementById('chart').on('plotly_click',e=>{
- if(document.querySelector('.pill.on').dataset.i!=='0')return;
- const i=fig.data[0].ids.indexOf(e.points[0].id); if(i>=0){show(i+1);return false;}});
+ const id=e.points[0].id;
+ if(level===0){const i=fig.data[0].ids.indexOf(id);if(i>=0){show(i+1);return false;}}
+ else if(fig.data.some((t,k)=>k>0&&t.visible!==false&&t.ids[0]===id)){show(0);return false;}});
 </script></body></html>"""
 
-html = (HTML.replace("__FIG__", fig.to_json()).replace("__PILLS__", pills)
+html = (HTML.replace("__FIG__", fig.to_json())
         .replace("__PROJECTS__", str(n_projects)).replace("__SECTORS__", str(n_sectors)).replace("__BHKS__", str(len(order))))
 open("treemap/sunburst.html", "w").write(html)
 print(totals, n_projects, n_sectors)
