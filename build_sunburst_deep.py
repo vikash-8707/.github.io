@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 SQL = """
 select distinct p.project_id, p.project_name, coalesce(p.total_score, -1) as score,
        c.corridor_name, s.sector_name, puc.configuration_name,
-       pp.current_price_min_sqft as price_sqft,
+       round(pp.current_price_min_sqft * puc.super_area_sqft / 10000000.0, 3) as price_cr,
        coalesce(d.developer_name, 'Builder not available') as builder,
        (select max(a.aspect_score) from project_aspect_scores a join scoring_aspects sa on sa.id = a.aspect_id
          where a.project_id = p.project_id and sa.name = 'Location') as s_loc,
@@ -46,12 +46,12 @@ def bhk(name):
     return f"{m.group(1)} BHK" if m else "Other"
 
 
-BANDS = [(0, 10000, "Below ₹10k/sqft"), (10000, 15000, "₹10k-15k/sqft"), (15000, 20000, "₹15k-20k/sqft"),
-         (20000, 30000, "₹20k-30k/sqft"), (30000, 1e12, "Above ₹30k/sqft")]
+BANDS = [(0, 1, "Below ₹1 Cr"), (1, 3, "₹1-3 Cr"), (3, 5, "₹3-5 Cr"), (5, 7.5, "₹5-7.5 Cr"),
+         (7.5, 10, "₹7.5-10 Cr"), (10, 15, "₹10-15 Cr"), (15, 1e9, "Above ₹15 Cr")]
 NA = "Price not available"
 df["bhk"] = df["config"].map(bhk)
 df["band"] = df["price"].map(lambda v: NA if pd.isna(v) else next(b[2] for b in BANDS if b[0] <= v < b[1]))
-df = df.drop_duplicates(["pid", "bhk"])
+df = df.sort_values("price", na_position="last").drop_duplicates(["pid", "bhk"])  # cheapest variant of a BHK
 band_order = [b[2] for b in BANDS] + [NA]
 bhk_order = sorted(df["bhk"].unique(), key=lambda b: (b == "Other", int(b.split()[0]) if b != "Other" else 0))
 markets = df.groupby("market").size().sort_values(ascending=False).index.tolist()
@@ -204,7 +204,7 @@ td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}td.nam
 <div id="stage"><div id="chart"></div></div></div>
 <div class="card" id="scores" style="display:none"><div id="scores-title" style="font-weight:600;margin-bottom:8px"></div>
 <table><thead><tr><th>Project</th><th>Total /100</th><th>Location /25</th><th>Builder Credibility /25</th><th>Product Quality /25</th><th>Investment Potential /25</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="foot">Price is the project's ₹ per sqft, so all BHKs of a project share one price band. Builder Credibility is the primary builder's score. A project with several variants of one BHK is counted once.</p>
+<p class="foot">Price is the flat's total price in ₹ crore (price per sqft × super area); a BHK with several variants uses its cheapest. Builder Credibility is the primary builder's score. A project with several variants of one BHK is counted once.</p>
 </div>
 <script>
 const fig=__FIG__, PROJ=__PROJ__;
