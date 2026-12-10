@@ -93,7 +93,7 @@ pills = "".join(
 
 HTML = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Propium Projects by BHK and Sector</title>
+<title>prOPIUM Projects by BHK and Sector</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -111,7 +111,7 @@ h1{font-size:26px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}.sub{colo
 .pill:hover{border-color:#1e40af;color:#1e40af}.pill.on{background:#1e40af;border-color:#1e40af;color:#fff}.pill.on span{background:rgba(255,255,255,.2);color:#fff}
 .hint{color:#64748b;font-size:13px;margin:0 0 8px}.foot{color:#94a3b8;font-size:12px;margin-top:14px}
 </style></head><body><div class="wrap">
-<h1>Propium Projects by BHK and Sector</h1>
+<h1>prOPIUM Projects by BHK and Sector</h1>
 <p class="sub">Pick a BHK, then click a sector to see its projects.</p>
 <div class="stats"><div class="stat"><b>__PROJECTS__</b><span>Projects</span></div>
 <div class="stat"><b>__SECTORS__</b><span>Sectors</span></div><div class="stat"><b>__BHKS__</b><span>BHK types</span></div></div>

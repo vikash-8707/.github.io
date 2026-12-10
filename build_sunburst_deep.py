@@ -169,7 +169,7 @@ fig = go.Figure(data=traces, layout=dict(margin=dict(t=4, l=0, r=0, b=0), paper_
 
 HTML = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Propium Projects: Micro Market, BHK, Price, Sector, Builder, Project</title>
+<title>prOPIUM Projects: Micro Market, BHK, Price, Sector, Builder, Project</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -200,7 +200,7 @@ td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}td.nam
 .stats{gap:8px}.stat{flex:1;min-width:0;padding:10px 12px}.stat b{font-size:20px}
 .card{padding:12px 10px 8px}.crumb{font-size:12px;gap:4px}.crumb a,.crumb .cur{padding:2px 6px}td,th{padding:7px 8px}}
 </style></head><body><div class="wrap">
-<h1>Propium Projects: Micro Market, BHK, Price, Sector, Builder, Project</h1>
+<h1>prOPIUM Projects: Micro Market, BHK, Price, Sector, Builder, Project</h1>
 <p class="sub">Click through the levels. At the last level you see each project with its four scores.</p>
 <div class="stats"><div class="stat"><b>__PROJECTS__</b><span>Projects</span></div><div class="stat"><b>__SECTORS__</b><span>Sectors</span></div>
 <div class="stat"><b>__MARKETS__</b><span>Micro markets</span></div></div>
