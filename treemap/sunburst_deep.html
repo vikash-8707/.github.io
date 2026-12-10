@@ -55,9 +55,17 @@ function render(){
   hint.textContent=depth<6?'Click a section to go deeper. Click the centre to go back one step.':'Click the centre to go back one step.';
   const idx=t.ids.indexOf(cur), dark=t.meta[idx]==='#ffffff';
   const fg=dark?'#ffffff':'#0f172a', muted=dark?'rgba(255,255,255,0.8)':'rgba(15,23,42,0.72)';
-  const lines=c.map((p,k)=>'<span style="color:'+muted+';font-size:10px">'+LEVELS[k].toUpperCase()+'</span>  '+(k===c.length-1?'<b>'+p.label+'</b>':p.label));
-  Plotly.relayout('chart',{annotations:[{xref:'paper',yref:'paper',x:0.5,y:0.5,xanchor:'center',yanchor:'middle',showarrow:false,align:'center',
-    text:lines.join('<br>'),font:{size:13,color:fg,family:'Inter, system-ui, sans-serif'},captureevents:false}]});
+  // two straight columns, one row per step: labels right-aligned, values left-aligned
+  const n=c.length, STEP=22, short=v=>v.length>30?v.slice(0,29)+'…':v, ann=[];
+  const font={size:13,family:'Inter, system-ui, sans-serif'};
+  c.forEach((p,k)=>{
+    const ys=((n-1)/2-k)*STEP;
+    ann.push({xref:'paper',yref:'paper',x:0.5,y:0.5,xshift:-34,yshift:ys,xanchor:'right',yanchor:'middle',showarrow:false,align:'right',
+      text:LEVELS[k].toUpperCase(),font:{...font,size:10,color:muted},captureevents:false});
+    ann.push({xref:'paper',yref:'paper',x:0.5,y:0.5,xshift:-26,yshift:ys,xanchor:'left',yanchor:'middle',showarrow:false,align:'left',
+      text:k===n-1?'<b>'+short(p.label)+'</b>':short(p.label),font:{...font,color:fg},captureevents:false});
+  });
+  Plotly.relayout('chart',{annotations:ann});
   // hide Plotly's own centre text so only the steps show
   Plotly.restyle('chart',{'textfont.color':[t.ids.map((i,k)=>i===cur?'rgba(0,0,0,0)':t.meta[k])]},[tr]);
   // project scores table: the projects under this builder (or this one project)
