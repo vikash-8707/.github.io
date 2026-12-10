@@ -194,7 +194,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font
 td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}td.name{font-weight:600}
 .sc{display:flex;align-items:center;gap:8px}.bar{flex:1;height:7px;background:#eef2f7;border-radius:99px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:#16a34a;border-radius:99px}
 .tot{font-weight:700;color:#15803d}.muted{color:#94a3b8}
+#scores{overflow-x:auto;-webkit-overflow-scrolling:touch}#scores table{min-width:560px}
 .foot{color:#94a3b8;font-size:12px;margin-top:6px}
+@media (max-width:640px){.wrap{padding:16px 12px 28px}h1{font-size:20px}.sub{font-size:13px;margin-bottom:14px}
+.stats{gap:8px}.stat{flex:1;min-width:0;padding:10px 12px}.stat b{font-size:20px}
+.card{padding:12px 10px 8px}.crumb{font-size:12px;gap:4px}.crumb a,.crumb .cur{padding:2px 6px}td,th{padding:7px 8px}}
 </style></head><body><div class="wrap">
 <h1>Propium Projects: Micro Market, BHK, Price, Sector, Builder, Project</h1>
 <p class="sub">Click through the levels. At the last level you see each project with its four scores.</p>
@@ -212,7 +216,11 @@ const LEVELS=['Micro market','BHK','Price','Sector','Builder','Project'];
 let tr=0, cur=null;
 const clean=s=>s.replace(/<br>/g,' ').replace(/<\\/?b>/g,'').replace(/\\s*\\(\\d+\\)$/,'');
 function chain(id){const t=fig.data[tr],out=[];let c=id;while(c){const i=t.ids.indexOf(c);out.unshift({id:c,label:clean(t.labels[i])});c=t.parents[i];}return out;}
+const narrow=()=>window.innerWidth<640;
+const chartH=()=>narrow()?Math.max(300,Math.min(780,document.getElementById('chart').clientWidth+10)):780;
+fig.layout.height=chartH();
 Plotly.newPlot('chart',fig.data,fig.layout,{displayModeBar:false,responsive:true});
+let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{Plotly.relayout('chart',{height:chartH()});render();},150);});
 const el=id=>document.getElementById(id);
 function bar(v){return v==null?'<span class="muted">-</span>':'<div class="sc"><span>'+v+'</span><div class="bar"><i style="width:'+Math.round(v/25*100)+'%"></i></div></div>';}
 function render(){
@@ -224,6 +232,12 @@ function render(){
   hint.textContent=depth<6?'Click a section to go deeper. Click the centre to go back one step.':'Click the centre to go back one step.';
   const idx=t.ids.indexOf(cur), dark=t.meta[idx]==='#ffffff';
   const fg=dark?'#ffffff':'#0f172a', muted=dark?'rgba(255,255,255,0.8)':'rgba(15,23,42,0.72)';
+  if(narrow()){ // small screen: only the current step fits in the hole (the crumb above has the full path)
+    const last=c[c.length-1], words=last.label.split(' '), ls=[]; let ln='';
+    words.forEach(w=>{if(ln&&(ln+' '+w).length>14){ls.push(ln);ln=w;}else ln=ln?ln+' '+w:w;}); ls.push(ln);
+    Plotly.relayout('chart',{annotations:[{xref:'paper',yref:'paper',x:0.5,y:0.5,xanchor:'center',yanchor:'middle',showarrow:false,align:'center',captureevents:false,
+      text:'<span style="font-size:9px;color:'+muted+'">'+LEVELS[c.length-1].toUpperCase()+'</span><br><b>'+ls.slice(0,3).join('<br>')+'</b>',font:{size:12,color:fg,family:'Inter, system-ui, sans-serif'}}]});
+  } else {
   // two straight columns, one row per step: labels right-aligned, values left-aligned
   const n=c.length, STEP=22, short=v=>v.length>30?v.slice(0,29)+'\u2026':v, ann=[];
   const font={size:13,family:'Inter, system-ui, sans-serif'};
@@ -235,6 +249,7 @@ function render(){
       text:k===n-1?'<b>'+short(p.label)+'</b>':short(p.label),font:{...font,color:fg},captureevents:false});
   });
   Plotly.relayout('chart',{annotations:ann});
+  }
   // hide Plotly's own centre text so only the steps show
   Plotly.restyle('chart',{'textfont.color':[t.ids.map((i,k)=>i===cur?'rgba(0,0,0,0)':t.meta[k])]},[tr]);
   // project scores table: the projects under this builder (or this one project)
