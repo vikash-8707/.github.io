@@ -192,6 +192,7 @@
     .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
     .tag { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.07); border: 1px solid var(--line); color: #e4e4e7; }
     .tag.gold { background: var(--gold-soft); color: var(--gold); border-color: rgba(245,196,81,.35); }
+    .tag.strong { background: rgba(255,255,255,.14); color: #fff; border-color: var(--line-strong); }
     .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .stat { padding: 10px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
     .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
@@ -3107,6 +3108,8 @@ function renderCard(p) {
       <span class="tag">${isMixed(p) ? 'Mixed use · Residential + Commercial' : esc(p.project_type || 'Residential')}</span>
       <span class="tag">${esc(p.status || '—')}</span>
       <span class="tag">${esc(p.sector || '—')}</span>
+      ${p.corridor ? `<span class="tag" title="Corridor">${esc(p.corridor)}</span>` : ''}
+      <span class="tag strong" title="Price">${esc(fmtPrice(p))}</span>
     </div>
     <div class="stats">
       ${p._d && Object.keys(p._d).length > 1
@@ -3118,8 +3121,6 @@ function renderCard(p) {
       <div class="stat"><div class="k">Launch</div><div class="v">${esc(p.launch_year || '—')}</div></div>
       <div class="stat"><div class="k">Possession</div><div class="v">${esc(p.possession_year || '—')}</div></div>
     </div>
-    <div class="stat" style="margin-top:8px"><div class="k">Price</div><div class="v">${esc(fmtPrice(p))}</div></div>
-    <div class="stat" style="margin-top:8px"><div class="k">Corridor</div><div class="v">${esc(p.corridor || '—')}</div></div>
     <div class="card-actions">
       <a class="btn primary" href="${url}" target="_blank" rel="noopener">Open on prOPIUM ↗</a>
       <a class="btn" href="${dir}" target="_blank" rel="noopener">Directions</a>
