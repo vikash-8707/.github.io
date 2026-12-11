@@ -278,6 +278,7 @@ const REAL_SCHOOLS_DATA = [
 const REAL_PROJECTS_DATA = [
   {
     "id": 598,
+    "score": 77,
     "project_type": "Residential",
     "name": "4S The Aurrum",
     "developer": "4S Developers Private Limited",
@@ -299,6 +300,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1202,
+    "score": 33,
     "project_type": "Residential",
     "name": "Aanandam Ora",
     "developer": "Ora Land And Housingprivate Limited",
@@ -320,6 +322,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 104,
+    "score": 39,
     "project_type": "Residential",
     "name": "Adani M2K Oyster Grande",
     "developer": "Adani Realty",
@@ -342,6 +345,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 855,
+    "score": 43,
     "project_type": "Residential",
     "name": "Adani Oyster Greens",
     "developer": "Adani Realty",
@@ -363,6 +367,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 435,
+    "score": 56,
     "project_type": "Residential",
     "name": "Adani Samsara",
     "developer": "Adani Realty",
@@ -384,6 +389,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 613,
+    "score": 53,
     "project_type": "Residential",
     "name": "Adani Samsara Avasa",
     "developer": "Adani Realty",
@@ -404,6 +410,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 5,
+    "score": 53,
     "project_type": "Residential",
     "name": "Adani Samsara Ivana",
     "developer": "Adani Realty",
@@ -424,6 +431,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 436,
+    "score": 53,
     "project_type": "Residential",
     "name": "Adani Samsara Vilasa",
     "developer": "Adani Realty",
@@ -445,6 +453,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 890,
+    "score": 37,
     "project_type": "Residential",
     "name": "Adani Tatva Estates",
     "developer": "Adani Realty",
@@ -466,6 +475,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 901,
+    "score": 49,
     "project_type": "Residential",
     "name": "Adani The Marq",
     "developer": "Adani Realty",
@@ -487,6 +497,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 725,
+    "score": 32,
     "project_type": "Residential",
     "name": "Aipl The Peaceful Homes",
     "developer": "Aipl Bharat Infrastructure Private Limited",
@@ -509,6 +520,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 741,
+    "score": 28,
     "project_type": "Residential",
     "name": "Aipl Zen Residences",
     "developer": "Aipl Bharat Infrastructure Private Limited",
@@ -532,6 +544,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 296,
+    "score": 15,
     "project_type": "Residential",
     "name": "Air Force Naval Officers Enclave (AFNOE)",
     "developer": "Air Force Naval Housing Board",
@@ -552,6 +565,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 274,
+    "score": 17,
     "project_type": "Residential",
     "name": "Alankar Apartments",
     "developer": "Alankar Co-operative Group Housing Society",
@@ -572,6 +586,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 261,
+    "score": 17,
     "project_type": "Residential",
     "name": "Alokik Apartments",
     "developer": "Alokik Co-operative Group Housing Society Limited",
@@ -592,6 +607,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 359,
+    "score": 50,
     "project_type": "Residential",
     "name": "Alpha Corp GurgaonOne 84",
     "developer": "Alpha Corporation Development Private Limited",
@@ -614,6 +630,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1195,
+    "score": 54,
     "project_type": "Residential",
     "name": "Alpha Corp Sky1",
     "developer": "Alpha Corporation Development Private Limited",
@@ -634,6 +651,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 561,
+    "score": 17,
     "project_type": "Residential",
     "name": "Alucon Apartments",
     "developer": "Alucon Cooperative Group Housing Society",
@@ -654,6 +672,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 594,
+    "score": 56,
     "project_type": "Residential",
     "name": "Anant Raj Maceo",
     "developer": "Anant Raj Limited",
@@ -677,6 +696,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 441,
+    "score": 74,
     "project_type": "Residential",
     "name": "Anant Raj The Estate Residences",
     "developer": "Anant Raj Limited",
@@ -697,6 +717,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 927,
+    "score": 47,
     "project_type": "Residential",
     "name": "Ananta Vilasa",
     "developer": "Mnb Build Fab Private Limited",
@@ -717,6 +738,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 381,
+    "score": 32,
     "project_type": "Residential",
     "name": "Ansal Heights 86",
     "developer": "Ansal Housing",
@@ -737,6 +759,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 397,
+    "score": 32,
     "project_type": "Residential",
     "name": "Ansal Heights 91",
     "developer": "Ansal Housing",
@@ -757,6 +780,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 405,
+    "score": 32,
     "project_type": "Residential",
     "name": "Ansal Heights 92",
     "developer": "Ansal Housing",
@@ -778,6 +802,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 433,
+    "score": 28,
     "project_type": "Residential",
     "name": "Ansal Heights 95",
     "developer": "Ansal Housing",
@@ -799,6 +824,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 134,
+    "score": 36,
     "project_type": "Residential",
     "name": "Ansal Highland Park",
     "developer": "Ansal Housing",
@@ -821,6 +847,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1758,
+    "score": 29,
     "project_type": "Residential",
     "name": "Ansal Palam Vihar",
     "developer": "Ansal Properties & Infrastructure Limited",
@@ -842,6 +869,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 357,
+    "score": 40,
     "project_type": "Residential",
     "name": "Antriksh Heights",
     "developer": "Antriksh Group",
@@ -864,6 +892,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 576,
+    "score": 17,
     "project_type": "Residential",
     "name": "Aravalli View Apartment",
     "developer": "Aravalli View CGHS Limited",
@@ -884,6 +913,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 656,
+    "score": 32,
     "project_type": "Residential",
     "name": "Ashiana Aaroham",
     "developer": "Ashiana Housing Limited",
@@ -905,6 +935,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1208,
+    "score": 43,
     "project_type": "Residential",
     "name": "Ashiana Amarah",
     "developer": "Ashiana Housing Limited",
@@ -926,6 +957,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 93,
+    "score": 52,
     "project_type": "Residential",
     "name": "Assotech Blith",
     "developer": "Assotech Limited",
@@ -947,6 +979,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 90,
+    "score": 42,
     "project_type": "Residential",
     "name": "ATS Grandstand",
     "developer": "ATS Homecraft",
@@ -968,6 +1001,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 156,
+    "score": 55,
     "project_type": "Residential",
     "name": "ATS Kocoon",
     "developer": "ATS Homecraft",
@@ -990,6 +1024,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 760,
+    "score": 57,
     "project_type": "Residential",
     "name": "ATS Marigold",
     "developer": "ATS Homecraft",
@@ -1011,6 +1046,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 872,
+    "score": 66,
     "project_type": "Residential",
     "name": "ATS Sanctuary 105",
     "developer": "ATS Homecraft",
@@ -1032,6 +1068,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 155,
+    "score": 55,
     "project_type": "Residential",
     "name": "ATS Tourmaline",
     "developer": "ATS Homecraft",
@@ -1053,6 +1090,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 101,
+    "score": 50,
     "project_type": "Residential",
     "name": "ATS Triumph",
     "developer": "ATS Homecraft",
@@ -1074,6 +1112,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 742,
+    "score": 26,
     "project_type": "Residential",
     "name": "Bestech Altura",
     "developer": "Bestech India Private Limited",
@@ -1095,6 +1134,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 763,
+    "score": 46,
     "project_type": "Residential",
     "name": "Bestech City",
     "developer": "Bestech India Private Limited",
@@ -1116,6 +1156,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 45,
+    "score": 36,
     "project_type": "Residential",
     "name": "Bestech Park View Ananda",
     "developer": "Bestech India Private Limited",
@@ -1138,6 +1179,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 222,
+    "score": 33,
     "project_type": "Residential",
     "name": "Bestech Park View City 1",
     "developer": "Bestech India Private Limited",
@@ -1159,6 +1201,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 46,
+    "score": 39,
     "project_type": "Residential",
     "name": "Bestech Park View Grand Spa",
     "developer": "Bestech India Private Limited",
@@ -1181,6 +1224,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 383,
+    "score": 35,
     "project_type": "Residential",
     "name": "Bestech Park View Sanskruti",
     "developer": "Bestech India Private Limited",
@@ -1202,6 +1246,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 86,
+    "score": 40,
     "project_type": "Residential",
     "name": "Bestech Park View Spa",
     "developer": "Bestech India Private Limited",
@@ -1224,6 +1269,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 511,
+    "score": 46,
     "project_type": "Residential",
     "name": "Bestech Park View Spa Next",
     "developer": "Bestech India Private Limited",
@@ -1245,6 +1291,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 990,
+    "score": 87,
     "project_type": "Residential",
     "name": "Birla Arika",
     "developer": "Birla Estates Private Limited",
@@ -1265,6 +1312,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 634,
+    "score": 79,
     "project_type": "Residential",
     "name": "Birla Navya Amoda",
     "developer": "Birla Estates Private Limited",
@@ -1287,6 +1335,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 654,
+    "score": 77,
     "project_type": "Residential",
     "name": "Birla Navya Anaika",
     "developer": "Birla Estates Private Limited",
@@ -1308,6 +1357,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 479,
+    "score": 84,
     "project_type": "Residential",
     "name": "Birla Navya Avik",
     "developer": "Birla Estates Private Limited",
@@ -1329,6 +1379,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 635,
+    "score": 80,
     "project_type": "Residential",
     "name": "Birla Navya Drisha",
     "developer": "Birla Estates Private Limited",
@@ -1349,6 +1400,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 674,
+    "score": 58,
     "project_type": "Residential",
     "name": "Birla Pravaah",
     "developer": "Birla Estates Private Limited",
@@ -1370,6 +1422,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 111,
+    "score": 48,
     "project_type": "Residential",
     "name": "BPTP Amstoria",
     "developer": "BPTP Limited",
@@ -1391,6 +1444,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 765,
+    "score": 66,
     "project_type": "Residential",
     "name": "Bptp Amstoria Verti-Greens",
     "developer": "BPTP Limited",
@@ -1412,6 +1466,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 620,
+    "score": 64,
     "project_type": "Residential",
     "name": "BPTP Downtown",
     "developer": "BPTP Limited",
@@ -1435,6 +1490,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 523,
+    "score": 45,
     "project_type": "Residential",
     "name": "BPTP Fortune Towers",
     "developer": "BPTP Limited",
@@ -1455,6 +1511,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 795,
+    "score": 52,
     "project_type": "Residential",
     "name": "BPTP Gaia Residences At Amstoria 102",
     "developer": "BPTP Limited",
@@ -1475,6 +1532,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 504,
+    "score": 52,
     "project_type": "Residential",
     "name": "BPTP Park Prime Mansions",
     "developer": "BPTP Limited",
@@ -1496,6 +1554,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 973,
+    "score": 57,
     "project_type": "Residential",
     "name": "BPTP Park Serene",
     "developer": "BPTP Limited",
@@ -1518,6 +1577,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 161,
+    "score": 45,
     "project_type": "Residential",
     "name": "Brisk Lumbini Terrace Homes",
     "developer": "Brisk Infrastructure and Developers Private Limited",
@@ -1540,6 +1600,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 69,
+    "score": 54,
     "project_type": "Residential",
     "name": "Central Park I",
     "developer": "Central Park",
@@ -1560,6 +1621,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 157,
+    "score": 37,
     "project_type": "Residential",
     "name": "Chintels Paradiso",
     "developer": "Chintels India",
@@ -1580,6 +1642,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 158,
+    "score": 48,
     "project_type": "Residential",
     "name": "Chintels Serenity",
     "developer": "Chintels India",
@@ -1601,6 +1664,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 574,
+    "score": 17,
     "project_type": "Residential",
     "name": "Citizen Apartment",
     "developer": "Citizen Co-operative Group Housing Society Limited",
@@ -1621,6 +1685,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 605,
+    "score": 80,
     "project_type": "Mixed Land",
     "name": "Conscient Elevate Reserve",
     "developer": "Conscient Infrastructure",
@@ -1642,6 +1707,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 107,
+    "score": 64,
     "project_type": "Residential",
     "name": "Conscient Heritage Max",
     "developer": "Conscient Infrastructure",
@@ -1663,6 +1729,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 630,
+    "score": 71,
     "project_type": "Residential",
     "name": "Conscient Heritage One",
     "developer": "Conscient Infrastructure",
@@ -1684,6 +1751,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 452,
+    "score": 62,
     "project_type": "Residential",
     "name": "Conscient Hines Elevate",
     "developer": "Conscient Infrastructure",
@@ -1705,6 +1773,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 661,
+    "score": 50,
     "project_type": "Residential",
     "name": "Conscient ParQ",
     "developer": "Conscient Infrastructure",
@@ -1727,6 +1796,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 951,
+    "score": 32,
     "project_type": "Residential",
     "name": "Corona Graciux",
     "developer": "Corona Housing Private Limited",
@@ -1749,6 +1819,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 181,
+    "score": 35,
     "project_type": "Residential",
     "name": "Corona Optus",
     "developer": "Corona Housing Private Limited",
@@ -1769,6 +1840,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 89,
+    "score": 31,
     "project_type": "Residential",
     "name": "Cosmos Express 99",
     "developer": "Cosmos Infrastructure Engineering India Private Limited",
@@ -1791,6 +1863,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 930,
+    "score": 51,
     "project_type": "Residential",
     "name": "Dalcore The Falcon",
     "developer": "Dalcore (Dalcore Projects Private Limited)",
@@ -1814,6 +1887,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 778,
+    "score": 64,
     "project_type": "Residential",
     "name": "Delphine Central Park Estates",
     "developer": "Central Park",
@@ -1836,6 +1910,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 559,
+    "score": 17,
     "project_type": "Residential",
     "name": "Devender Vihar",
     "developer": "Devender Vihar CGHS Limited",
@@ -1856,6 +1931,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 270,
+    "score": 15,
     "project_type": "Residential",
     "name": "Devinder Vihar",
     "developer": "Air Force Naval Housing Board",
@@ -1876,6 +1952,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 439,
+    "score": 65,
     "project_type": "Residential",
     "name": "Dhoot Time Residency",
     "developer": "Dhoot Group",
@@ -1898,6 +1975,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1719,
+    "score": 53,
     "project_type": "Residential",
     "name": "DLF Alameda",
     "developer": "DLF Limited",
@@ -1919,6 +1997,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1868,
+    "score": 52,
     "project_type": "Residential",
     "name": "DLF Belvedere Park",
     "developer": "DLF Limited",
@@ -1940,6 +2019,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 41,
+    "score": 59,
     "project_type": "Residential",
     "name": "DLF Carlton Estate",
     "developer": "DLF Limited",
@@ -1962,6 +2042,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 409,
+    "score": 55,
     "project_type": "Residential",
     "name": "DLF Gardencity Enclave",
     "developer": "DLF Limited",
@@ -1983,6 +2064,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 399,
+    "score": 48,
     "project_type": "Residential",
     "name": "DLF Gardencity Floors",
     "developer": "DLF Limited",
@@ -2004,6 +2086,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 382,
+    "score": 50,
     "project_type": "Residential",
     "name": "DLF Gardencity Plots",
     "developer": "DLF Limited",
@@ -2025,6 +2108,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 375,
+    "score": 62,
     "project_type": "Residential",
     "name": "DLF New Town Heights 90",
     "developer": "DLF Limited",
@@ -2046,6 +2130,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1935,
+    "score": 56,
     "project_type": "Residential",
     "name": "Dlf New Town Heights 91",
     "developer": "DLF Limited",
@@ -2067,6 +2152,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 42,
+    "score": 58,
     "project_type": "Residential",
     "name": "DLF Princeton Estate",
     "developer": "DLF Limited",
@@ -2089,6 +2175,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 447,
+    "score": 57,
     "project_type": "Residential",
     "name": "DLF Privana North",
     "developer": "DLF Limited",
@@ -2110,6 +2197,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 3,
+    "score": 60,
     "project_type": "Residential",
     "name": "DLF Privana South",
     "developer": "DLF Limited",
@@ -2131,6 +2219,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 446,
+    "score": 58,
     "project_type": "Residential",
     "name": "DLF Privana West",
     "developer": "DLF Limited",
@@ -2152,6 +2241,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 392,
+    "score": 59,
     "project_type": "Residential",
     "name": "DLF Regal Gardens",
     "developer": "DLF Limited",
@@ -2174,6 +2264,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 72,
+    "score": 70,
     "project_type": "Residential",
     "name": "DLF Richmond Park",
     "developer": "DLF Limited",
@@ -2197,6 +2288,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 59,
+    "score": 55,
     "project_type": "Residential",
     "name": "DLF Ridgewood Estate",
     "developer": "DLF Limited",
@@ -2217,6 +2309,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1481,
+    "score": 64,
     "project_type": "Residential",
     "name": "DLF Royalton Tower",
     "developer": "DLF Limited",
@@ -2237,6 +2330,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 51,
+    "score": 55,
     "project_type": "Residential",
     "name": "DLF Silver Oaks",
     "developer": "DLF Limited",
@@ -2257,6 +2351,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 374,
+    "score": 56,
     "project_type": "Residential",
     "name": "DLF Skycourt",
     "developer": "DLF Limited",
@@ -2277,6 +2372,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 2,
+    "score": 80,
     "project_type": "Residential",
     "name": "DLF The Arbour",
     "developer": "DLF Limited",
@@ -2297,6 +2393,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 34,
+    "score": 63,
     "project_type": "Residential",
     "name": "DLF The Belaire",
     "developer": "DLF Limited",
@@ -2317,6 +2414,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 32,
+    "score": 62,
     "project_type": "Residential",
     "name": "DLF The Crest",
     "developer": "DLF Limited",
@@ -2340,6 +2438,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 943,
+    "score": 69,
     "project_type": "Residential",
     "name": "DLF The Grove",
     "developer": "DLF Limited",
@@ -2361,6 +2460,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 33,
+    "score": 59,
     "project_type": "Residential",
     "name": "DLF The Park Place",
     "developer": "DLF Limited",
@@ -2382,6 +2482,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 82,
+    "score": 53,
     "project_type": "Residential",
     "name": "DLF The Pinnacle",
     "developer": "DLF Limited",
@@ -2403,6 +2504,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1893,
+    "score": 59,
     "project_type": "Residential",
     "name": "DLF The Primus",
     "developer": "DLF Limited",
@@ -2424,6 +2526,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1483,
+    "score": 75,
     "project_type": "Residential",
     "name": "DLF The Summit",
     "developer": "DLF Limited",
@@ -2444,6 +2547,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 44,
+    "score": 63,
     "project_type": "Residential",
     "name": "DLF The Ultima",
     "developer": "DLF Limited",
@@ -2465,6 +2569,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1482,
+    "score": 64,
     "project_type": "Residential",
     "name": "DLF Trinity Tower",
     "developer": "DLF Limited",
@@ -2486,6 +2591,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 13,
+    "score": 62,
     "project_type": "Residential",
     "name": "DLF Westend Heights",
     "developer": "DLF Limited",
@@ -2506,6 +2612,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 657,
+    "score": 44,
     "project_type": "Residential",
     "name": "Elaira Residences",
     "developer": "Conscient Infrastructure",
@@ -2526,6 +2633,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 783,
+    "score": 81,
     "project_type": "Residential",
     "name": "Elan The  Presidential",
     "developer": "Elan Avenue Limited",
@@ -2548,6 +2656,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 781,
+    "score": 67,
     "project_type": "Residential",
     "name": "Elan The Emperor",
     "developer": "Elan Avenue Limited",
@@ -2569,6 +2678,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 980,
+    "score": 65,
     "project_type": "Residential",
     "name": "Elan The Statement",
     "developer": "Elan Avenue Limited",
@@ -2590,6 +2700,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 658,
+    "score": 55,
     "project_type": "Residential",
     "name": "Eldeco Fairway Reserve",
     "developer": "Eldeco Group",
@@ -2612,6 +2723,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 225,
+    "score": 65,
     "project_type": "Residential",
     "name": "Eldeco Mansionz",
     "developer": "Eldeco Group",
@@ -2633,6 +2745,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 659,
+    "score": 49,
     "project_type": "Residential",
     "name": "Eldeco Terra & Sol",
     "developer": "Eldeco Group",
@@ -2655,6 +2768,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 604,
+    "score": 73,
     "project_type": "Residential",
     "name": "Emaar Amaris",
     "developer": "Emaar India",
@@ -2677,6 +2791,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 588,
+    "score": 60,
     "project_type": "Residential",
     "name": "Emaar Digi Homes",
     "developer": "Emaar India",
@@ -2698,6 +2813,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 615,
+    "score": 64,
     "project_type": "Residential",
     "name": "Emaar Emerald Classic",
     "developer": "Emaar India",
@@ -2719,6 +2835,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 460,
+    "score": 66,
     "project_type": "Residential",
     "name": "Emaar Emerald Estate",
     "developer": "Emaar India",
@@ -2740,6 +2857,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 461,
+    "score": 73,
     "project_type": "Residential",
     "name": "Emaar Emerald Floors Premier",
     "developer": "Emaar India",
@@ -2761,6 +2879,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 459,
+    "score": 60,
     "project_type": "Residential",
     "name": "Emaar Emerald Hills",
     "developer": "Emaar India",
@@ -2783,6 +2902,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 106,
+    "score": 64,
     "project_type": "Residential",
     "name": "Emaar Gurgaon Greens",
     "developer": "Emaar India",
@@ -2805,6 +2925,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 823,
+    "score": 66,
     "project_type": "Residential",
     "name": "Emaar Imperial Garden",
     "developer": "Emaar India",
@@ -2825,6 +2946,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 502,
+    "score": 66,
     "project_type": "Residential",
     "name": "Emaar Marbella",
     "developer": "Emaar India",
@@ -2846,6 +2968,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 243,
+    "score": 67,
     "project_type": "Residential",
     "name": "Emaar Palm Drive",
     "developer": "Emaar India",
@@ -2868,6 +2991,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 349,
+    "score": 59,
     "project_type": "Residential",
     "name": "Emaar Palm Gardens",
     "developer": "Emaar India",
@@ -2889,6 +3013,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 483,
+    "score": 48,
     "project_type": "Residential",
     "name": "Emaar Palm Heights",
     "developer": "Emaar India",
@@ -2909,6 +3034,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 484,
+    "score": 42,
     "project_type": "Residential",
     "name": "Emaar Palm Hills",
     "developer": "Emaar India",
@@ -2929,6 +3055,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 508,
+    "score": 62,
     "project_type": "Residential",
     "name": "Emaar Palm Studios",
     "developer": "Emaar India",
@@ -2949,6 +3076,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 505,
+    "score": 59,
     "project_type": "Residential",
     "name": "Emaar Palm Terraces",
     "developer": "Emaar India",
@@ -2969,6 +3097,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 506,
+    "score": 65,
     "project_type": "Residential",
     "name": "Emaar Palm Terraces Select",
     "developer": "Emaar India",
@@ -2990,6 +3119,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1286,
+    "score": 54,
     "project_type": "Residential",
     "name": "Emaar Serenity Hills Phase 1 & 2",
     "developer": "Emaar India",
@@ -3011,6 +3141,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 891,
+    "score": 61,
     "project_type": "Residential",
     "name": "Emaar The 88",
     "developer": "Emaar India",
@@ -3032,6 +3163,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 651,
+    "score": 60,
     "project_type": "Residential",
     "name": "Emaar The Enclave",
     "developer": "Emaar India",
@@ -3053,6 +3185,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 81,
+    "score": 19,
     "project_type": "Residential",
     "name": "Emaar The Palm Springs",
     "developer": "Emaar India",
@@ -3075,6 +3208,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 910,
+    "score": 67,
     "project_type": "Residential",
     "name": "Emaar Urban Ascent",
     "developer": "Emaar India",
@@ -3097,6 +3231,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 612,
+    "score": 70,
     "project_type": "Residential",
     "name": "Emaar Urban Oasis",
     "developer": "Emaar India",
@@ -3119,6 +3254,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 788,
+    "score": 47,
     "project_type": "Residential",
     "name": "Emperium Titan",
     "developer": "Emperium Infrastructure Private Limited",
@@ -3140,6 +3276,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 240,
+    "score": 51,
     "project_type": "Residential",
     "name": "Eros Wembley Estate",
     "developer": "Eros Group",
@@ -3160,6 +3297,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 24,
+    "score": 57,
     "project_type": "Residential",
     "name": "Espace (Nirvana Country)",
     "developer": "Unitech Limited",
@@ -3181,6 +3319,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 921,
+    "score": 41,
     "project_type": "Residential",
     "name": "Experion Westerlies",
     "developer": "Experion Developers Private Limited",
@@ -3202,6 +3341,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 923,
+    "score": 51,
     "project_type": "Residential",
     "name": "Experion Windchants",
     "developer": "Experion Developers Private Limited",
@@ -3225,6 +3365,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1254,
+    "score": 63,
     "project_type": "Residential",
     "name": "Ganga Kashi Residences",
     "developer": "Ganga Realty",
@@ -3245,6 +3386,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1270,
+    "score": 66,
     "project_type": "Residential",
     "name": "Ganga Nandaka",
     "developer": "Ganga Realty",
@@ -3267,6 +3409,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 10,
+    "score": 59,
     "project_type": "Residential",
     "name": "Ganga Realty Anantam",
     "developer": "Ganga Realty",
@@ -3288,6 +3431,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1933,
+    "score": 35,
     "project_type": "Residential",
     "name": "Ganga Valley Plots",
     "developer": "Ganga Realty",
@@ -3309,6 +3453,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 579,
+    "score": 17,
     "project_type": "Residential",
     "name": "Gauri Shankar Apartments",
     "developer": "Gauri Shankar Co-operative Group Housing Society Limited",
@@ -3329,6 +3474,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 368,
+    "score": 61,
     "project_type": "Residential",
     "name": "Godrej Air",
     "developer": "Godrej Properties Limited",
@@ -3351,6 +3497,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 995,
+    "score": 73,
     "project_type": "Residential",
     "name": "Godrej Alira",
     "developer": "Godrej Properties Limited",
@@ -3372,6 +3519,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 982,
+    "score": 60,
     "project_type": "Residential",
     "name": "Godrej Aristocrat",
     "developer": "Godrej Properties Limited",
@@ -3394,6 +3542,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 931,
+    "score": 77,
     "project_type": "Residential",
     "name": "Godrej Astra",
     "developer": "Godrej Properties Limited",
@@ -3415,6 +3564,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1648,
+    "score": 55,
     "project_type": "Residential",
     "name": "Godrej Frontier",
     "developer": "Godrej Properties Limited",
@@ -3437,6 +3587,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 137,
+    "score": 60,
     "project_type": "Residential",
     "name": "Godrej Meridien",
     "developer": "Godrej Properties Limited",
@@ -3459,6 +3610,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 932,
+    "score": 78,
     "project_type": "Residential",
     "name": "Godrej Miraya",
     "developer": "Godrej Properties Limited",
@@ -3480,6 +3632,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 206,
+    "score": 56,
     "project_type": "Residential",
     "name": "Godrej Oasis",
     "developer": "Godrej Properties Limited",
@@ -3501,6 +3654,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1937,
+    "score": 74,
     "project_type": "Residential",
     "name": "Godrej Samaris",
     "developer": "Godrej Properties Limited",
@@ -3524,6 +3678,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 933,
+    "score": 71,
     "project_type": "Residential",
     "name": "Godrej Sora",
     "developer": "Godrej Properties Limited",
@@ -3545,6 +3700,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 120,
+    "score": 51,
     "project_type": "Residential",
     "name": "Godrej Zenith",
     "developer": "Godrej Properties Limited",
@@ -3568,6 +3724,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 683,
+    "score": 42,
     "project_type": "Residential",
     "name": "Good Earth 71",
     "developer": "Good Earth Plotted Development Private Limited (Formerly Known As M/S Raj Buildwell Pvt. Ltd.)",
@@ -3589,6 +3746,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 547,
+    "score": 42,
     "project_type": "Residential",
     "name": "GPL Eden Heights",
     "developer": "Gupta Promoters Private Limited",
@@ -3609,6 +3767,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 806,
+    "score": 42,
     "project_type": "Residential",
     "name": "Green Bhoomi",
     "developer": "Bst Developers India Private Limited",
@@ -3630,6 +3789,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 686,
+    "score": 44,
     "project_type": "Residential",
     "name": "Green Oaks",
     "developer": "BPTP Limited",
@@ -3651,6 +3811,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 909,
+    "score": 47,
     "project_type": "Residential",
     "name": "HCBS Twin Horizon",
     "developer": "Hcbs Promoters & Developers Private Limited",
@@ -3674,6 +3835,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 273,
+    "score": 17,
     "project_type": "Residential",
     "name": "Heera Apartments",
     "developer": "Heera Cooperative Group Housing Society",
@@ -3695,6 +3857,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1316,
+    "score": 56,
     "project_type": "Residential",
     "name": "Hero Earth The Ark",
     "developer": "Hero Realty",
@@ -3716,6 +3879,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 127,
+    "score": 56,
     "project_type": "Residential",
     "name": "Hero Homes",
     "developer": "Hero Realty",
@@ -3738,6 +3902,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 566,
+    "score": 15,
     "project_type": "Residential",
     "name": "HEWO Apartments",
     "developer": "Haryana Employees Welfare Organization",
@@ -3758,6 +3923,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 934,
+    "score": 61,
     "project_type": "Residential",
     "name": "Hightown",
     "developer": "Silverglades Group",
@@ -3780,6 +3946,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 564,
+    "score": 17,
     "project_type": "Residential",
     "name": "Himalayan Apartments",
     "developer": "Himalayan Cooperative Group Housing Society Limited",
@@ -3800,6 +3967,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 287,
+    "score": 17,
     "project_type": "Residential",
     "name": "HSVP Sector 14",
     "developer": "Haryana Shahari Vikas Pradhikaran",
@@ -3821,6 +3989,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 295,
+    "score": 17,
     "project_type": "Residential",
     "name": "HUDA Residential Plots Sector 17 (HSVP)",
     "developer": "Haryana Shahari Vikas Pradhikaran",
@@ -3842,6 +4011,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 310,
+    "score": 17,
     "project_type": "Residential",
     "name": "HUDA Residential Plots Sector 21 (HSVP)",
     "developer": "Haryana Shahari Vikas Pradhikaran",
@@ -3863,6 +4033,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 790,
+    "score": 45,
     "project_type": "Residential",
     "name": "Indiabulls Enigma",
     "developer": "Indiabulls Real Estate Limited",
@@ -3884,6 +4055,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 824,
+    "score": 45,
     "project_type": "Residential",
     "name": "Indiabulls Estate & Club - I",
     "developer": "Indiabulls Real Estate Limited",
@@ -3906,6 +4078,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1687,
+    "score": 44,
     "project_type": "Residential",
     "name": "Ireo City Plots",
     "developer": "Ireo Management Private Limited",
@@ -3927,6 +4100,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 491,
+    "score": 62,
     "project_type": "Residential",
     "name": "Ireo Skyon",
     "developer": "Ireo Management Private Limited",
@@ -3950,6 +4124,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 526,
+    "score": 52,
     "project_type": "Residential",
     "name": "Ireo The Corridors",
     "developer": "Ireo Management Private Limited",
@@ -3971,6 +4146,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 486,
+    "score": 53,
     "project_type": "Residential",
     "name": "Ireo The Grand Arch",
     "developer": "Ireo Management Private Limited",
@@ -3994,6 +4170,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 503,
+    "score": 50,
     "project_type": "Residential",
     "name": "Ireo Uptown",
     "developer": "Ireo Management Private Limited",
@@ -4015,6 +4192,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 510,
+    "score": 42,
     "project_type": "Residential",
     "name": "Ireo Victory Valley",
     "developer": "Ireo Management Private Limited",
@@ -4038,6 +4216,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 221,
+    "score": 46,
     "project_type": "Residential",
     "name": "JMD Gardens",
     "developer": "JMD Group",
@@ -4058,6 +4237,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 419,
+    "score": 29,
     "project_type": "Residential",
     "name": "JMS The Nation",
     "developer": "JMS Buildtech Private Limited",
@@ -4079,6 +4259,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1321,
+    "score": 31,
     "project_type": "Residential",
     "name": "JMS The Pearl",
     "developer": "JMS Buildtech Private Limited",
@@ -4100,6 +4281,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 169,
+    "score": 51,
     "project_type": "Residential",
     "name": "Kashish Manor One",
     "developer": "Kashish Developers",
@@ -4120,6 +4302,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 570,
+    "score": 15,
     "project_type": "Residential",
     "name": "Kendriya Vihar",
     "developer": "Central Government Employees Welfare Housing Organisation",
@@ -4140,6 +4323,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 833,
+    "score": 45,
     "project_type": "Residential",
     "name": "Krisumi Waterside Residences",
     "developer": "Krisumi Corporation Private Limited",
@@ -4160,6 +4344,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1236,
+    "score": 40,
     "project_type": "Residential",
     "name": "Lamose Gratitude 84",
     "developer": "Lamose Infrastructure Llp",
@@ -4181,6 +4366,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 302,
+    "score": 15,
     "project_type": "Residential",
     "name": "Lord Krishna Apartments",
     "developer": "Cooperative Group Housing Society",
@@ -4202,6 +4388,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 21,
+    "score": 15,
     "project_type": "Residential",
     "name": "M2K The White House",
     "developer": "M2K Group",
@@ -4222,6 +4409,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 278,
+    "score": 47,
     "project_type": "Residential",
     "name": "M2K White House",
     "developer": "M2K Group",
@@ -4242,6 +4430,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 616,
+    "score": 70,
     "project_type": "Residential",
     "name": "M3M Altitude",
     "developer": "M3M India Pvt Ltd",
@@ -4264,6 +4453,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1934,
+    "score": 50,
     "project_type": "Mixed Land",
     "name": "M3M Capital",
     "developer": "M3M India Pvt Ltd",
@@ -4286,6 +4476,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 165,
+    "score": 54,
     "project_type": "Residential",
     "name": "M3M Crown",
     "developer": "M3M India Pvt Ltd",
@@ -4307,6 +4498,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 845,
+    "score": 61,
     "project_type": "Residential",
     "name": "M3M Elie Saab At Scda",
     "developer": "M3M India Pvt Ltd",
@@ -4327,6 +4519,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 691,
+    "score": 49,
     "project_type": "Residential",
     "name": "M3M Escala",
     "developer": "M3M India Pvt Ltd",
@@ -4349,6 +4542,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 692,
+    "score": 47,
     "project_type": "Residential",
     "name": "M3M Flora 68",
     "developer": "M3M India Pvt Ltd",
@@ -4371,6 +4565,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 693,
+    "score": 47,
     "project_type": "Residential",
     "name": "M3M Golf Hills",
     "developer": "M3M India Pvt Ltd",
@@ -4394,6 +4589,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 653,
+    "score": 66,
     "project_type": "Residential",
     "name": "M3M Golfestate - Fairway East",
     "developer": "M3M India Pvt Ltd",
@@ -4416,6 +4612,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 652,
+    "score": 65,
     "project_type": "Residential",
     "name": "M3M Golfestate - Fairway West",
     "developer": "M3M India Pvt Ltd",
@@ -4439,6 +4636,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 458,
+    "score": 57,
     "project_type": "Mixed Land",
     "name": "M3M Heights",
     "developer": "M3M India Pvt Ltd",
@@ -4459,6 +4657,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 457,
+    "score": 61,
     "project_type": "Residential",
     "name": "M3M Latitude",
     "developer": "M3M India Pvt Ltd",
@@ -4480,6 +4679,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 168,
+    "score": 53,
     "project_type": "Residential",
     "name": "M3M Mansion",
     "developer": "M3M India Pvt Ltd",
@@ -4502,6 +4702,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 517,
+    "score": 51,
     "project_type": "Residential",
     "name": "M3M Marina",
     "developer": "M3M India Pvt Ltd",
@@ -4523,6 +4724,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 456,
+    "score": 60,
     "project_type": "Residential",
     "name": "M3M Merlin",
     "developer": "M3M India Pvt Ltd",
@@ -4545,6 +4747,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 623,
+    "score": 65,
     "project_type": "Residential",
     "name": "M3M Opus At M3M Merlin",
     "developer": "M3M India Pvt Ltd",
@@ -4565,6 +4768,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1936,
+    "score": 66,
     "project_type": "Residential",
     "name": "M3M Panorama Suites",
     "developer": "M3M India Pvt Ltd",
@@ -4585,6 +4789,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 463,
+    "score": 66,
     "project_type": "Residential",
     "name": "M3M Polo Suites",
     "developer": "M3M India Pvt Ltd",
@@ -4607,6 +4812,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 637,
+    "score": 59,
     "project_type": "Mixed Land",
     "name": "M3M Skycity",
     "developer": "M3M India Pvt Ltd",
@@ -4628,6 +4834,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 745,
+    "score": 49,
     "project_type": "Residential",
     "name": "M3M Skywalk",
     "developer": "M3M India Pvt Ltd",
@@ -4649,6 +4856,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 465,
+    "score": 43,
     "project_type": "Residential",
     "name": "M3M Soulitude",
     "developer": "M3M India Pvt Ltd",
@@ -4670,6 +4878,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 639,
+    "score": 66,
     "project_type": "Residential",
     "name": "M3M St. Andrews",
     "developer": "M3M India Pvt Ltd",
@@ -4691,6 +4900,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 956,
+    "score": 53,
     "project_type": "Residential",
     "name": "M3M St. Andrews",
     "developer": "M3M India Pvt Ltd",
@@ -4713,6 +4923,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 140,
+    "score": 57,
     "project_type": "Residential",
     "name": "M3M Woodshire",
     "developer": "M3M India Pvt Ltd",
@@ -4735,6 +4946,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 163,
+    "score": 55,
     "project_type": "Residential",
     "name": "Mahindra Aura",
     "developer": "Mahindra Lifespace Developers Limited",
@@ -4755,6 +4967,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 4,
+    "score": 67,
     "project_type": "Residential",
     "name": "Mahindra Luminare",
     "developer": "Mahindra Lifespace Developers Limited",
@@ -4777,6 +4990,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 217,
+    "score": 50,
     "project_type": "Residential",
     "name": "Malibu Towne",
     "developer": "Malibu Estate Private Limited",
@@ -4798,6 +5012,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 697,
+    "score": 39,
     "project_type": "Residential",
     "name": "Mapsko Aspr Hills",
     "developer": "Mapsko Group",
@@ -4819,6 +5034,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 336,
+    "score": 58,
     "project_type": "Residential",
     "name": "Mapsko Casa Bella",
     "developer": "Mapsko Group",
@@ -4841,6 +5057,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 698,
+    "score": 49,
     "project_type": "Residential",
     "name": "Mapsko Mount Ville",
     "developer": "Mapsko Group",
@@ -4862,6 +5079,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1892,
+    "score": 53,
     "project_type": "Residential",
     "name": "Mapsko Paradise",
     "developer": "Mapsko Group",
@@ -4883,6 +5101,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 299,
+    "score": 25,
     "project_type": "Residential",
     "name": "Maruti Suzuki Housing Colony",
     "developer": "Maruti Suzuki India Limited",
@@ -4903,6 +5122,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 792,
+    "score": 44,
     "project_type": "Residential",
     "name": "Max Estate 360 (Incl Antara)",
     "developer": "Max Estates Gurgaon Limited",
@@ -4926,6 +5146,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 961,
+    "score": 49,
     "project_type": "Residential",
     "name": "Max Estate 361 (Incl Antara ,The Terraces)",
     "developer": "Max Estates Gurgaon Limited",
@@ -4950,6 +5171,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1560,
+    "score": 52,
     "project_type": "Residential",
     "name": "Mayfield Gardens",
     "developer": "SS Group",
@@ -4971,6 +5193,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 49,
+    "score": 51,
     "project_type": "Residential",
     "name": "Microtek Greenburg",
     "developer": "Microtek Infrastructure Private Limited",
@@ -4993,6 +5216,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 138,
+    "score": 43,
     "project_type": "Residential",
     "name": "MRG The Crown",
     "developer": "Mrg Group India Private Limited",
@@ -5013,6 +5237,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 30,
+    "score": 48,
     "project_type": "Residential",
     "name": "National Media Centre",
     "developer": "National Media Centre Co-operative House Building Society Limited",
@@ -5034,6 +5259,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 699,
+    "score": 45,
     "project_type": "Residential",
     "name": "Nature Valley",
     "developer": "Bnb Colonizer Pvt Ltd",
@@ -5055,6 +5281,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 314,
+    "score": 17,
     "project_type": "Residential",
     "name": "Nav Shakti Apartments",
     "developer": "Nav Shakti Cooperative Group Housing Society",
@@ -5075,6 +5302,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 900,
+    "score": 50,
     "project_type": "Residential",
     "name": "Navraj The Kingstown Heights",
     "developer": "Navraj Infratech Private Limited",
@@ -5095,6 +5323,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 307,
+    "score": 17,
     "project_type": "Residential",
     "name": "New Millennium Apartments",
     "developer": "New Millennium Co-operative Group Housing Society Limited",
@@ -5115,6 +5344,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 450,
+    "score": 37,
     "project_type": "Residential",
     "name": "Ninex City",
     "developer": "Ninex Developers",
@@ -5137,6 +5367,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 26,
+    "score": 53,
     "project_type": "Residential",
     "name": "Nirala Cedar Crest",
     "developer": "Nirala World",
@@ -5157,6 +5388,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1672,
+    "score": 85,
     "project_type": "Residential",
     "name": "Oberoi Three Sixty North",
     "developer": "Oberoi Realty Limited",
@@ -5179,6 +5411,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 17,
+    "score": 45,
     "project_type": "Residential",
     "name": "Omaxe The Nile",
     "developer": "Omaxe Limited",
@@ -5199,6 +5432,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 249,
+    "score": 48,
     "project_type": "Residential",
     "name": "Orchid Island",
     "developer": "Mayfield Projects",
@@ -5219,6 +5453,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 231,
+    "score": 51,
     "project_type": "Residential",
     "name": "Orchid Petals",
     "developer": "Orchid Infrastructure",
@@ -5239,6 +5474,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 370,
+    "score": 42,
     "project_type": "Residential",
     "name": "Orris Aster Court",
     "developer": "Orris Infrastructure",
@@ -5260,6 +5496,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 369,
+    "score": 55,
     "project_type": "Residential",
     "name": "Orris Aster Court (incl Carnation Residency)",
     "developer": "Orris Infrastructure",
@@ -5282,6 +5519,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 118,
+    "score": 46,
     "project_type": "Residential",
     "name": "Oxirich Chintamanis",
     "developer": "Oxirich  Chintamani Group",
@@ -5303,6 +5541,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 705,
+    "score": 38,
     "project_type": "Residential",
     "name": "Palm Meadows",
     "developer": "Gurugram Land And Finance Private Limited",
@@ -5324,6 +5563,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 856,
+    "score": 67,
     "project_type": "Residential",
     "name": "Paras Dews",
     "developer": "Paras Buildtech",
@@ -5347,6 +5587,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 600,
+    "score": 74,
     "project_type": "Residential",
     "name": "Paras Floret",
     "developer": "Paras Buildtech",
@@ -5368,6 +5609,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 748,
+    "score": 56,
     "project_type": "Residential",
     "name": "Paras Irene",
     "developer": "Paras Buildtech",
@@ -5391,6 +5633,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 772,
+    "score": 46,
     "project_type": "Residential",
     "name": "Pareena Coban Residences",
     "developer": "Pareena Infrastructure Private Limited",
@@ -5413,6 +5656,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 521,
+    "score": 32,
     "project_type": "Residential",
     "name": "Pareena Mi Casa",
     "developer": "Pareena Infrastructure Private Limited",
@@ -5434,6 +5678,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 858,
+    "score": 55,
     "project_type": "Residential",
     "name": "Park Spacio",
     "developer": "BPTP Limited",
@@ -5455,6 +5700,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 11,
+    "score": 44,
     "project_type": "Residential",
     "name": "Parsvnath Exotica",
     "developer": "Parsvnath Developers",
@@ -5477,6 +5723,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 219,
+    "score": 43,
     "project_type": "Residential",
     "name": "Parsvnath Green Ville",
     "developer": "Parsvnath Developers",
@@ -5498,6 +5745,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 974,
+    "score": 63,
     "project_type": "Residential",
     "name": "Pioneer Advait",
     "developer": "Pioneer Urban Land and Infrastructure Limited",
@@ -5518,6 +5766,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 603,
+    "score": 49,
     "project_type": "Residential",
     "name": "Pioneer Alura",
     "developer": "Pioneer Urban Land and Infrastructure Limited",
@@ -5539,6 +5788,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 496,
+    "score": 76,
     "project_type": "Residential",
     "name": "Pioneer Araya",
     "developer": "Pioneer Urban Land and Infrastructure Limited",
@@ -5561,6 +5811,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 495,
+    "score": 75,
     "project_type": "Residential",
     "name": "Pioneer Park",
     "developer": "Pioneer Urban Land and Infrastructure Limited",
@@ -5583,6 +5834,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 497,
+    "score": 65,
     "project_type": "Residential",
     "name": "Pioneer Presidia",
     "developer": "Pioneer Urban Land and Infrastructure Limited",
@@ -5605,6 +5857,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 562,
+    "score": 17,
     "project_type": "Residential",
     "name": "Pragati Apartments",
     "developer": "Pragati Cooperative Group Housing Society",
@@ -5625,6 +5878,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 578,
+    "score": 17,
     "project_type": "Residential",
     "name": "Pragati Apartments",
     "developer": "Pragati Cooperative Group Housing Society",
@@ -5645,6 +5899,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 618,
+    "score": 64,
     "project_type": "Residential",
     "name": "Prime Residences",
     "developer": "Country Side Properties Private Limited",
@@ -5666,6 +5921,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 964,
+    "score": 68,
     "project_type": "Residential",
     "name": "Puri Diplomatic Greens",
     "developer": "Puri Construction Private Limited",
@@ -5688,6 +5944,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 167,
+    "score": 59,
     "project_type": "Residential",
     "name": "Puri Diplomatic Residences",
     "developer": "Puri Construction Private Limited",
@@ -5710,6 +5967,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 123,
+    "score": 63,
     "project_type": "Residential",
     "name": "Puri Emerald Bay",
     "developer": "Puri Construction Private Limited",
@@ -5732,6 +5990,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 494,
+    "score": 79,
     "project_type": "Residential",
     "name": "Puri The Aravallis",
     "developer": "Puri Construction Private Limited",
@@ -5753,6 +6012,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 668,
+    "score": 34,
     "project_type": "Residential",
     "name": "Pyramid Alban",
     "developer": "Pyramid Infratech Private Limited",
@@ -5773,6 +6033,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 702,
+    "score": 24,
     "project_type": "Residential",
     "name": "Pyramid Palm County",
     "developer": "Pyramid Infratech Private Limited",
@@ -5794,6 +6055,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1827,
+    "score": 47,
     "project_type": "Residential",
     "name": "Raheja Atlantis",
     "developer": "Raheja Developers Limited",
@@ -5816,6 +6078,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 826,
+    "score": 43,
     "project_type": "Residential",
     "name": "Raheja India Rashtra",
     "developer": "Raheja Developers Limited",
@@ -5837,6 +6100,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 402,
+    "score": 28,
     "project_type": "Residential",
     "name": "Raheja Navodaya(incl Sampada)",
     "developer": "Raheja Developers Limited",
@@ -5858,6 +6122,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 403,
+    "score": 28,
     "project_type": "Residential",
     "name": "Raheja Sampada",
     "developer": "Raheja Developers Limited",
@@ -5880,6 +6145,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 160,
+    "score": 29,
     "project_type": "Residential",
     "name": "Raheja Shilas",
     "developer": "Raheja Developers Limited",
@@ -5901,6 +6167,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1510,
+    "score": 42,
     "project_type": "Residential",
     "name": "Raheja Vedaanta Floors",
     "developer": "Raheja Developers Limited",
@@ -5921,6 +6188,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 560,
+    "score": 17,
     "project_type": "Residential",
     "name": "Rail Vihar",
     "developer": "Indian Railway Welfare Organization",
@@ -5941,6 +6209,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 260,
+    "score": 17,
     "project_type": "Residential",
     "name": "Rail Vihar (IRWO)",
     "developer": "Indian Railway Welfare Organization",
@@ -5961,6 +6230,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 193,
+    "score": 43,
     "project_type": "Residential",
     "name": "Ramprastha The Edge Towers",
     "developer": "Ramprastha Group",
@@ -5983,6 +6253,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 431,
+    "score": 30,
     "project_type": "Residential",
     "name": "Ramprastha The Rise",
     "developer": "Ramprastha Group",
@@ -6003,6 +6274,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 196,
+    "score": 44,
     "project_type": "Residential",
     "name": "Ramprastha The View",
     "developer": "Ramprastha Group",
@@ -6023,6 +6295,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 867,
+    "score": 50,
     "project_type": "Residential",
     "name": "Riviera At Aipl Lake City",
     "developer": "Aipl Bharat Infrastructure Private Limited",
@@ -6045,6 +6318,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 871,
+    "score": 42,
     "project_type": "Residential",
     "name": "Rof Pravasa",
     "developer": "Nani Resorts And Floriculture Private Limited",
@@ -6065,6 +6339,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 29,
+    "score": 44,
     "project_type": "Residential",
     "name": "Rosewood City Plots",
     "developer": "Eros Group",
@@ -6086,6 +6361,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 80,
+    "score": 71,
     "project_type": "Residential",
     "name": "Salcon The Verandas",
     "developer": "Saluja Constructions",
@@ -6107,6 +6383,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 411,
+    "score": 32,
     "project_type": "Residential",
     "name": "Sare Royal Pavilion",
     "developer": "SARE Homes",
@@ -6127,6 +6404,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 412,
+    "score": 32,
     "project_type": "Residential",
     "name": "Sare The Grand",
     "developer": "SARE Homes",
@@ -6147,6 +6425,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 837,
+    "score": 62,
     "project_type": "Residential",
     "name": "Satya Levante Residences",
     "developer": "Satya Group",
@@ -6169,6 +6448,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1230,
+    "score": 27,
     "project_type": "Residential",
     "name": "SBTL Gateway95",
     "developer": "SBTL (Solutrean Building Technologies Private Limited)",
@@ -6190,6 +6470,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1515,
+    "score": 42,
     "project_type": "Residential",
     "name": "SBTL The Caladium",
     "developer": "SBTL (Solutrean Building Technologies Private Limited)",
@@ -6211,6 +6492,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 312,
+    "score": 17,
     "project_type": "Residential",
     "name": "Shakti Apartments",
     "developer": "Shakti Cooperative Group Housing Society",
@@ -6231,6 +6513,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 105,
+    "score": 61,
     "project_type": "Residential",
     "name": "Shapoorji Pallonji Joyville Gurugram",
     "developer": "Shapoorji Pallonji Group",
@@ -6253,6 +6536,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 393,
+    "score": 49,
     "project_type": "Residential",
     "name": "Shree Vardhman Flora",
     "developer": "Shree Vardhman Group",
@@ -6275,6 +6559,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 372,
+    "score": 35,
     "project_type": "Residential",
     "name": "Sidhartha NCR Lotus",
     "developer": "Sidhartha Group",
@@ -6295,6 +6580,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 186,
+    "score": 57,
     "project_type": "Residential",
     "name": "Signature Global City 37D",
     "developer": "Signature Global",
@@ -6316,6 +6602,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 333,
+    "score": 46,
     "project_type": "Residential",
     "name": "Signature Global City 81",
     "developer": "Signature Global",
@@ -6336,6 +6623,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 407,
+    "score": 47,
     "project_type": "Residential",
     "name": "Signature Global City 92",
     "developer": "Signature Global",
@@ -6356,6 +6644,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 413,
+    "score": 46,
     "project_type": "Residential",
     "name": "Signature Global City 93",
     "developer": "Signature Global",
@@ -6376,6 +6665,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 717,
+    "score": 58,
     "project_type": "Residential",
     "name": "Signature Global Cloverdale",
     "developer": "Signature Global",
@@ -6397,6 +6687,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 187,
+    "score": 64,
     "project_type": "Residential",
     "name": "Signature Global Deluxe DXP",
     "developer": "Signature Global",
@@ -6419,6 +6710,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 878,
+    "score": 63,
     "project_type": "Residential",
     "name": "Signature Global Sarvam At Dxp Estate",
     "developer": "Signature Global",
@@ -6440,6 +6732,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 718,
+    "score": 63,
     "project_type": "Residential",
     "name": "Signature Global Titanium",
     "developer": "Signature Global",
@@ -6462,6 +6755,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1301,
+    "score": 55,
     "project_type": "Residential",
     "name": "Signature Global Twin Tower Dxp",
     "developer": "Signature Global",
@@ -6483,6 +6777,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1192,
+    "score": 64,
     "project_type": "Residential",
     "name": "Siris Estate",
     "developer": "DLF Limited",
@@ -6503,6 +6798,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 228,
+    "score": 14,
     "project_type": "Residential",
     "name": "Sispal Vihar (AWHO Sector 49)",
     "developer": "Army Welfare Housing Organisation",
@@ -6523,6 +6819,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 466,
+    "score": 46,
     "project_type": "Residential",
     "name": "Smart World Gems",
     "developer": "Smart World Developers Private Limited",
@@ -6544,6 +6841,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 646,
+    "score": 69,
     "project_type": "Residential",
     "name": "Smart World The Edition",
     "developer": "Smart World Developers Private Limited",
@@ -6565,6 +6863,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1073,
+    "score": 61,
     "project_type": "Residential",
     "name": "Smartworld One Dxp",
     "developer": "Smart World Developers Private Limited",
@@ -6588,6 +6887,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 493,
+    "score": 68,
     "project_type": "Residential",
     "name": "Smartworld Orchard",
     "developer": "Smart World Developers Private Limited",
@@ -6609,6 +6909,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 719,
+    "score": 51,
     "project_type": "Mixed Land",
     "name": "Smartworld Sky Arc",
     "developer": "Smart World Developers Private Limited",
@@ -6632,6 +6933,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 662,
+    "score": 61,
     "project_type": "Residential",
     "name": "Sobha Aranya",
     "developer": "Sobha Limited",
@@ -6653,6 +6955,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 153,
+    "score": 69,
     "project_type": "Residential",
     "name": "Sobha City",
     "developer": "Sobha Limited",
@@ -6674,6 +6977,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 655,
+    "score": 72,
     "project_type": "Residential",
     "name": "Sobha Crescent Phase 1",
     "developer": "Sobha Limited",
@@ -6696,6 +7000,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 154,
+    "score": 57,
     "project_type": "Residential",
     "name": "Sobha International City",
     "developer": "Sobha Limited",
@@ -6717,6 +7022,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 972,
+    "score": 74,
     "project_type": "Residential",
     "name": "Sobha Vista Residences",
     "developer": "Sobha Limited",
@@ -6739,6 +7045,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 23,
+    "score": 41,
     "project_type": "Residential",
     "name": "South City II",
     "developer": "Unitech Limited",
@@ -6760,6 +7067,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1644,
+    "score": 50,
     "project_type": "Residential",
     "name": "Spaze Privvy The Address",
     "developer": "Spaze Group",
@@ -6782,6 +7090,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 418,
+    "score": 48,
     "project_type": "Residential",
     "name": "Spaze Privy AT4",
     "developer": "Spaze Group",
@@ -6804,6 +7113,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 888,
+    "score": 39,
     "project_type": "Residential",
     "name": "Spiti Greenwood Estate",
     "developer": "Spiti Township Llp",
@@ -6825,6 +7135,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1306,
+    "score": 58,
     "project_type": "Residential",
     "name": "SS Camasa",
     "developer": "SS Group",
@@ -6845,6 +7156,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1307,
+    "score": 56,
     "project_type": "Residential",
     "name": "Ss Cendana And Ss Kiavasa",
     "developer": "SS Group",
@@ -6865,6 +7177,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1643,
+    "score": 61,
     "project_type": "Residential",
     "name": "SS The Coralwood (incl Almeria)",
     "developer": "SS Group",
@@ -6886,6 +7199,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1319,
+    "score": 56,
     "project_type": "Residential",
     "name": "SS The Leaf",
     "developer": "SS Group",
@@ -6929,6 +7243,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 40,
+    "score": 46,
     "project_type": "Residential",
     "name": "Suncity Heights",
     "developer": "Suncity Projects Private Limited",
@@ -6951,6 +7266,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 37,
+    "score": 41,
     "project_type": "Residential",
     "name": "Suncity La Lagune",
     "developer": "Suncity Projects Private Limited",
@@ -6972,6 +7288,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 722,
+    "score": 29,
     "project_type": "Residential",
     "name": "Suncity Monarch Residences",
     "developer": "Suncity Projects Private Limited",
@@ -6994,6 +7311,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1191,
+    "score": 44,
     "project_type": "Residential",
     "name": "Suncity Platinum Tower",
     "developer": "Suncity Projects Private Limited",
@@ -7016,6 +7334,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1922,
+    "score": 20,
     "project_type": "Residential",
     "name": "Suncity Plots",
     "developer": "Suncity Projects Private Limited",
@@ -7037,6 +7356,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 85,
+    "score": 34,
     "project_type": "Residential",
     "name": "Suncity Township",
     "developer": "Suncity Projects Private Limited",
@@ -7057,6 +7377,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 519,
+    "score": 39,
     "project_type": "Residential",
     "name": "Supertech Hues",
     "developer": "Supertech Limited",
@@ -7078,6 +7399,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 520,
+    "score": 39,
     "project_type": "Residential",
     "name": "Supertech Scarlet",
     "developer": "Supertech Limited",
@@ -7098,6 +7420,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 263,
+    "score": 17,
     "project_type": "Residential",
     "name": "Suryadeep Apartments (CGHS)",
     "developer": "Suryadeep Cooperative Group Housing Society Limited",
@@ -7118,6 +7441,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 253,
+    "score": 33,
     "project_type": "Residential",
     "name": "Sushant Estate",
     "developer": "Ansal API",
@@ -7138,6 +7462,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 61,
+    "score": 38,
     "project_type": "Residential",
     "name": "Sushant Lok 1",
     "developer": "Ansal Housing",
@@ -7159,6 +7484,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 282,
+    "score": 11,
     "project_type": "Residential",
     "name": "Sushant Lok III",
     "developer": "Ansal Buildwell",
@@ -7180,6 +7506,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 557,
+    "score": 7,
     "project_type": "Residential",
     "name": "Sushant Tower",
     "developer": "Ansal Housing",
@@ -7200,6 +7527,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 440,
+    "score": 72,
     "project_type": "Residential",
     "name": "Tarc Ishva",
     "developer": "TARC Limited",
@@ -7222,6 +7550,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 968,
+    "score": 61,
     "project_type": "Residential",
     "name": "Tata Gurgaon Gateway",
     "developer": "Tata Housing Development Company Limited",
@@ -7243,6 +7572,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 176,
+    "score": 60,
     "project_type": "Residential",
     "name": "Tata La Vida",
     "developer": "Tata Housing Development Company Limited",
@@ -7264,6 +7594,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 708,
+    "score": 69,
     "project_type": "Residential",
     "name": "Tata Primanti",
     "developer": "Tata Housing Development Company Limited",
@@ -7286,6 +7617,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 453,
+    "score": 72,
     "project_type": "Residential",
     "name": "Tata Raisina Residency",
     "developer": "Tata Housing Development Company Limited",
@@ -7308,6 +7640,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 256,
+    "score": 16,
     "project_type": "Residential",
     "name": "Tau Devi Lal Smriti Apartment",
     "developer": "Tau Devi Lal Smriti CGHS Limited",
@@ -7328,6 +7661,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 77,
+    "score": 42,
     "project_type": "Residential",
     "name": "TDI Ourania",
     "developer": "TDI Infratech Limited",
@@ -7349,6 +7683,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 892,
+    "score": 52,
     "project_type": "Residential",
     "name": "The Antalyas",
     "developer": "Navraj Infratech Private Limited",
@@ -7370,6 +7705,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 893,
+    "score": 39,
     "project_type": "Residential",
     "name": "The Center Court",
     "developer": "Ashaina Landcraft Realty Private Limited",
@@ -7390,6 +7726,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1000,
+    "score": 70,
     "project_type": "Residential",
     "name": "The Dualis",
     "developer": "Shapoorji Pallonji Group",
@@ -7411,6 +7748,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 894,
+    "score": 35,
     "project_type": "Residential",
     "name": "The Elite Residences /Express Heights",
     "developer": "Pareena Infrastructure Private Limited",
@@ -7432,6 +7770,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 897,
+    "score": 46,
     "project_type": "Residential",
     "name": "The Heartsong",
     "developer": "Experion Developers Private Limited",
@@ -7455,6 +7794,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 650,
+    "score": 68,
     "project_type": "Residential",
     "name": "The Legacy by Silverglades",
     "developer": "Silverglades Group",
@@ -7477,6 +7817,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 279,
+    "score": 52,
     "project_type": "Residential",
     "name": "The Legend",
     "developer": "Satya Group",
@@ -7499,6 +7840,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 904,
+    "score": 68,
     "project_type": "Mixed Land",
     "name": "The Palatial",
     "developer": "Hero Realty",
@@ -7521,6 +7863,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 987,
+    "score": 33,
     "project_type": "Residential",
     "name": "The Trillion",
     "developer": "Experion Developers Private Limited",
@@ -7542,6 +7885,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 500,
+    "score": 20,
     "project_type": "Residential",
     "name": "The Urban Terraces",
     "developer": "The Urban Terraces",
@@ -7563,6 +7907,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 215,
+    "score": 41,
     "project_type": "Residential",
     "name": "Today Blossoms I",
     "developer": "Today Homes and Infrastructure Private Limited",
@@ -7583,6 +7928,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 245,
+    "score": 40,
     "project_type": "Residential",
     "name": "Today Blossoms II",
     "developer": "Today Homes and Infrastructure Private Limited",
@@ -7603,6 +7949,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 728,
+    "score": 60,
     "project_type": "Residential",
     "name": "Tonino Lamborghini Residences Gurugram",
     "developer": "Signature Global",
@@ -7625,6 +7972,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 660,
+    "score": 51,
     "project_type": "Residential",
     "name": "Trehan IRIS Omara",
     "developer": "Trehan Promoters & Builders Pvt. Ltd.",
@@ -7646,6 +7994,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1194,
+    "score": 48,
     "project_type": "Residential",
     "name": "Trevoc Royal Residences",
     "developer": "Trevoc Group",
@@ -7668,6 +8017,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 580,
+    "score": 17,
     "project_type": "Residential",
     "name": "Triveni Apartments",
     "developer": "Triveni Co-operative Group Housing Society",
@@ -7688,6 +8038,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 839,
+    "score": 44,
     "project_type": "Residential",
     "name": "True Habitat Luxe Residency - 112",
     "developer": "Rishali Developers Llp",
@@ -7709,6 +8060,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 730,
+    "score": 42,
     "project_type": "Residential",
     "name": "Trump Residences Gurgaon",
     "developer": "Smart World Developers Private Limited",
@@ -7732,6 +8084,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 6,
+    "score": 72,
     "project_type": "Residential",
     "name": "Trump Tower (Gurgaon)",
     "developer": "M3M India Pvt Ltd",
@@ -7754,6 +8107,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 468,
+    "score": 39,
     "project_type": "Residential",
     "name": "Tulip Ace (incl Petals)",
     "developer": "Tulip Infratech Private Limited",
@@ -7776,6 +8130,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 731,
+    "score": 38,
     "project_type": "Residential",
     "name": "Tulip Crimson",
     "developer": "Tulip Infratech Private Limited",
@@ -7797,6 +8152,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 542,
+    "score": 27,
     "project_type": "Residential",
     "name": "Tulip Ivory",
     "developer": "Tulip Infratech Private Limited",
@@ -7817,6 +8173,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 948,
+    "score": 37,
     "project_type": "Residential",
     "name": "Tulip Leaf",
     "developer": "Tulip Infratech Private Limited",
@@ -7837,6 +8194,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 733,
+    "score": 39,
     "project_type": "Residential",
     "name": "Tulip Melrose",
     "developer": "Tulip Infratech Private Limited",
@@ -7857,6 +8215,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 14,
+    "score": 49,
     "project_type": "Residential",
     "name": "Tulip Monsella",
     "developer": "Tulip Infratech Private Limited",
@@ -7880,6 +8239,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 543,
+    "score": 29,
     "project_type": "Residential",
     "name": "Tulip Orange",
     "developer": "Tulip Infratech Private Limited",
@@ -7900,6 +8260,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 534,
+    "score": 36,
     "project_type": "Residential",
     "name": "Tulip Purple",
     "developer": "Tulip Infratech Private Limited",
@@ -7920,6 +8281,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 535,
+    "score": 31,
     "project_type": "Residential",
     "name": "Tulip White",
     "developer": "Tulip Infratech Private Limited",
@@ -7940,6 +8302,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 735,
+    "score": 33,
     "project_type": "Residential",
     "name": "Tulip Yellow",
     "developer": "Tulip Infratech Private Limited",
@@ -7960,6 +8323,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 485,
+    "score": 21,
     "project_type": "Residential",
     "name": "Umang Monsoon Breeze",
     "developer": "Umang Realtech Private Limited",
@@ -7980,6 +8344,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1682,
+    "score": 29,
     "project_type": "Residential",
     "name": "Umang Winter Hills",
     "developer": "Umang Realtech Private Limited",
@@ -8001,6 +8366,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 244,
+    "score": 56,
     "project_type": "Residential",
     "name": "Unitech Escape",
     "developer": "Unitech Limited",
@@ -8024,6 +8390,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 237,
+    "score": 51,
     "project_type": "Residential",
     "name": "Unitech Fresco",
     "developer": "Unitech Limited",
@@ -8045,6 +8412,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1833,
+    "score": 46,
     "project_type": "Residential",
     "name": "Unitech Greenwood City",
     "developer": "Unitech Limited",
@@ -8066,6 +8434,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 236,
+    "score": 50,
     "project_type": "Residential",
     "name": "Unitech Harmony",
     "developer": "Unitech Limited",
@@ -8088,6 +8457,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 540,
+    "score": 5,
     "project_type": "Residential",
     "name": "Unitech Sunbreeze",
     "developer": "Unitech Limited",
@@ -8108,6 +8478,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1550,
+    "score": 44,
     "project_type": "Residential",
     "name": "Unitech The Close North",
     "developer": "Unitech Limited",
@@ -8129,6 +8500,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1551,
+    "score": 52,
     "project_type": "Residential",
     "name": "Unitech The Close South",
     "developer": "Unitech Limited",
@@ -8151,6 +8523,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 211,
+    "score": 43,
     "project_type": "Residential",
     "name": "Unitech Uniworld Gardens II",
     "developer": "Unitech Limited",
@@ -8173,6 +8546,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1716,
+    "score": 44,
     "project_type": "Residential",
     "name": "Unitech Uniworld Resorts - The Residences",
     "developer": "Unitech Limited",
@@ -8196,6 +8570,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 246,
+    "score": 43,
     "project_type": "Residential",
     "name": "Unitech Woodstock Floors",
     "developer": "Unitech Limited",
@@ -8218,6 +8593,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1904,
+    "score": 40,
     "project_type": "Residential",
     "name": "Uniworld Resorts - The Villas",
     "developer": "Unitech Limited",
@@ -8238,6 +8614,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1487,
+    "score": 63,
     "project_type": "Residential",
     "name": "Uppal G99",
     "developer": "Uppal Group",
@@ -8259,6 +8636,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 235,
+    "score": 53,
     "project_type": "Residential",
     "name": "Uppal Southend",
     "developer": "Uppal Group",
@@ -8280,6 +8658,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1199,
+    "score": 29,
     "project_type": "Residential",
     "name": "Valencia",
     "developer": "Ab Realty Private Limited",
@@ -8301,6 +8680,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 577,
+    "score": 15,
     "project_type": "Residential",
     "name": "Vardhaman Apartments",
     "developer": "Vardhaman Group",
@@ -8321,6 +8701,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 16,
+    "score": 39,
     "project_type": "Residential",
     "name": "Vatika City",
     "developer": "Vatika Group",
@@ -8341,6 +8722,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 347,
+    "score": 43,
     "project_type": "Residential",
     "name": "Vatika City Homes",
     "developer": "Vatika Group",
@@ -8363,6 +8745,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 352,
+    "score": 48,
     "project_type": "Residential",
     "name": "Vatika Gurgaon 21",
     "developer": "Vatika Group",
@@ -8383,6 +8766,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 345,
+    "score": 45,
     "project_type": "Residential",
     "name": "Vatika Independent Floors",
     "developer": "Vatika Group",
@@ -8403,6 +8787,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 341,
+    "score": 44,
     "project_type": "Residential",
     "name": "Vatika Iris Floors",
     "developer": "Vatika Group",
@@ -8423,6 +8808,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 348,
+    "score": 45,
     "project_type": "Residential",
     "name": "Vatika Lifestyle Homes",
     "developer": "Vatika Group",
@@ -8443,6 +8829,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 338,
+    "score": 42,
     "project_type": "Residential",
     "name": "Vatika Premiere (The Premiere)",
     "developer": "Vatika Group",
@@ -8463,6 +8850,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 340,
+    "score": 46,
     "project_type": "Residential",
     "name": "Vatika Primrose Floors",
     "developer": "Vatika Group",
@@ -8483,6 +8871,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 874,
+    "score": 51,
     "project_type": "Residential",
     "name": "Vatika Seven Elements",
     "developer": "Vatika Group",
@@ -8504,6 +8893,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 87,
+    "score": 48,
     "project_type": "Residential",
     "name": "Vatika Sovereign Park",
     "developer": "Vatika Group",
@@ -8524,6 +8914,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 337,
+    "score": 43,
     "project_type": "Residential",
     "name": "Vatika The Seven Lamps",
     "developer": "Vatika Group",
@@ -8544,6 +8935,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 12,
+    "score": 55,
     "project_type": "Residential",
     "name": "Vipul Belmonte",
     "developer": "Vipul Limited",
@@ -8566,6 +8958,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 230,
+    "score": 53,
     "project_type": "Residential",
     "name": "Vipul Greens",
     "developer": "Vipul Limited",
@@ -8588,6 +8981,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 47,
+    "score": 46,
     "project_type": "Residential",
     "name": "Vipul Lavanya",
     "developer": "Vipul Limited",
@@ -8610,6 +9004,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 223,
+    "score": 52,
     "project_type": "Residential",
     "name": "Vipul Tatvam Villas",
     "developer": "Vipul Limited",
@@ -8632,6 +9027,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 1540,
+    "score": 42,
     "project_type": "Residential",
     "name": "Vipul World Plots",
     "developer": "Vipul Limited",
@@ -8653,6 +9049,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 916,
+    "score": 40,
     "project_type": "Residential",
     "name": "Waterfall Residence",
     "developer": "Krisumi Corporation Private Limited",
@@ -8673,6 +9070,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 917,
+    "score": 39,
     "project_type": "Residential",
     "name": "Waterfall Suites",
     "developer": "Krisumi Corporation Private Limited",
@@ -8694,6 +9092,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 919,
+    "score": 47,
     "project_type": "Residential",
     "name": "Waterside Residences The Forest Reserve",
     "developer": "Krisumi Corporation Private Limited",
@@ -8714,6 +9113,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 672,
+    "score": 24,
     "project_type": "Residential",
     "name": "Whiteland Aspen One",
     "developer": "Whiteland Corporation Private Limited",
@@ -8734,6 +9134,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 740,
+    "score": 31,
     "project_type": "Residential",
     "name": "Whiteland Blissville",
     "developer": "Whiteland Corporation Private Limited",
@@ -8754,6 +9155,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 723,
+    "score": 30,
     "project_type": "Residential",
     "name": "Whiteland The Aspen",
     "developer": "Whiteland Corporation Private Limited",
@@ -8776,6 +9178,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 445,
+    "score": 27,
     "project_type": "Residential",
     "name": "Whiteland The Aspen Iconic",
     "developer": "Whiteland Corporation Private Limited",
@@ -8796,6 +9199,7 @@ const REAL_PROJECTS_DATA = [
   },
   {
     "id": 911,
+    "score": 53,
     "project_type": "Residential",
     "name": "Whiteland Westin Residences",
     "developer": "Whiteland Corporation Private Limited",

@@ -3110,6 +3110,7 @@ function renderCard(p) {
       <span class="tag">${esc(p.sector || '—')}</span>
       ${p.corridor ? `<span class="tag" title="Corridor">${esc(p.corridor)}</span>` : ''}
       <span class="tag strong" title="Price">${esc(fmtPrice(p))}</span>
+      ${p.score > 0 ? `<span class="tag strong" title="prOPIUM score out of 100">Score ${p.score}/100</span>` : ''}
     </div>
     <div class="stats">
       ${p._d && Object.keys(p._d).length > 1
